@@ -6,7 +6,7 @@
 <title>Every key — strop docs</title>
 <meta name="description" content="Generated from the command table (strop compat). ✓ works today; (soon) is planned. What Neovim binds and strop does not is listed at the end, under Missing and Reassigned.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.78.0">
+<meta name="strop-version" content="0.79.0">
 <meta name="strop-describes" content="0.62">
 <meta name="strop-source" content="docs/vim-compat.md">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
     <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="terminal.html">Terminals</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html" aria-current="page">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#command-line">Command line</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#command-line">Command line</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li><li><a href="#search-patterns">Search patterns</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -457,16 +457,26 @@
 <li>Visual: <code>ctrl-c</code> — Neovim: leave Visual. strop: toggle comments on the selected lines (<code>Esc</code> leaves).</li>
 <li>Insert: <code>ctrl-e ctrl-y</code> — Neovim: insert the character below or above. strop: dismiss or accept the completion menu.</li>
 </ul>
+<h2 id="search-patterns">Search patterns</h2>
+<p>Search keeps Vim's pattern syntax but runs on Rust's regex engine, for speed. These patterns are read differently; everything else matches Neovim.</p>
+<ul>
+<li><code>\1 … \9</code> — Neovim: matches the text the group matched (a back-reference). strop: refused: back-references are not supported in search; <code>\1</code> in a <code>:s</code> replacement still works.</li>
+<li><code>a\{-} x*\|y \(\)\|a</code> — Neovim: keeps looking for a non-empty match at the same place. strop: the first choice wins, even when it matches nothing (<code>a\{-}</code> on <code>aaa</code> matches empty).</li>
+<li><code>\(\|k\)* \(\)*</code> — Neovim: a pass of a repeat that matches nothing tries the next choice. strop: the repeat ends there and keeps its group (<code>\(\|k\)*</code> stops before <code>k</code>).</li>
+<li><code>\&lt; \&gt; * #</code> — Neovim: word characters come from 'iskeyword'. strop: Unicode word characters: letters, digits, marks and connector punctuation; <code>²</code> <code>½</code> <code>Ⅷ</code> are not word characters.</li>
+<li><code>\c, smart case</code> — Neovim: folds each character to lower case. strop: Unicode simple case folding: <code>k</code> also matches the Kelvin sign <code>K</code>, <code>s</code> matches <code>ſ</code>, <code>σ</code> matches <code>ς</code>.</li>
+<li><code>\_$\_s \v$.</code> — Neovim: a <code>$</code> with more pattern after it is not a line end before a carriage return that has no line feed after it. strop: it is a line end there too (a <code>$</code> that ends the pattern is exact).</li>
+</ul>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="cli.html">← The command line</a><a class="pager-next" href="scripting.html">Scripts and bug reports →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.78.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.79.0</code>.</p>
   </article>
 </div>
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
     <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="../start.html">First ten minutes</a> · <a href="../engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.78.0</a> · <a href="../#palette">Palette</a></p>
+    <p><a href="../start.html">First ten minutes</a> · <a href="../engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.79.0</a> · <a href="../#palette">Palette</a></p>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
