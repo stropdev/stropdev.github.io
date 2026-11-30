@@ -6,7 +6,7 @@
 <title>What changed — strop</title>
 <meta name="description" content="What changed in strop, release by release.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.79.0">
+<meta name="strop-version" content="0.80.0">
 <meta name="strop-describes" content="0.62">
 <meta name="strop-source" content="CHANGELOG.md">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -32,8 +32,52 @@
   <h1>What changed</h1>
   <p class="lede">The last 3 releases, newest first. Tarballs and checksums are on <a href="https://github.com/stropdev/strop/releases">GitHub releases</a>.</p>
   <div class="prose">
-<h2 id="release-0-79-0-2026-11-29">0.79.0 — 2026-11-29</h2>
+<h2 id="release-0-80-0-2026-11-30">0.80.0 — 2026-11-30</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>The mouse.</strong> A click puts the cursor on the character under the pointer, in the pane under the pointer, and focuses that pane; a click in the line numbers goes to the start of the line, below the text to the last line. A drag selects in Visual mode, and dragging past the top or bottom edge scrolls. A double click selects the word, a triple click the line, a right click extends the selection to the pointer and a middle click puts the <code>&quot;*</code> register there. The wheel scrolls the pane under the pointer three lines without focusing it, and moves its cursor only when the cursor's line would leave the screen; sideways it scrolls six columns. The mouse is on by default: hold Shift to select text with the terminal, or turn it off with <code>:set mouse=</code> (<code>:set mouse=a</code> turns it back on, <code>mouse = false</code> in the config file keeps it off).</li>
+<li><strong>PageUp and PageDown</strong> scroll a page, like <code>Ctrl-B</code> and <code>Ctrl-F</code>.</li>
+</ul>
 <h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Key change: marks are set with <code>gm</code>, and <code>m</code> is the match prefix (as in Helix).</strong> Type <code>gma</code> where you typed <code>ma</code>; <code>&#x27;a</code> and <code> `a </code> jump as before, and jumping to a mark that is not set reminds you of <code>gma</code>. <code>m</code> now starts the match commands: <code>mm</code> jumps to the matching bracket (like <code>%</code>), <code>ms</code> adds a pair around a motion (<code>msiw(</code>), around the line's text (<code>mss&quot;</code>) or, in Visual, around each selection, <code>mr(&quot;</code> replaces a pair, <code>md(</code> deletes one, and <code>mi(</code> / <code>ma(</code> select inside / around (like <code>vi(</code> / <code>va(</code>). Macros recorded with <code>ma</code> need recording again.</li>
+<li><strong><code>ds</code> <code>cs</code> <code>ys</code> and Visual <code>S</code> no longer surround.</strong> Use <code>md</code> <code>mr</code> <code>ms</code> and Visual <code>ms</code>. Visual <code>S</code> changes the selected lines again, as in Vim.</li>
+<li><strong>A card for every pending key.</strong> After <code>z</code>, <code>ctrl-w</code>, <code>[</code>, <code>]</code>, <code>q</code>, <code>@</code>, <code>&quot;</code>, an operator (<code>d</code>, <code>c</code>, <code>y</code>, …), <code>di</code>/<code>va</code>/<code>mi</code>, and wherever a pair is expected (<code>md</code>, <code>mr(</code>, <code>msiw</code>), a card at the bottom lists what can follow. <code>&quot;</code> lists the registers with their first line; <code>q</code> and <code>@</code> list the recorded macros. Each key has its own short label, and the cards use as many columns as fit: the <code>g</code> card shows everything at 100×30.</li>
+<li><strong>Surround works at every cursor and every selection</strong>, as one undo step: two cursors inside one pair change it once. <code>m</code> as the pair means the nearest pair of any kind (<code>mdm</code>, <code>mrm&quot;</code>, and the objects <code>im</code> / <code>am</code>), a count picks the pair (<code>2md(</code> removes the second parentheses out), any other punctuation wraps with itself (<code>msiw*</code>), and <code>V ms{</code> puts each brace on its own line and indents the body. After <code>mr(</code> the two delimiters it will replace are highlighted before you type the new pair. A key that can never be a pair is refused at once instead of leaving the editor waiting.</li>
+<li><strong>Cursors that meet become one.</strong> After <code>Space c dd</code> on two lines one cursor is left, and the <code>2×</code> count is always true.</li>
+<li><strong>Every edit acts at every cursor.</strong> With several cursors, <code>~</code>, <code>r</code>, <code>J</code>, <code>gJ</code>, <code>Ctrl-A</code>, <code>Ctrl-X</code>, <code>gc</code>, <code>a</code> and <code>A</code> now change the text at each cursor, as one undo step; before, they used only the first cursor (<code>A;</code> on <code>aa</code> / <code>cccc</code> gave <code>aa;</code> / <code>;cccc</code>). Cursors on one number or on one line change it once. The few commands that act at one cursor (<code>R</code>, <code>gi</code>, <code>&amp;</code>, <code>g&amp;</code>, the <code>!</code> filter, Visual block and Visual <code>Space y</code>) drop the other cursors and say "1 of N cursors".</li>
+<li><strong>Undo brings the cursors back.</strong> <code>u</code> after an edit made at several cursors puts the cursors back where they were before it, and <code>Ctrl-R</code> puts them where the edit left them: <code>gB cx Esc u</code> on three <code>foo</code> lines leaves a cursor on each <code>foo</code> again.</li>
+<li><strong>Visual works with several cursors.</strong> <code>v</code> and <code>V</code> stretch every cursor into a selection, motions extend each, and every Visual command acts on each (<code>d</code>, <code>c</code>, <code>y</code>, <code>p</code>, <code>J</code>, <code>r</code>, <code>~</code>, <code>&gt;</code>, <code>Ctrl-A</code>, <code>gc</code>, <code>o</code>). <code>I</code> and <code>A</code> insert at the start or the end of each selection, so <code>gB</code> then <code>I</code> types at every occurrence. Esc gives back as many cursors; a second Esc leaves one.</li>
+<li><strong>A yank from several cursors puts one piece back at each.</strong> <code>Space c yiw</code> on <code>aa</code> / <code>cc</code>, then <code>P</code>, gives <code>aaaa</code> / <code>cccc</code>, and a put over several selections gives each its own piece. With a different number of cursors, or read as one text (<code>:reg</code>, the clipboard), the register is the pieces joined by newlines, as before.</li>
+<li><strong><code>gb</code> makes the occurrence it adds the main cursor, and the view follows it,</strong> so an occurrence further down the file comes into view. <code>Space m x</code> drops the main selection and makes the one before it main; during <code>gb</code> that skips the occurrence, and the next <code>gb</code> goes on past it. <code>:select-skip</code> and <code>:select-pop</code> are gone: <code>Space m x</code> does both jobs.</li>
+<li><strong><code>Space C</code> adds a cursor on the line above</strong>, and <code>Space c</code> and <code>Space C</code> take a count: <code>3 Space c</code> adds three cursors below.</li>
+<li><strong><code>Q</code> plants a cursor that stays.</strong> Press <code>Q</code>, move, press <code>Q</code> again: every place you pressed it keeps a cursor while motions move only the main one, and the statusline says <code>planting</code>. Esc ends planting, and from then on the cursors move and edit together; a second Esc leaves one. An edit typed while planting ends it and acts at every cursor.</li>
+<li><strong>Files open with the indentation they use.</strong> strop reads the leading whitespace of a file's first 1,000 lines and takes the widest indent width some line steps by, as long as most indented lines fit it. Files that used to fall back to <code>Spaces:4</code> now open as what they are: a YAML workflow with <code>&#x27;release/**&#x27;</code> in it, a shell script with <code>src/*.c</code>, C with <code>*p = 1;</code>, Python with <code>r&quot;\w+&quot;</code>, Vim script, and Go or a Makefile with only a few indented lines. A 4-space file with one block at 2 stays 4.</li>
+<li><strong>When the file shows nothing, its language decides.</strong> Go and Makefiles use tabs; YAML, JSON, TOML, Lua, Lean, JavaScript, TypeScript, HTML, CSS, Ruby, shell, CMake, C and C++ use two spaces; Rust, Python, Java, C#, PHP, Fish and SQL use four. A new empty <code>.yml</code>, <code>.json</code>, <code>.lua</code> or <code>.lean</code> file starts at 2. Markdown is always 2, because a numbered list's continuation lines are not an indent width; a Makefile always uses tabs, because a recipe needs one. Files strop knows nothing about still use <code>tab_size</code> and <code>indent_style</code>.</li>
+<li><strong><code>[language.&lt;name&gt;]</code> in config.toml</strong> sets <code>tab_size</code> and <code>indent_style</code> for one language (<code>[language.go]</code>, <code>[language.make]</code>, <code>[language.markdown]</code>). It beats the built-in language default and loses to what the file itself shows.</li>
+<li><strong>A tab is drawn at the tab width, not the indent width.</strong> A GNU-style C file (two-space indentation, eight columns stored as a tab, as in libstdc++ headers) now shows <code>Spaces:2</code> with its tabs eight columns wide, and new indentation is typed as spaces. In other space-indented files a tab is drawn <code>tab_size</code> wide. <code>:tab-size N</code> still sets both.</li>
+<li><strong><code>&gt;&gt;</code>, <code>&lt;&lt;</code>, <code>:&gt;</code> and <code>:&lt;</code> work as in Vim:</strong> they measure a line's indentation with the tab width, move it by the indent width, and write it back in the buffer's style, so a tab-indented line shifted in a space-indented file becomes spaces.</li>
+<li><strong>Detection runs again</strong> when a file is reloaded after changing on disk, and when <code>:tab-size auto</code> or <code>:indent-style auto</code> clears an override. Saving a scratch buffer under a name, or <code>:saveas</code>, applies the new language's default.</li>
+<li><strong><code>:explain</code> shows the evidence:</strong> <code>detection: spaces 2 — 41 of 44 space-indented lines, 12 steps of 2; tabs 0</code>, and the tab width with its source when it differs from the indent width.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>An arrow key after an operator</strong> is its motion, as in Vim: <code>d</code> then Down deletes two lines instead of answering "not an editor command: d". Home and End work the same way (<code>d</code> then End is <code>d$</code>).</li>
+<li><strong><code>Ctrl-Y</code> and <code>Ctrl-E</code> keep the cursor's screen column</strong> when they move it: on <code>X</code> of <code>abcdX</code> below <code>ééééX</code>, <code>Ctrl-Y</code> lands on the <code>X</code> above, not on the third <code>é</code>.</li>
+<li><strong>A mouse report left on by another program</strong> (<code>ESC [ M</code> and three bytes) is ignored instead of typing three characters.</li>
+<li><code>ysiw{</code>, <code>ysiwB</code> and <code>cs&quot;{</code> wrote the opening brace twice (<code>{it{</code>); every surround key now uses the one pair table.</li>
+<li>With <code>&quot;</code> pending, the statusline showed <code>&quot;</code> followed by a stray character.</li>
+<li>Typing with thousands of cursors no longer slows down with their square: each key places every cursor in one pass.</li>
+</ul>
+<h3 id="proofs">Proofs</h3>
+<ul>
+<li>Where a click lands is proved: the pane under the pointer, the line on its row, the text column past the line numbers and the character that owns it. A click on any cell where a character is drawn lands on that character, both halves of a wide character pick it, and after the wheel pulls the cursor onto the screen the next frame leaves the view where the wheel put it.</li>
+<li>Detection, the choice between sources, and the column arithmetic of shifts are proved in the kernel: the counts are exact, a detected width is one some line steps by, with four fifths of the indented lines on its grid and no wider candidate that fits; a file printed at one width detects as that width; tabs and spaces win a mixed file only two to one; each setting comes from the strongest source that names it; a tab style has one width; both widths stay within 1–16; and the whitespace written for a column reaches exactly that column.</li>
+<li>Merging a set of selections, placing every cursor after a batch of edits, and choosing the innermost pair around the cursor are proved functions in the kernel: merged selections are apart, nothing is lost, the primary is tracked, merging twice changes nothing, and the one-pass placement equals the per-cursor computation it replaces.</li>
+<li>Where an edit made at every cursor leaves each cursor is proved: a cursor any distance past its own edit's start moves exactly as that start does. Which piece of a register each cursor puts is a proved kernel function: its own piece exactly when the register holds one per cursor, and the whole text otherwise.</li>
+</ul>
+<h2 id="release-0-79-0-2026-11-29">0.79.0 — 2026-11-29</h2>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li><strong>Search runs on Rust's regex engine.</strong> You still type Vim patterns (<code>\(…\)</code>, <code>\|</code>, <code>\&lt;word\&gt;</code>, <code>\{n,m}</code>, <code>\zs</code>, smartcase), but every pattern is now fast: a regex whose only match is on the last line of a 500 MB file is found in about 0.7 s, and no pattern can hang the editor or hit a "too complex" limit. Back-references inside a search pattern (<code>\(\w\+\) \1</code>) are refused with a clear message; <code>\1</code> in <code>:s</code> replacements still works. <code>strop compat</code> and the help list the few patterns strop reads differently from Neovim: an empty first alternative wins, a repeat stops at an empty pass, and word boundaries and case folding follow Unicode.</li>
 </ul>
@@ -46,11 +90,11 @@
 <li><strong>Commit log:</strong> a long history no longer slows every redraw of the log.</li>
 <li><strong>Search after paste:</strong> pressing Enter after pasting a search into a very large file is about three times faster.</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li><strong>Flag emoji</strong> always show as one character, even where a very large file's text is split internally between two chunks.</li>
 </ul>
-<h3 id="proofs">Proofs</h3>
+<h3 id="proofs-2">Proofs</h3>
 <ul>
 <li>Scrolling, the picker's list window and clipping wide characters at the screen edge now go through proved viewport geometry. The finder's parallel ranking merges through a proved rule: ranking in chunks gives exactly the single-pass order.</li>
 <li>The tab line's fit is proved: the current tab page always shows with its name, and the row never runs past the screen.</li>
@@ -69,7 +113,7 @@
 <li><strong>Very large files:</strong> files over 12 MiB are no longer parsed. They show without colours and indent from the previous line, and strop says so once.</li>
 <li><strong>Large files:</strong> opening a file no longer holds a second copy of it in memory. A 500 MB log peaks at about half the memory it did, and opens faster.</li>
 </ul>
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 <ul>
 <li><strong>Remote links from a selection:</strong> in Visual mode, <code>&lt;space&gt;gy</code> and <code>&lt;space&gt;go</code> copy or open a link to the selected lines (<code>#L10-L20</code>) instead of refusing. <code>&lt;space&gt;gh</code> opens the selected lines' history in Normal mode, so <code>Enter</code> and <code>q</code> work there. The Visual which-key card lists these commands, and a leader key Visual does not bind says so.</li>
 <li><strong>Remote links name the right lines:</strong> a link names the committed line, even with unsaved or uncommitted edits above it. A selection that includes uncommitted lines is refused with the reason, and a request made before the file's diff is ready waits for it. A file that is not in the last commit (untracked, or renamed in the worktree) is refused instead of producing a link that 404s.</li>
@@ -78,7 +122,7 @@
 <li><strong>Discarding a deletion:</strong> <code>&lt;space&gt;gX</code> on deleted lines puts the cursor on the first restored line.</li>
 <li><strong>Search counts:</strong> search counts and <code>:s///g</code> no longer count overlapping matches of a case-sensitive pattern separately: <code>aa</code> in <code>aaaa</code> is two matches, as in Vim.</li>
 </ul>
-<h3 id="proofs-2">Proofs</h3>
+<h3 id="proofs-3">Proofs</h3>
 <ul>
 <li>The line arithmetic behind the git gutter, remote links and line history (a change's regions, a selection's lines, and mapping a line across a diff) now lives in the proved kernel, with machine-checked theorems about the shipped code. The proof audit also states which kernel functions are proved never to fail.</li>
 </ul>
@@ -86,30 +130,14 @@
 <ul>
 <li>Full session replay uses editor semantics version 14. Replay a 0.77 recording with 0.77, or record it again.</li>
 </ul>
-<h2 id="release-0-77-0-2026-11-23">0.77.0 — 2026-11-23</h2>
-<h3 id="fixed-3">Fixed</h3>
-<ul>
-<li><strong>Scrolling:</strong> each frame reaches the terminal as one update with the cursor hidden until it is placed, so nothing flickers at the end of a line while you scroll.</li>
-<li><strong>Git gutter:</strong> deleting the last lines of a file, or all of its text, marks the last remaining line; <code>&lt;space&gt;gs</code>, <code>&lt;space&gt;gu</code> and <code>&lt;space&gt;gX</code> work from that line, and an emptied file stages as an empty file, not a deletion. <code>]c</code> and <code>[c</code> never move past the last line. A replaced line shows the change colour, and a line added next to a replacement shows the add colour.</li>
-<li><strong>Updates:</strong> <code>strop update</code> and <code>install.sh</code> stop if the release catalog is not a strop catalog in a format they understand, instead of guessing at it. The message links to the <a href="https://github.com/stropdev/strop/releases">releases page</a> so you can install by hand.</li>
-<li><strong>Release verification:</strong> the public catalog matches a local build only when both name product <code>strop</code> with the expected schema and agree on everything except publication time. A different product, schema, size, URL or an extra field fails the check.</li>
-<li><strong>Tab pages:</strong> closing another tab page, <code>:tabonly</code> and <code>:tabmove</code> no longer abandon a file that is still loading on the current page.</li>
-<li><strong>Language servers:</strong> a server that declares implementation, declaration or type definition as <code>false</code> is no longer asked for them; <code>gI</code>, <code>gD</code> and <code>gy</code> say the server does not support them, as they do when it declares nothing.</li>
-<li><strong>Repeating Visual commands:</strong> <code>.</code> after a Visual command repeats it on the same amount of text from the cursor, as Vim does: the same number of lines, and the same width, or the same end column on a later line. Visual <code>r</code>, <code>Ctrl-A</code> and <code>Ctrl-X</code> now repeat; a selection over several lines no longer comes up one character short; a named register is kept; a count on <code>.</code> is ignored. After a Visual put, <code>.</code> deletes that amount of text and puts nothing, as in Vim, instead of repeating the change before it.</li>
-<li><strong>Repeating puts:</strong> <code>.</code> after <code>p</code>, <code>P</code>, <code>gp</code>, <code>gP</code>, <code>]p</code> or <code>[p</code> puts from the same register with the same count, instead of the unnamed register once. A count on <code>.</code> replaces the count, and <code>&quot;1p..</code> puts registers 1, 2 and 3 in turn, as in Vim.</li>
-</ul>
-<h3 id="compatibility-3">Compatibility</h3>
-<ul>
-<li>Full session replay uses editor semantics version 13. Replay a 0.76 recording with 0.76, or record it again.</li>
-</ul>
   </div>
-  <p class="more"><a href="changelog-all.html">All 114 releases →</a></p>
+  <p class="more"><a href="changelog-all.html">All 115 releases →</a></p>
 </div>
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
     <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="./start.html">First ten minutes</a> · <a href="./engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.79.0</a> · <a href="./#palette">Palette</a></p>
+    <p><a href="./start.html">First ten minutes</a> · <a href="./engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.80.0</a> · <a href="./#palette">Palette</a></p>
   </div>
 </footer>
 <script src="./assets/site.js"></script>

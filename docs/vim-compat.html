@@ -6,7 +6,7 @@
 <title>Every key — strop docs</title>
 <meta name="description" content="Generated from the command table (strop compat). ✓ works today; (soon) is planned. What Neovim binds and strop does not is listed at the end, under Missing and Reassigned.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.79.0">
+<meta name="strop-version" content="0.80.0">
 <meta name="strop-describes" content="0.62">
 <meta name="strop-source" content="docs/vim-compat.md">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -77,7 +77,7 @@
 <li><code>✓ [f</code> — previous file card (collections)</li>
 <li><code>✓ ]c</code> — next git hunk</li>
 <li><code>✓ [c</code> — previous git hunk</li>
-<li><code>✓ m&lt;a&gt;</code> — set mark at cursor</li>
+<li><code>✓ gm&lt;a&gt;</code> — set mark at cursor (Vim's m; ' and ` jump to it)</li>
 <li><code>✓ &#x27;&lt;a&gt;</code> — jump to mark: its line ('' is where the last jump left from)</li>
 <li><code>✓ </code>&lt;a&gt;` — jump to mark: its exact position</li>
 <li><code>✓ ; ,</code> — repeat find, same / reversed</li>
@@ -94,8 +94,9 @@
 <li><code>✓ ctrl-r</code> — redo</li>
 <li><code>✓ q&lt;a&gt;</code> — record macro into register</li>
 <li><code>✓ @&lt;a&gt;</code> — play macro (count repeats); @: repeats the last : command</li>
-<li><code>✓ Q</code> — toggle cursor at point (multicursor)</li>
-<li><code>✓ d y c &gt; &lt; gU gu g~ g? ! gc</code> — operators + motion/object: delete, yank, change, indent, case, rot13, filter (opens :{range}!), comment</li>
+<li><code>✓ Q</code> — plant a cursor that stays: motions move only the main cursor until Esc (Q again takes it back)</li>
+<li><code>✓ d y c &gt; &lt; gU gu g~ g? gc</code> — operators + motion/object: delete, yank, change, indent, case, rot13, comment</li>
+<li><code>✓ !</code> — filter operator + motion/object: opens :{range}! over the lines</li>
 <li><code>✓ dd yy cc</code> — an operator doubled acts on whole lines (&gt;&gt; &lt;&lt; gUU guu g~~ g?? gcc)</li>
 <li><code>✓ D</code> — delete to line end</li>
 <li><code>✓ C</code> — change to line end</li>
@@ -104,7 +105,11 @@
 <li><code>✓ x</code> — delete char</li>
 <li><code>✓ X</code> — delete char back</li>
 <li><code>✓ iw i&quot; i&#x27; i( i[ i{</code> — inner objects (quotes scan the line)</li>
-<li><code>✓ ds&quot; cs&quot;&#x27; ysiw&quot;</code> — surround: delete / change / add</li>
+<li><code>✓ mm</code> — jump to the matching bracket (as %)</li>
+<li><code>✓ ms</code> — surround: add a pair around a motion (msiw"), the line (mss( ) or, in Visual, the selection</li>
+<li><code>✓ mr</code> — surround: replace a pair (mr"')</li>
+<li><code>✓ md</code> — surround: delete a pair (md( )</li>
+<li><code>✓ mi ma</code> — select inside / around an object (as vi / va; in Visual, as i / a)</li>
 <li><code>✓ i a A o O I</code> — insert (auto-indent)</li>
 <li><code>✓ p P</code> — paste after / before</li>
 <li><code>✓ r&lt;c&gt;</code> — replace char</li>
@@ -160,7 +165,7 @@
 <li><code>✓ !</code> — filter the selected lines through a shell command</li>
 <li><code>✓ D X</code> — delete the selected lines</li>
 <li><code>✓ Y</code> — yank the selected lines</li>
-<li><code>✓ C R</code> — change the selected lines</li>
+<li><code>✓ C R S</code> — change the selected lines</li>
 <li><code>✓ p</code> — put over the selection; the replaced text becomes the unnamed register</li>
 <li><code>✓ P</code> — put over the selection; registers stay as they were</li>
 <li><code>✓ J</code> — join the selected lines</li>
@@ -174,10 +179,13 @@
 <li><code>✓ ctrl-a</code> — add to the first number on each selected line</li>
 <li><code>✓ ctrl-x</code> — subtract from the first number on each selected line</li>
 <li><code>✓ ctrl-c</code> — toggle comments on selected lines</li>
-<li><code>✓ S&lt;c&gt;</code> — wrap selection in pair</li>
+<li><code>✓ ms&lt;c&gt;</code> — wrap the selection in a pair</li>
+<li><code>✓ gm&lt;a&gt;</code> — set a mark at the cursor, as in Normal</li>
 <li><code>✓ i&lt;a&gt; a&lt;a&gt;</code> — objects select (vi[ works)</li>
 <li><code>✓ space |</code> — pipe the selected lines through shell</li>
 <li><code>✓ space y</code> — yank selection → clipboard</li>
+<li><code>✓ space m</code> — selections…</li>
+<li><code>✓ space m x</code> — drop the main selection (occurrences: skip this one)</li>
 <li><code>✓ space g</code> — git…</li>
 <li><code>✓ space g h</code> — history of the selected lines</li>
 <li><code>✓ space g y</code> — permalink to the selected lines: copy</li>
@@ -215,7 +223,10 @@
 <li><code>✓ space S</code> — workspace symbols picker</li>
 <li><code>✓ space j</code> — jumplist picker</li>
 <li><code>✓ space u</code> — undo-tree browser</li>
-<li><code>✓ space c</code> — cursor on next line too (multicursor)</li>
+<li><code>✓ space c</code> — cursor on next line too (multicursor; a count adds that many)</li>
+<li><code>✓ space C</code> — cursor on the line above too (a count adds that many)</li>
+<li><code>✓ space m</code> — selections…</li>
+<li><code>✓ space m x</code> — drop the main selection (occurrences: skip this one)</li>
 </ul>
 <h2 id="panes">Panes</h2>
 <ul>
@@ -377,7 +388,7 @@
 <li><code>✓ :vs[plit] [file]</code> — split to the right</li>
 <li><code>✓ :cd [dir|-]</code> — change the project root (- goes back)</li>
 <li><code>✓ :pw[d]</code> — show the project root (Files, Search, terminals)</li>
-<li><code>✓ :se[t] {ro|noro}</code> — make this buffer readonly, or writable again</li>
+<li><code>✓ :se[t] {ro|noro|mouse=a|mouse=}</code> — make this buffer readonly or writable; turn the mouse on or off</li>
 <li><code>✓ :h[elp] [topic]</code> — the help buffer (this text; / searches it)</li>
 <li><code>✓ :mes[sages]</code> — the last 50 echo-row messages</li>
 <li><code>✓ :ju[mps]</code> — the jumplist picker</li>
@@ -414,8 +425,6 @@
 <li><code>✓ :cfdo {cmd}</code> — run a command once in every file of the collection</li>
 <li><code>✓ :select-next</code> — select the next occurrence of the word or selection</li>
 <li><code>✓ :select-all</code> — select every occurrence in the buffer</li>
-<li><code>✓ :select-skip</code> — skip the next occurrence candidate</li>
-<li><code>✓ :select-pop</code> — drop the last-added occurrence</li>
 <li><code>✓ :tab-size [N|auto]</code> — indentation width for this file (alone: a selector)</li>
 <li><code>✓ :indent-style [spaces|tabs|auto]</code> — indent with tabs or spaces in this file</li>
 <li><code>✓ :recover [list|restore N|discard N]</code> — recover unsaved text after a crash</li>
@@ -434,7 +443,7 @@
 <li>Normal: <code>K</code> — look the word under the cursor up (hover is <code>space k</code>)</li>
 <li>Normal: <code>][</code> <code>[]</code> <code>]m</code> <code>[m</code> — section-end and method motions</li>
 <li>Normal: <code>z=</code> <code>zg</code> <code>]s</code> <code>[s</code> — spelling</li>
-<li>Normal: <code>gm</code> <code>gM</code> <code>go</code> — middle of the line, byte offset</li>
+<li>Normal: <code>gM</code> <code>go</code> — middle of the line, byte offset</li>
 <li>Normal: <code>zh</code> <code>zl</code> <code>zH</code> <code>zL</code> <code>ze</code> <code>zs</code> — horizontal scrolling</li>
 <li>Normal: <code>do</code> <code>dp</code> — diff mode</li>
 <li>Normal: <code>ctrl-w x</code> <code>ctrl-w r</code> <code>ctrl-w H</code> <code>ctrl-w J</code> <code>ctrl-w K</code> <code>ctrl-w L</code> <code>ctrl-w +</code> <code>ctrl-w -</code> <code>ctrl-w _</code> <code>ctrl-w |</code> — move, rotate and resize windows (panes are always equal)</li>
@@ -447,13 +456,14 @@
 <p>Neovim binds these; strop uses the key for something else.</p>
 <ul>
 <li>Normal: <code>space</code> — Neovim: move right. strop: the leader.</li>
-<li>Normal: <code>Q</code> — Neovim: replay the last recorded register. strop: toggle a cursor here (<code>@@</code> replays).</li>
+<li>Normal: <code>Q</code> — Neovim: replay the last recorded register. strop: plant a cursor that stays while motions move the main one; Esc ends planting (<code>@@</code> replays).</li>
 <li>Normal: <code>gd gD</code> — Neovim: go to the local or global declaration by search. strop: language-server definition and declaration.</li>
 <li>Normal: <code>gI</code> — Neovim: insert in column 1. strop: language-server implementation.</li>
 <li>Normal: <code>gr</code> — Neovim: replace with a virtual character (<code>gr{char}</code>). strop: only the prefix of the language-server keys <code>grr</code> <code>grn</code> <code>gra</code> <code>gri</code>.</li>
 <li>Normal: <code>gs</code> — Neovim: sleep. strop: switch between source and header.</li>
-<li>Normal: <code>ds cs ys</code> — Neovim: nothing (<code>s</code> is not a motion). strop: delete, change, add a surrounding pair.</li>
-<li>Visual: <code>S</code> — Neovim: change the selected lines. strop: wrap the selection in a pair (<code>C</code> and <code>R</code> change lines).</li>
+<li>Normal: <code>m</code> — Neovim: set a mark. strop: the match prefix (<code>ms</code> <code>mr</code> <code>md</code> add, replace and delete a surrounding pair, <code>mm</code> the matching bracket, <code>mi</code> <code>ma</code> select inside and around); marks are set with <code>gm</code>.</li>
+<li>Normal: <code>gm</code> — Neovim: go to the middle of the screen line. strop: set a mark (<code>gm{a-z}</code>); <code>&#x27;</code> and <code> ` </code> jump to it.</li>
+<li>Visual: <code>m</code> — Neovim: set a mark. strop: the match prefix (<code>ms</code> wraps the selection, <code>mi</code> <code>ma</code> select an object); marks are set with <code>gm</code>.</li>
 <li>Visual: <code>ctrl-c</code> — Neovim: leave Visual. strop: toggle comments on the selected lines (<code>Esc</code> leaves).</li>
 <li>Insert: <code>ctrl-e ctrl-y</code> — Neovim: insert the character below or above. strop: dismiss or accept the completion menu.</li>
 </ul>
@@ -469,14 +479,14 @@
 </ul>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="cli.html">← The command line</a><a class="pager-next" href="scripting.html">Scripts and bug reports →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.79.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.80.0</code>.</p>
   </article>
 </div>
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
     <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="../start.html">First ten minutes</a> · <a href="../engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.79.0</a> · <a href="../#palette">Palette</a></p>
+    <p><a href="../start.html">First ten minutes</a> · <a href="../engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.80.0</a> · <a href="../#palette">Palette</a></p>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
