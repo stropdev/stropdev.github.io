@@ -6,7 +6,7 @@
 <title>What changed — strop</title>
 <meta name="description" content="What changed in strop, release by release.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.80.0">
+<meta name="strop-version" content="0.81.0">
 <meta name="strop-describes" content="0.62">
 <meta name="strop-source" content="CHANGELOG.md">
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -32,8 +32,14 @@
   <h1>What changed</h1>
   <p class="lede">The last 3 releases, newest first. Tarballs and checksums are on <a href="https://github.com/stropdev/strop/releases">GitHub releases</a>.</p>
   <div class="prose">
-<h2 id="release-0-80-0-2026-11-30">0.80.0 — 2026-11-30</h2>
+<h2 id="release-0-81-0-2026-12-08">0.81.0 — 2026-12-08</h2>
 <h3 id="added">Added</h3>
+<ul>
+<li><strong>An early preview of a native Windows window.</strong> <code>crates/strop-gui</code> is a Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own with the strop icon. There is no download for it yet (<a href="https://github.com/stropdev/strop/issues/382">#382</a>): build it on Windows from a checkout with <code>cargo build --release</code> in <code>crates/strop-gui</code>, install this release inside WSL with <code>install.sh</code>, and run <code>target\release\strop-gui.exe</code>, optionally with a file (<code>strop-gui.exe C:\src\main.rs</code> opens it through <code>wslpath</code>). <code>%APPDATA%\strop\gui.toml</code> picks the WSL <code>distro</code>, <code>user</code>, starting directory (<code>cwd</code>, default <code>~</code>), the <code>strop</code> command and the <code>font</code> and <code>font_size</code> (Consolas 15 by default). The window and the editor inside WSL must speak the same protocol version; when they don't, the window says so and asks you to run <code>install.sh</code> inside WSL. It is keyboard only for now: the mouse (<a href="https://github.com/stropdev/strop/issues/398">#398</a>), the Windows clipboard for <code>+</code> and <code>*</code> (<a href="https://github.com/stropdev/strop/issues/399">#399</a>), IME composition (<a href="https://github.com/stropdev/strop/issues/375">#375</a>) and Narrator (<a href="https://github.com/stropdev/strop/issues/402">#402</a>) are not in it yet, and dropping a file on the window only says that drag and drop arrives in <a href="https://github.com/stropdev/strop/issues/409">#409</a>.</li>
+<li><strong><code>strop --ui-stdio [FILE]</code></strong> runs the editor for a program like that window: instead of drawing on a terminal, it sends the same cells the terminal would show as length-prefixed JSON messages on stdout, and reads keys, text, paste, mouse and resizes on stdin. Both sides say which protocol version they speak before any file is opened, and a mismatch ends the session with both versions named. <code>-</code> is refused as the file, because stdin carries the protocol. A clipboard copy too large for one message is refused with a visible message, and the register keeps the copied text.</li>
+</ul>
+<h2 id="release-0-80-0-2026-11-30">0.80.0 — 2026-11-30</h2>
+<h3 id="added-2">Added</h3>
 <ul>
 <li><strong>The mouse.</strong> A click puts the cursor on the character under the pointer, in the pane under the pointer, and focuses that pane; a click in the line numbers goes to the start of the line, below the text to the last line. A drag selects in Visual mode, and dragging past the top or bottom edge scrolls. A double click selects the word, a triple click the line, a right click extends the selection to the pointer and a middle click puts the <code>&quot;*</code> register there. The wheel scrolls the pane under the pointer three lines without focusing it, and moves its cursor only when the cursor's line would leave the screen; sideways it scrolls six columns. The mouse is on by default: hold Shift to select text with the terminal, or turn it off with <code>:set mouse=</code> (<code>:set mouse=a</code> turns it back on, <code>mouse = false</code> in the config file keeps it off).</li>
 <li><strong>PageUp and PageDown</strong> scroll a page, like <code>Ctrl-B</code> and <code>Ctrl-F</code>.</li>
@@ -104,40 +110,14 @@
 <ul>
 <li>Full session replay uses editor semantics version 15. Replay a 0.78 recording with 0.78, or record it again.</li>
 </ul>
-<h2 id="release-0-78-0-2026-11-28">0.78.0 — 2026-11-28</h2>
-<h3 id="performance-2">Performance</h3>
-<ul>
-<li><strong>Typing:</strong> the Linux binary now uses mimalloc as its memory allocator. A key shows in about 1 ms instead of 2–3 ms, the file finder lists the Linux kernel tree about three times faster, and most built-in speed tests run 1.25× faster or more. It uses 13–50 MB more memory.</li>
-<li><strong>Search:</strong> a lower-case <code>/</code> search no longer drops to the slow engine. The last line of a 500 MB file is found in about a tenth of a second instead of nearly a minute, and <code>*</code>, <code>#</code>, <code>\&lt;word\&gt;</code> and case-folded searches take the same fast path.</li>
-<li><strong>New lines:</strong> <code>o</code>, <code>O</code> and <code>Enter</code> respond at once in large files. The indent now comes from the syntax tree the editor already keeps, instead of a second parse: under 1 ms in a 10 MB file, where a 4.5 MB file used to take 3.5 s. After quick edits, highlighting catches up on the next frame instead of waiting for another key.</li>
-<li><strong>Very large files:</strong> files over 12 MiB are no longer parsed. They show without colours and indent from the previous line, and strop says so once.</li>
-<li><strong>Large files:</strong> opening a file no longer holds a second copy of it in memory. A 500 MB log peaks at about half the memory it did, and opens faster.</li>
-</ul>
-<h3 id="fixed-3">Fixed</h3>
-<ul>
-<li><strong>Remote links from a selection:</strong> in Visual mode, <code>&lt;space&gt;gy</code> and <code>&lt;space&gt;go</code> copy or open a link to the selected lines (<code>#L10-L20</code>) instead of refusing. <code>&lt;space&gt;gh</code> opens the selected lines' history in Normal mode, so <code>Enter</code> and <code>q</code> work there. The Visual which-key card lists these commands, and a leader key Visual does not bind says so.</li>
-<li><strong>Remote links name the right lines:</strong> a link names the committed line, even with unsaved or uncommitted edits above it. A selection that includes uncommitted lines is refused with the reason, and a request made before the file's diff is ready waits for it. A file that is not in the last commit (untracked, or renamed in the worktree) is refused instead of producing a link that 404s.</li>
-<li><strong>Line history:</strong> <code>&lt;space&gt;gh</code> on a selection looks up the committed lines it covers, and refuses lines that are not in the last commit.</li>
-<li><strong>Staged changes:</strong> the staged gutter mark and <code>&lt;space&gt;gu</code> follow a staged change that sits below unstaged insertions.</li>
-<li><strong>Discarding a deletion:</strong> <code>&lt;space&gt;gX</code> on deleted lines puts the cursor on the first restored line.</li>
-<li><strong>Search counts:</strong> search counts and <code>:s///g</code> no longer count overlapping matches of a case-sensitive pattern separately: <code>aa</code> in <code>aaaa</code> is two matches, as in Vim.</li>
-</ul>
-<h3 id="proofs-3">Proofs</h3>
-<ul>
-<li>The line arithmetic behind the git gutter, remote links and line history (a change's regions, a selection's lines, and mapping a line across a diff) now lives in the proved kernel, with machine-checked theorems about the shipped code. The proof audit also states which kernel functions are proved never to fail.</li>
-</ul>
-<h3 id="compatibility-2">Compatibility</h3>
-<ul>
-<li>Full session replay uses editor semantics version 14. Replay a 0.77 recording with 0.77, or record it again.</li>
-</ul>
   </div>
-  <p class="more"><a href="changelog-all.html">All 115 releases →</a></p>
+  <p class="more"><a href="changelog-all.html">All 116 releases →</a></p>
 </div>
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
     <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="./start.html">First ten minutes</a> · <a href="./engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.80.0</a> · <a href="./#palette">Palette</a></p>
+    <p><a href="./start.html">First ten minutes</a> · <a href="./engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.81.0</a> · <a href="./#palette">Palette</a></p>
   </div>
 </footer>
 <script src="./assets/site.js"></script>
