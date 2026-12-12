@@ -17,7 +17,7 @@ and the frames on the front page are captured from the binary by
 | `changelog.html`, `changelog-all.html` | The last three releases, and all of them, from the editor repo's `CHANGELOG.md` |
 | `CHANGELOG.md`, `install.sh` | Vendored copies from the editor repo at the released tag (`install.sh` is what `curl -fsSL https://strop.dev/install.sh` serves) |
 | `img/frame-*.svg`, `img/frames.json` | The landing page's frames and their manifest (version, captions), written by `tools/frames.py` |
-| `assets/site.css`, `assets/site.js`, `assets/favicon.svg` | The editor's seven palettes as CSS custom properties, the palette switcher and copy button, the icon |
+| `assets/site.css`, `assets/site.js`, `assets/favicon.svg` | The site's tokens and the editor's seven palettes as CSS custom properties, the palette switcher and copy button, the icon; `fonts/` holds Inter |
 | `docs.html` | Meta-refresh stub for an old link |
 | `build.py`, `tools/` | The build (`tools/md.py` is its Markdown converter), the frame capture (`frames.py`, `ansi2svg.py`, `fixture/`) and the site checker; Python 3.8+, standard library only |
 | `notes/` | Working notes, not part of the site's content |
@@ -119,15 +119,19 @@ is, with its caption and alt text. To change what a frame shows, edit its
 
 ## Palettes
 
-`assets/site.css` defines the editor's seven palettes — Hone (default), Kiln, Slate,
-Carbide, Vellum, Paper, Paper Dark — as CSS custom properties. `build.py`
-rewrites their values, and the swatches of the switcher on `/`, from the
-theme sources on every build, so the site never shows a colour the binary
-does not ship. Hone applies by default, Vellum under
-`prefers-color-scheme: light`; the switcher stores an explicit choice in
-`localStorage` (`strop-palette`) and a one-line script in each `<head>`
-applies it before first paint. Pressing the applied palette again returns to
-automatic.
+`assets/site.css` has two layers. The default is the site's own paper-and-ink
+design (warm paper and green-black ink, warm charcoal in dark under
+`prefers-color-scheme: dark`, copper accent, Inter from `assets/fonts/`, self-hosted,
+SIL OFL), written in the same ten tokens the palettes use; everything else in the
+stylesheet is derived from those tokens. On top of it sit the editor's seven
+palettes — Hone, Kiln, Slate, Carbide, Vellum, Paper, Paper Dark — as
+`:root[data-palette="…"]` blocks. `build.py` rewrites their values, and the
+swatches of the switcher on `/`, from the theme sources on every build, so the
+site never shows a palette colour the binary does not ship. Without a choice the
+default applies; the switcher stores an explicit choice in `localStorage`
+(`strop-palette`) and a one-line script in each `<head>` applies it before first
+paint. Pressing the applied palette again returns to automatic. The frames keep
+the editor's Hone colours whatever the page wears, since they are its screens.
 
 ## The Markdown converter
 

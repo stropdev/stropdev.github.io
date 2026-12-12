@@ -183,6 +183,7 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
 <meta name="strop-version" content="{html.escape(facts.version, quote=True)}">
 <meta name="strop-describes" content="{describes}">
 {source_meta}<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{root}assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/site.css">
 <script>try{{var p=localStorage.getItem("strop-palette");if(p)document.documentElement.dataset.palette=p}}catch(e){{}}</script>
 </head>
@@ -496,9 +497,8 @@ def vendor(repo: Path) -> List[str]:
 # sources so the two can never disagree. Each CSS block is located by its
 # selector; only the token values inside it are rewritten.
 PALETTES = [  # (theme file, Rust const, CSS selector that opens the block)
-    ("hone.rs", "HONE", ':root, :root[data-palette="hone"] {'),
+    ("hone.rs", "HONE", ':root[data-palette="hone"] {'),
     ("kiln.rs", "KILN", ':root[data-palette="kiln"] {'),
-    ("vellum.rs", "VELLUM", ":root:not([data-palette]) {"),
     ("vellum.rs", "VELLUM", ':root[data-palette="vellum"] {'),
     ("slate.rs", "SLATE", ':root[data-palette="slate"] {'),
     ("carbide.rs", "CARBIDE", ':root[data-palette="carbide"] {'),
