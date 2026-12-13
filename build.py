@@ -45,7 +45,7 @@ sys.path.insert(0, str(SITE / "tools"))
 from md import Document, Markdown, convert, slugify  # noqa: E402
 
 REPO_URL = "https://github.com/stropdev/strop"
-SITE_DESCRIBES = (0, 62)
+SITE_DESCRIBES = (0, 82)
 RECENT_RELEASES = 3
 
 # The docs index, by what the reader wants to do. Each entry is
@@ -64,7 +64,7 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
     ]),
     ("Editing and code", [
         ("editor", "Indentation, themes, completion and language servers",
-         "What the editor does as you type, the seven palettes, registers, windows, sessions, "
+         "What the editor does as you type, the nine palettes, registers, windows, sessions, "
          "and how language servers start."),
     ]),
     ("Terminals and other machines", [
@@ -83,7 +83,8 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
 NOT_ON_SITE = {"nucleo-decision"}
 
 PALETTE_NAMES = [  # (data-palette, name, kind), in the switcher's order
-    ("hone", "Hone", "dark · default"), ("kiln", "Kiln", "dark"),
+    ("copper", "Copper", "dark · default"), ("copper-light", "Copper Light", "light"),
+    ("hone", "Hone", "dark"), ("kiln", "Kiln", "dark"),
     ("slate", "Slate", "low-chroma dark"),
     ("carbide", "Carbide", "high-contrast dark"), ("vellum", "Vellum", "light"),
     ("paper", "Paper", "light"), ("paper-dark", "Paper Dark", "dark"),
@@ -197,6 +198,7 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
       {nav(root + "neovim.html", "From Neovim", "neovim")}
       {nav(root + "changelog.html", "Changelog", "changelog")}
       <a href="{REPO_URL}">GitHub</a>
+      <button type="button" class="appearance js-only" data-appearance aria-label="Switch between light and dark"><span aria-hidden="true">◐</span></button>
     </nav>
   </div>
 </header>
@@ -264,8 +266,10 @@ def frames_html() -> str:
         lazy = "" if i == 0 else ' loading="lazy"'
         figures.append(
             f'<figure class="frame">\n'
-            f'    <div class="frame-scroll"><img src="{frame["file"]}" width="{frame["width"]}" '
-            f'height="{frame["height"]}" alt="{html.escape(frame["alt"], quote=True)}"{lazy}></div>\n'
+            f'    <div class="frame-scroll"><picture>'
+            f'<source media="(prefers-color-scheme: light)" srcset="{frame["light"]}">'
+            f'<img src="{frame["file"]}" width="{frame["width"]}" '
+            f'height="{frame["height"]}" alt="{html.escape(frame["alt"], quote=True)}"{lazy}></picture></div>\n'
             f'    <figcaption>{frame["caption"]}</figcaption>\n'
             f'  </figure>')
     note = (f'<p class="frames-note">Each frame is the screen of strop {html.escape(manifest["version"])}, '
@@ -493,10 +497,12 @@ def vendor(repo: Path) -> List[str]:
 
 
 # --------------------------------------------------------------------------- palettes
-# The site's seven palettes are the editor's, read from the compiled-in theme
+# The site's nine palettes are the editor's, read from the compiled-in theme
 # sources so the two can never disagree. Each CSS block is located by its
 # selector; only the token values inside it are rewritten.
 PALETTES = [  # (theme file, Rust const, CSS selector that opens the block)
+    ("copper.rs", "COPPER", ':root[data-palette="copper"] {'),
+    ("copper.rs", "COPPER_LIGHT", ':root[data-palette="copper-light"] {'),
     ("hone.rs", "HONE", ':root[data-palette="hone"] {'),
     ("kiln.rs", "KILN", ':root[data-palette="kiln"] {'),
     ("vellum.rs", "VELLUM", ':root[data-palette="vellum"] {'),
@@ -521,6 +527,11 @@ def read_palette(path: Path, const: str) -> dict:
         raise SystemExit(f"{path}: no theme const {const}")
     body = text[start:text.find("\n};", start)]
     values, group = {}, None
+    ansi = re.search(r"ansi16: \[(.*?)\]", body, re.S)
+    if ansi:
+        values["ansi16"] = ["#" + value.lower() for value in re.findall(r"hex\(0x([0-9a-fA-F]{6})\)", ansi[1])]
+        if len(values["ansi16"]) != 16:
+            raise SystemExit(f"{path}: incomplete ANSI palette for {const}")
     for line in body.splitlines()[1:]:
         stripped = line.strip()
         opened = re.match(r"(\w+): \w+ \{$", stripped)

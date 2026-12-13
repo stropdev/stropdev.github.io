@@ -10,7 +10,7 @@ in any monospace font the viewer has. Nothing is redrawn or retouched — the
 output is the frame the terminal showed.
 
     python3 tools/ansi2svg.py frame.ansi frame.svg --cols 100 --rows 30 \
-        --default-bg '#15171c' --default-fg '#e6e1d6' --title '...'
+        --default-bg '#201e1c' --default-fg '#efebe3' --title '...'
 
 Cells the editor left at the terminal default (`\\e[39m` / `\\e[49m`) take
 `--default-fg` / `--default-bg`; pass the editor theme's `fg.text` and
@@ -32,16 +32,16 @@ from xml.sax.saxutils import escape
 SGR = re.compile(r"\x1b\[([0-9;]*)m")
 OTHER_ESCAPE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|[@-Z\\-_])")
 
-# The 16 ANSI colours a capture may use by index; Hone's ansi16 (0087 §4.3).
+# Standalone CLI fallback (Copper). frames.py supplies the actual palette.
 ANSI16 = [
-    "#101217", "#e8707c", "#8fc48a", "#d9a85a", "#7fb2d4", "#c99ce0", "#8ecdb8", "#cfcac0",
-    "#4a5160", "#f08a94", "#a6d6a0", "#e8a848", "#9ccbe8", "#d9b2f0", "#a8e0d0", "#e6e1d6",
+    "#2b2926", "#e0736a", "#8ccba6", "#e0b04e", "#74a9cc", "#a592d8", "#7fc1c9", "#cfc9bd",
+    "#7b766e", "#e7928b", "#a5d6ba", "#e7c175", "#93bcd7", "#b9aae1", "#9bcfd5", "#f3efe7",
 ]
 
 
-def xterm256(index: int) -> str:
+def xterm256(index: int, palette) -> str:
     if index < 16:
-        return ANSI16[index]
+        return palette[index]
     if index < 232:
         index -= 16
         steps = (0, 95, 135, 175, 215, 255)
@@ -73,7 +73,7 @@ def cell_width(ch: str) -> int:
     return 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
 
 
-def apply_sgr(style: Style, params: str) -> Style:
+def apply_sgr(style: Style, params: str, palette) -> Style:
     codes = [int(p) if p else 0 for p in params.split(";")] if params else [0]
     i = 0
     while i < len(codes):
@@ -97,13 +97,13 @@ def apply_sgr(style: Style, params: str) -> Style:
         elif c == 49:
             style = replace(style, bg=None)
         elif 30 <= c <= 37:
-            style = replace(style, fg=ANSI16[c - 30])
+            style = replace(style, fg=palette[c - 30])
         elif 90 <= c <= 97:
-            style = replace(style, fg=ANSI16[c - 90 + 8])
+            style = replace(style, fg=palette[c - 90 + 8])
         elif 40 <= c <= 47:
-            style = replace(style, bg=ANSI16[c - 40])
+            style = replace(style, bg=palette[c - 40])
         elif 100 <= c <= 107:
-            style = replace(style, bg=ANSI16[c - 100 + 8])
+            style = replace(style, bg=palette[c - 100 + 8])
         elif c in (38, 48) and i + 1 < len(codes):
             mode = codes[i + 1]
             colour = None
@@ -112,7 +112,7 @@ def apply_sgr(style: Style, params: str) -> Style:
                 colour = f"#{r:02x}{g:02x}{b:02x}"
                 i += 4
             elif mode == 5 and i + 2 < len(codes):
-                colour = xterm256(codes[i + 2])
+                colour = xterm256(codes[i + 2], palette)
                 i += 2
             else:
                 i += 1
@@ -122,14 +122,14 @@ def apply_sgr(style: Style, params: str) -> Style:
     return style
 
 
-def parse_row(line: str, cols: int) -> List[Cell]:
+def parse_row(line: str, cols: int, palette) -> List[Cell]:
     cells: List[Cell] = []
     style = Style()
     pos = 0
     for match in SGR.finditer(line):
         for ch in line[pos : match.start()]:
             emit(cells, ch, style)
-        style = apply_sgr(style, match.group(1))
+        style = apply_sgr(style, match.group(1), palette)
         pos = match.end()
     for ch in line[pos:]:
         emit(cells, ch, style)
@@ -156,14 +156,14 @@ def emit(cells: List[Cell], ch: str, style: Style) -> None:
         cells.append(Cell("", style, 0))
 
 
-def parse(text: str, cols: int, rows: int) -> List[List[Cell]]:
+def parse(text: str, cols: int, rows: int, palette=ANSI16) -> List[List[Cell]]:
     text = OTHER_ESCAPE.sub(lambda m: m.group(0) if SGR.fullmatch(m.group(0)) else "", text)
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
     if len(lines) > rows:
         raise SystemExit(f"capture has {len(lines)} rows, more than --rows {rows}")
-    grid = [parse_row(line, cols) for line in lines]
+    grid = [parse_row(line, cols, palette) for line in lines]
     while len(grid) < rows:
         grid.append([Cell(" ", Style(), 1) for _ in range(cols)])
     return grid
@@ -246,8 +246,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--rows", type=int, default=40)
     ap.add_argument("--font-size", type=float, default=14.0)
     ap.add_argument("--pad", type=float, default=12.0, help="margin around the grid, in px")
-    ap.add_argument("--default-fg", default="#e6e1d6", help="colour of cells at the terminal default foreground")
-    ap.add_argument("--default-bg", default="#15171c", help="colour of cells at the terminal default background")
+    ap.add_argument("--default-fg", default="#efebe3", help="colour of cells at the terminal default foreground")
+    ap.add_argument("--default-bg", default="#201e1c", help="colour of cells at the terminal default background")
     ap.add_argument("--title", default="A strop terminal frame")
     ap.add_argument("--desc", default="A captured terminal frame of the strop editor, rendered cell for cell.")
     args = ap.parse_args(argv)

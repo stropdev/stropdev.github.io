@@ -1,23 +1,23 @@
 #!/usr/bin/env python3
 """Render the landing page's frames from a strop binary.
 
-    python3 tools/frames.py /path/to/strop --paths /path/to/linux-paths.txt.gz
+    python3 tools/frames.py /path/to/strop --repo /path/to/strop-checkout
 
 Every frame is the released binary's own screen. For each scenario the
-script below is run twice over the same fixture:
+script below runs over the same fixture:
 
 1. through `strop headless SCRIPT FILE`, the editor's scripted driver, which
    settles its own work and prints the cell grid as plain text;
-2. through the interactive binary in a detached tmux pane, with the same
-   keys, until the pane's text equals the headless frame cell for cell.
+2. in a detached tmux pane for each of Copper and Copper Light, with the
+   same keys, until the pane's text equals the headless frame cell for cell.
 
 The headless frame has no colour, so the colours come from the pane
 (`tmux capture-pane -e`) and `ansi2svg` turns that into an SVG. A scenario
-whose two runs never agree fails; nothing is drawn or retouched.
+fails if either pane disagrees; nothing is drawn or retouched.
 
 Fixtures, both built fresh in a temporary directory:
 
-- `tree/`  one stub file per line of `--paths` (the Linux kernel's file
+- `tree/`  one stub file per line of the picker's Linux fixture (the Linux kernel's file
   list, the fixture the editor's own ranking tests use:
   `crates/strop-picker/fixtures/linux-*-paths.txt.gz` in the strop repo);
 - `tally/` `tools/fixture/project` committed to a git repository at a fixed
@@ -51,6 +51,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ansi2svg  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SITE))
+from build import read_palette  # noqa: E402
 FIXTURE = SITE / "tools" / "fixture"
 COLS, ROWS = 100, 30
 
@@ -244,10 +246,10 @@ def headless_frame(binary: Path, script: str, cwd: Path, file: Optional[str], wo
 class Pane:
     """The interactive binary in a detached tmux pane of exactly COLS×ROWS cells."""
 
-    def __init__(self, binary: Path, cwd: Path, file: Optional[str], env: Dict[str, str], socket: str):
+    def __init__(self, binary: Path, cwd: Path, file: Optional[str], env: Dict[str, str], socket: str, theme: str):
         self.tmux = ["tmux", "-L", socket, "-f", os.devnull]
         command = ["env", "-i"] + [f"{k}={v}" for k, v in env.items()]
-        command += [str(binary), "--theme", "hone"] + ([file] if file else [])
+        command += [str(binary), "--theme", theme] + ([file] if file else [])
         run(self.tmux + ["new-session", "-d", "-s", "frame", "-x", str(COLS), "-y", str(ROWS),
                          "-c", str(cwd)] + command)
 
@@ -314,12 +316,18 @@ class Pane:
         subprocess.run(self.tmux + ["kill-server"], capture_output=True)
 
 
-def hone_defaults() -> Dict[str, str]:
-    css = (SITE / "assets" / "site.css").read_text(encoding="utf-8")
-    block = css[css.index(':root, :root[data-palette="hone"] {'):]
-    block = block[:block.index("}")]
-    return {"bg": re.search(r"--bg-base: (#[0-9a-f]{6})", block).group(1),
-            "fg": re.search(r"--fg-text: (#[0-9a-f]{6})", block).group(1)}
+def capture(binary, cwd, cand, work, tag, want, theme, colours, title, alt):
+    env = editor_env(work / f"home-pane-{tag}-{theme}")
+    pane = Pane(binary, cwd, cand["file"], env, f"strop-frames-{os.getpid()}", theme)
+    try:
+        pane.drive(cand["script"])
+        pane.until(want)
+        ansi = pane.ansi()
+    finally:
+        pane.close()
+    grid = ansi2svg.parse(ansi, COLS, ROWS, colours["ansi16"])
+    return ansi2svg.render(grid, cols=COLS, font_size=14.0, default_fg=colours["fg", "text"],
+                           default_bg=colours["bg", "base"], title=title, desc=alt, pad=12.0)
 
 
 # --------------------------------------------------------------------------- main
@@ -327,8 +335,8 @@ def hone_defaults() -> Dict[str, str]:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("binary", type=Path, help="the strop binary to capture")
-    ap.add_argument("--paths", type=Path, required=True,
-                    help="file list for the large tree, one path per line (.gz or plain)")
+    ap.add_argument("--repo", type=Path, required=True,
+                    help="strop checkout matching the binary, for the file list and palettes")
     ap.add_argument("--out", type=Path, default=SITE / "img", help="where the SVGs and frames.json go")
     ap.add_argument("--only", action="append", help="render only this scenario (repeatable)")
     ap.add_argument("--keep", action="store_true", help="keep the temporary fixtures and print their path")
@@ -338,13 +346,22 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not shutil.which(tool):
             raise SystemExit(f"{tool} is required")
     version = run([str(binary), "--version"]).stdout.split()[-1]
-    colours = hone_defaults()
+    crates = args.repo.resolve() / "crates"
+    paths, = (crates / "strop-picker/fixtures").glob("linux-*-paths.txt.gz")
+    palette = crates / "strop-core/src/theme/copper.rs"
+    themes = {"copper": read_palette(palette, "COPPER"),
+              "copper-light": read_palette(palette, "COPPER_LIGHT")}
 
-    work = Path(tempfile.mkdtemp(prefix="strop-frames-"))
     manifest_path = args.out / "frames.json"
-    frames = json.loads(manifest_path.read_text())["frames"] if args.only and manifest_path.exists() else {}
+    frames = {}
+    if args.only and manifest_path.exists():
+        previous = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if previous["version"] != version or previous.get("palettes") != list(themes):
+            raise SystemExit("version or palettes changed; capture all scenes without --only")
+        frames = previous["frames"]
+    work = Path(tempfile.mkdtemp(prefix="strop-frames-"))
     try:
-        facts = {"paths": build_tree(work / "tree", args.paths)}
+        facts = {"paths": build_tree(work / "tree", paths)}
         build_tally(work / "tally")
         for scenario in SCENARIOS:
             name = scenario["name"]
@@ -360,26 +377,23 @@ def main(argv: Optional[List[str]] = None) -> int:
                 print(f"{tag}: not on this binary", file=sys.stderr)
             else:
                 raise SystemExit(f"{name}: no candidate frame matched strop {version}")
-            pane = Pane(binary, cwd, cand["file"], editor_env(work / f"home-pane-{tag}"), f"strop-frames-{os.getpid()}")
-            try:
-                pane.drive(cand["script"])
-                pane.until(want)
-                ansi = pane.ansi()
-            finally:
-                pane.close()
             alt = cand["alt"].format(**facts)
-            svg = ansi2svg.render(ansi2svg.parse(ansi, COLS, ROWS), cols=COLS, font_size=14.0,
-                                  default_fg=colours["fg"], default_bg=colours["bg"],
-                                  title=f"strop {version}: {scenario['tab'].lower()}", desc=alt, pad=12.0)
-            out = args.out / f"frame-{name}.svg"
-            out.write_text(svg, encoding="utf-8")
+            title = f"strop {version}: {scenario['tab'].lower()}"
+            files = {}
+            for theme, colours in themes.items():
+                svg = capture(binary, cwd, cand, work, tag, want, theme, colours, title, alt)
+                suffix = "-light" if theme == "copper-light" else ""
+                out = args.out / f"frame-{name}{suffix}.svg"
+                out.write_text(svg, encoding="utf-8")
+                files[theme] = f"img/{out.name}"
+                print(f"wrote {out} ({tag}, {len(svg)} bytes)", file=sys.stderr)
             width, height = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
-            frames[name] = {"file": f"img/{out.name}", "tab": scenario["tab"], "surface": cand["id"],
+            frames[name] = {"file": files["copper"], "light": files["copper-light"],
+                            "tab": scenario["tab"], "surface": cand["id"],
                             "width": round(float(width)), "height": round(float(height)),
                             "caption": cand["caption"].format(**facts), "alt": alt}
-            print(f"wrote {out} ({tag}, {len(svg)} bytes)", file=sys.stderr)
         order = [s["name"] for s in SCENARIOS if s["name"] in frames]
-        manifest = {"version": version, "cols": COLS, "rows": ROWS, "palette": "hone",
+        manifest = {"version": version, "cols": COLS, "rows": ROWS, "palettes": list(themes),
                     "frames": {n: frames[n] for n in order}}
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {manifest_path} (strop {version})", file=sys.stderr)

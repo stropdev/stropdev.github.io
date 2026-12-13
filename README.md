@@ -17,7 +17,7 @@ and the frames on the front page are captured from the binary by
 | `changelog.html`, `changelog-all.html` | The last three releases, and all of them, from the editor repo's `CHANGELOG.md` |
 | `CHANGELOG.md`, `install.sh` | Vendored copies from the editor repo at the released tag (`install.sh` is what `curl -fsSL https://strop.dev/install.sh` serves) |
 | `img/frame-*.svg`, `img/frames.json` | The landing page's frames and their manifest (version, captions), written by `tools/frames.py` |
-| `assets/site.css`, `assets/site.js`, `assets/favicon.svg` | The site's tokens and the editor's seven palettes as CSS custom properties, the palette switcher and copy button, the icon; `fonts/` holds Inter |
+| `assets/site.css`, `assets/site.js`, `assets/favicon.svg` | The site's tokens and the editor's nine palettes as CSS custom properties, the palette switcher and copy button, the icon; `fonts/` holds Inter |
 | `docs.html` | Meta-refresh stub for an old link |
 | `build.py`, `tools/` | The build (`tools/md.py` is its Markdown converter), the frame capture (`frames.py`, `ansi2svg.py`, `fixture/`) and the site checker; Python 3.8+, standard library only |
 | `notes/` | Working notes, not part of the site's content |
@@ -29,8 +29,7 @@ tree whose `Cargo.toml` version has no `CHANGELOG.md` entry), with the
 released binary:
 
 ```sh
-python3 tools/frames.py /path/to/strop-binary \
-    --paths /path/to/strop/crates/strop-picker/fixtures/linux-7.4-rc2-paths.txt.gz
+python3 tools/frames.py /path/to/strop-binary --repo /path/to/strop
 python3 build.py /path/to/strop
 python3 tools/check_site.py .
 git add -A && git commit -m "Publish strop X.Y.Z"
@@ -48,9 +47,9 @@ source tree and set of frames.
 ### The site describes one release
 
 The copy in `src/` describes strop as of `SITE_DESCRIBES` in `build.py`
-(0.62). Built from an older tree, every page carries a "Preview" line, and
+(0.82). Built from an older tree, every page carries a "Preview" line, and
 `check_site.py` reports keys that tree does not have yet, and frames of an
-older version, as pending instead of failing. From 0.62 on the line is gone
+older version, as pending instead of failing. From 0.82 on the line is gone
 and either one fails. When the
 copy is next rewritten ahead of a release, raise `SITE_DESCRIBES`.
 
@@ -75,33 +74,32 @@ It also prints the contrast ratios of each palette's text tokens.
 
 ## The frames
 
-The three frames on the landing page (find, search and replace, git) are the
+The four scenes on the landing page (find, search and replace, git, help) are the
 released binary's own screens, never drawings. One command makes them:
 
 ```sh
-python3 tools/frames.py /path/to/strop-binary --paths PATHS.txt.gz
+python3 tools/frames.py /path/to/strop-binary --repo /path/to/strop
 ```
 
-It needs `tmux` and `git`, takes about fifteen seconds, and is
-byte-reproducible for a given binary.
+It needs `tmux`, `git` and a checkout at the same tag as the binary.
 
 How it works, and why it is honest:
 
 - `strop headless SCRIPT FILE` is the editor's scripted driver. Its `frame`
   directive prints the cell grid as plain text, with no colour. So each
-  scenario's script is run twice over the same fixture: once headless, for
-  the settled text, and once in the interactive binary inside a detached
+  scenario runs over the same fixture headless, for the settled text, and
+  in each colour scheme in the interactive binary inside a detached
   tmux pane, with the same keys. The pane is captured with colour
   (`tmux capture-pane -e`) only once its text equals the headless frame cell
   for cell; if the two never agree the run fails.
 - `tools/ansi2svg.py` turns the capture into an SVG: one rect per background
   run, one text run per style run, each pinned to its cells.
 - The editor runs with an empty `HOME` and a `PATH` of `/usr/bin:/bin`, in
-  the Hone palette, at 100×30 cells.
+  Copper and Copper Light, at 100×30 cells.
 
 Fixtures, built fresh in a temporary directory on every run:
 
-- the large tree: one two-line stub file per line of `--paths`. Use the
+- the large tree: one two-line stub file per path from the
   Linux kernel file list the editor's ranking tests use
   (`crates/strop-picker/fixtures/linux-*-paths.txt.gz`, in the strop repo
   from 0.60). The stubs say they are stubs, and so does the caption;
@@ -123,15 +121,16 @@ is, with its caption and alt text. To change what a frame shows, edit its
 design (warm paper and green-black ink, warm charcoal in dark under
 `prefers-color-scheme: dark`, copper accent, Inter from `assets/fonts/`, self-hosted,
 SIL OFL), written in the same ten tokens the palettes use; everything else in the
-stylesheet is derived from those tokens. On top of it sit the editor's seven
-palettes — Hone, Kiln, Slate, Carbide, Vellum, Paper, Paper Dark — as
+stylesheet is derived from those tokens. On top of it sit the editor's nine
+palettes — Copper, Copper Light, Hone, Kiln, Slate, Carbide, Vellum, Paper, Paper Dark — as
 `:root[data-palette="…"]` blocks. `build.py` rewrites their values, and the
 swatches of the switcher on `/`, from the theme sources on every build, so the
 site never shows a palette colour the binary does not ship. Without a choice the
 default applies; the switcher stores an explicit choice in `localStorage`
 (`strop-palette`) and a one-line script in each `<head>` applies it before first
-paint. Pressing the applied palette again returns to automatic. The frames keep
-the editor's Hone colours whatever the page wears, since they are its screens.
+paint. Pressing the applied palette again returns to automatic. The header button switches
+between Copper and Copper Light. Each frame uses the editor capture for the
+page's light or dark scheme; changing palettes never recolours a capture.
 
 ## The Markdown converter
 

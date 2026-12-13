@@ -3,11 +3,11 @@
    paper and green-black ink in light, warm charcoal in dark (it follows the
    system setting), copper for links and the one call to action, Inter for text.
    Its palette is inspired by Sanzo Wada's "A Dictionary of Color Combinations".
-   Alongside it sit the editor's seven palettes, the same hex values the binary
+   Alongside it sit the editor's nine palettes, the same hex values the binary
    compiles in; build.py rewrites those from the theme sources. The switcher on
    the landing page stores an explicit choice in `data-palette` on <html>, and a
    palette overrides the default completely. The frames are the editor's own
-   screens and keep Hone's colours. */
+   screens in Copper and Copper Light. */
 
 @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
@@ -40,7 +40,20 @@
   }
 }
 
-/* HONE — the editor's default: graphite base, amber accent. */
+/* The editor uses slightly stronger steps between planes than the website. */
+:root[data-palette="copper"] {
+  color-scheme: dark;
+  --bg-base: #201e1c; --bg-surface: #2a2826; --bg-raised: #35322f; --bg-selection: #60422e;
+  --fg-text: #efebe3; --fg-secondary: #c3bdb3; --fg-muted: #9c968d; --fg-faint: #625d57;
+  --accent: #e08a52; --on-accent: #1f130b;
+}
+:root[data-palette="copper-light"] {
+  color-scheme: light;
+  --bg-base: #f7f4ed; --bg-surface: #efebe1; --bg-raised: #e2ddd1; --bg-selection: #dfbf9f;
+  --fg-text: #1d2320; --fg-secondary: #464d47; --fg-muted: #636b64; --fg-faint: #a39f96;
+  --accent: #9a4a1e; --on-accent: #ffffff;
+}
+/* HONE — graphite base, amber accent. */
 :root[data-palette="hone"] {
   color-scheme: dark;
   --bg-base: #15171c; --bg-surface: #1c1f25; --bg-raised: #23272f; --bg-selection: #30405a;
@@ -130,7 +143,9 @@ th code, td code { font-size: .9em; }
 .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; border-bottom: 1px dashed var(--line-strong); }
 .brand { font: 700 1.2rem/1 var(--mono); letter-spacing: -.03em; text-decoration: none; color: var(--fg-text); }
 .brand::after { content: "▮"; color: var(--accent); margin-left: 2px; }
-.top nav { display: flex; gap: .2rem 1.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.top nav { display: flex; align-items: center; gap: .2rem 1.4rem; flex-wrap: wrap; justify-content: flex-end; }
+.appearance { cursor: pointer; background: transparent; color: var(--accent); font: 1.5rem/1 var(--sans); border: 1px solid var(--line); border-radius: 50%; width: 2.35rem; height: 2.35rem; padding: 0; }
+.appearance:hover { border-color: var(--accent); background: var(--fill); }
 .top nav a { font-size: .92rem; text-decoration: none; color: var(--fg-secondary); padding: .3rem 0; }
 .top nav a:hover { color: var(--fg-text); }
 .top nav a[aria-current="page"] { color: var(--fg-text); box-shadow: 0 2px 0 var(--accent); }
@@ -182,8 +197,8 @@ html:not(.js) .js-only { display: none; }
 .frame-pick:nth-of-type(2):focus-visible ~ .frame-tabs label:nth-of-type(2),
 .frame-pick:nth-of-type(3):focus-visible ~ .frame-tabs label:nth-of-type(3),
 .frame-pick:nth-of-type(4):focus-visible ~ .frame-tabs label:nth-of-type(4) { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* The frame is a window of its own: it keeps the editor's background (Hone) whatever the page wears. */
-.frame-scroll { border-radius: var(--r-card); background: #15171c; overflow: hidden; box-shadow: var(--shadow-window); }
+/* Real screen captures follow the page's light or dark appearance. */
+.frame-scroll { border-radius: var(--r-card); background: var(--bg-surface); overflow: hidden; box-shadow: var(--shadow-window); }
 .frame img { display: block; width: 100%; height: auto; }
 .frame figcaption { margin-top: 1rem; font-size: .95rem; color: var(--fg-secondary); max-width: 84ch; }
 .frames-note { margin-top: .6rem; font-size: .85rem; color: var(--fg-muted); }
@@ -305,8 +320,13 @@ html:not(.js) .js-only { display: none; }
   .shell { width: min(var(--page), 100% - 2rem); }
   .hero { padding-top: 2.5rem; }
   .section { padding-top: 3rem; margin-top: 3rem; }
-  .top-inner { flex-wrap: wrap; padding-block: .6rem; gap: .2rem 1rem; }
-  .top nav { gap: .1rem 1.1rem; justify-content: flex-start; }
+  .top-inner { position: relative; flex-direction: column; align-items: flex-start; padding-block: .6rem; gap: .2rem; }
+  .top nav { width: 100%; gap: .1rem .5rem; justify-content: space-between; }
+  .top nav a { font-size: clamp(.78rem, 3.8vw, .92rem); }
+  .appearance { position: absolute; right: 0; top: .25rem; width: 2rem; height: 2rem; }
+  .cmd { padding: .65rem; }
+  .cmd code { font-size: clamp(.7rem, 2.88vw, .9rem); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .frame-tabs label { padding: .5rem .55rem; font-size: .82rem; }
   .platform { padding-left: 0; }
   .prose td:first-child { white-space: normal; }
 }

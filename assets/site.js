@@ -5,8 +5,15 @@ document.documentElement.classList.add("js");
 
 (function () {
   var KEY = "strop-palette";
-  var PALETTES = ["hone", "kiln", "slate", "carbide", "vellum", "paper", "paper-dark"];
+  var PALETTES = ["copper", "copper-light", "hone", "kiln", "slate", "carbide", "vellum", "paper", "paper-dark"];
   var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-set-palette]"));
+
+  var appearance = document.querySelector("[data-appearance]");
+  var preference = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function isDark() {
+    return getComputedStyle(document.documentElement).colorScheme === "dark";
+  }
 
   function current() {
     return document.documentElement.dataset.palette || null;
@@ -14,6 +21,13 @@ document.documentElement.classList.add("js");
 
   function reflect() {
     var name = current();
+    var dark = isDark();
+    var label = dark ? "Switch to Copper Light" : "Switch to Copper (dark)";
+    appearance.setAttribute("aria-label", label);
+    appearance.title = label;
+    document.querySelectorAll(".frame source").forEach(function (source) {
+      source.media = dark ? "not all" : "all";
+    });
     buttons.forEach(function (button) {
       button.setAttribute("aria-pressed", button.dataset.setPalette === name ? "true" : "false");
     });
@@ -34,11 +48,15 @@ document.documentElement.classList.add("js");
 
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
-      // Pressing the applied palette again returns to automatic (Hone, or Vellum in light mode).
+      // Pressing the selected palette again returns to the system preference.
       set(button.dataset.setPalette === current() ? null : button.dataset.setPalette);
     });
   });
 
+  appearance.addEventListener("click", function () {
+    set(isDark() ? "copper-light" : "copper");
+  });
+  preference.addEventListener("change", reflect);
   if (current() && PALETTES.indexOf(current()) === -1) set(null);
   reflect();
 })();

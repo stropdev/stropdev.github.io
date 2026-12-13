@@ -74,6 +74,11 @@ class Page(html.parser.HTMLParser):
         if a.get("src"):
             self.links.append(a["src"])
             self.loads.append(a["src"])
+        for candidate in a.get("srcset", "").split(","):
+            if candidate.strip():
+                src = candidate.split()[0]
+                self.links.append(src)
+                self.loads.append(src)
         if tag in ("kbd", "code"):
             self._text = []
         elif self._chord is not None:
@@ -218,7 +223,13 @@ def main() -> int:
             if not frames.exists():
                 problems.append("img/frames.json is missing; run tools/frames.py")
             else:
-                captured = json.loads(frames.read_text(encoding="utf-8"))["version"]
+                manifest = json.loads(frames.read_text(encoding="utf-8"))
+                captured = manifest["version"]
+                if manifest.get("palettes") != ["copper", "copper-light"]:
+                    problems.append("expected Copper and Copper Light captures")
+                for name, scene in manifest["frames"].items():
+                    if not scene.get("light") or scene["light"] == scene["file"]:
+                        problems.append(f"{name}: missing separate light capture")
                 if captured != built and preview:
                     pending.append(f"img/frames.json: frames are of strop {captured}; capture them from {describes}")
                 elif captured != built:
