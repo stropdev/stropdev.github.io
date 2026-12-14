@@ -598,6 +598,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "languages": str(facts.languages),
         "claims": "".join(f"<li>{html.escape(c)}</li>" for c in facts.claims),
         "frames": frames_html(),
+        "engraving": (SITE / "src/engraving.svg").read_text(encoding="utf-8").strip(),
         "palettes": palettes_html(repo),
         **compat_slots(repo),
     }

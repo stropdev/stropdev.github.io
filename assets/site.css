@@ -244,12 +244,18 @@ html:not(.js) .js-only { display: none; }
 .home h1, .home h2 { font: 400 1em/1.08 var(--serif, Georgia, "Times New Roman", serif); letter-spacing: -.04em; }
 .home h2 { font-size: clamp(2.1rem, 3.6vw, 2.85rem); }
 .hero, .spread, .tools { display: grid; gap: 2rem 4%; padding-block: clamp(2.75rem, 5.5vw, 4.75rem); }
-.hero, .spread { grid-template-columns: minmax(0, 39fr) minmax(0, 57fr); }
-.hero { padding-top: clamp(2rem, 4.5vw, 4rem); }
-.intro { padding-top: .85rem; }
-.hero h1 { font-size: clamp(3rem, 6.15vw, 4.75rem); line-height: .99; letter-spacing: -.05em; }
-.hero h1 em { display: block; color: var(--accent); }
-.hero h1 em::after { content: ""; display: inline-block; width: .32em; height: .75em; margin-left: .1em; background: currentColor; vertical-align: -.04em; }
+.spread { grid-template-columns: minmax(0, 39fr) minmax(0, 57fr); }
+.hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; padding-block: clamp(2rem, 4.5vw, 4rem); }
+.hero h1 { font-size: clamp(2.7rem, 5.4vw, 4.65rem); line-height: 1.04; letter-spacing: -.05em; }
+.hero h1 em { color: var(--accent); }
+.engraving {
+  --forest: light-dark(#214434, #9cc3ac);
+  --ribbon: light-dark(#224a38, #39654e);
+  --face: var(--bg-surface);
+  --paper: var(--bg-base);
+  --copper: var(--accent);
+  width: 100%; color: var(--forest);
+}
 .hero .lede { max-width: 41ch; margin-top: 1.45rem; font-size: clamp(1rem, 1.5vw, 1.125rem); }
 .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.25rem; margin-block: 1.4rem 1.65rem; font-size: .92rem; font-weight: 550; }
 .start-link { display: inline-flex; align-items: center; gap: 1rem; padding: .78rem 1.1rem; border-radius: var(--r-control); background: var(--accent); color: var(--on-accent); font-weight: 650; text-decoration: none; }
@@ -263,7 +269,9 @@ html:not(.js) .js-only { display: none; }
 .copy-status { min-height: 1.6em; font: .8125rem/1.6 var(--mono); color: var(--accent); }
 
 /* The native radio group selects real captures, even without JavaScript. */
-.frames { position: relative; }
+.plates { padding-block: clamp(2rem, 5vw, 4rem); background: var(--bg-surface); border-top: 1px solid var(--line-strong); }
+.plates .shell { max-width: 56rem; }
+.frames { position: relative; margin-top: 1.5rem; }
 .frame-pick { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .frame-tabs { display: flex; flex-wrap: wrap; column-gap: clamp(.75rem, 2.25vw, 2rem); margin-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
 .frame-tabs label { margin-bottom: -1px; padding: .75rem .12rem; border-bottom: 2px solid transparent; font: 550 .94rem/1.4 var(--sans); color: var(--fg-secondary); cursor: pointer; }
@@ -315,17 +323,15 @@ html:not(.js) .js-only { display: none; }
 .palette-note { font-size: .9rem; }
 
 @media (max-width: 64rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); row-gap: 1rem; }
-  .intro { display: grid; grid-template-columns: minmax(0, 39fr) minmax(0, 57fr); column-gap: 4%; align-items: center; padding: 0; }
-  .hero .lede { margin-top: 0; }
   .spread { grid-template-columns: minmax(0, 1fr); }
   .spread > :first-child { max-width: 60ch; }
   .tools { grid-template-columns: minmax(0, 1fr); }
   .tools p { margin-top: .6rem; max-width: 70ch; }
 }
 @media (max-width: 47rem) {
-  .intro { display: block; }
-  .hero h1 { font-size: clamp(2.6rem, 15vw, 4.5rem); }
+  .hero { grid-template-columns: minmax(0, 1fr); row-gap: .75rem; }
+  .engraving { max-width: 24rem; margin-inline: auto; }
+  .hero h1 { font-size: clamp(2rem, 11.5vw, 4.5rem); }
   .hero .lede { margin-top: 1.25rem; }
   .palette-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .frame img { min-width: 44rem; }

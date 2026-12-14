@@ -1,5 +1,5 @@
 <!--
-title: strop — Vim’s keys. Nothing to configure.
+title: strop — A terminal editor, finely honed.
 description: strop is a modal editor for the terminal with Vim’s keys, project search and replace, Git, language server support and SSH editing. One static binary for Linux and WSL on x86_64.
 class: home
 -->
@@ -7,13 +7,13 @@ class: home
   <div class="intro">
     <div>
       <p class="eyebrow">strop v{{version}} · Alpha</p>
-      <h1 id="hero-title">Vim’s keys.<br>Nothing to <em>configure.</em></h1>
+      <h1 id="hero-title">A terminal editor,<br><em>finely honed.</em></h1>
     </div>
     <div>
-      <p class="lede">strop is a modal editor for the terminal. One static binary lets you find files, edit search results and stage Git hunks. No plugins to install.</p>
+      <p class="lede">Write with Vim’s keys. Search a project, edit the matches and stage the result in Git. One static binary, no plugins to install.</p>
       <div class="hero-links">
         <a class="start-link" href="start.html">First ten minutes <span aria-hidden="true">→</span></a>
-        <a href="neovim.html">Coming from Neovim?</a>
+        <a href="#plates">See the editor <span aria-hidden="true">↓</span></a>
       </div>
       <div class="install-line">
         <code>curl -fsSL https://strop.dev/install.sh | sh</code>
@@ -23,9 +23,16 @@ class: home
       <p class="copy-status" data-copy-status role="status"></p>
     </div>
   </div>
-  <section class="frames" aria-label="Editor screenshots">
-    {{frames}}
-  </section>
+  {{engraving}}
+</section>
+
+<section class="plates" id="plates" aria-labelledby="plates-title">
+  <div class="shell">
+    <h2 id="plates-title">The editor in use</h2>
+    <div class="frames">
+      {{frames}}
+    </div>
+  </div>
 </section>
 
 <section class="spread shell" id="does" aria-labelledby="does-title">
