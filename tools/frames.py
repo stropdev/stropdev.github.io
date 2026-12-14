@@ -61,6 +61,24 @@ COLS, ROWS = 100, 30
 # contain, and `caption` is what the page says under it.
 SCENARIOS = [
     {
+        "name": "code",
+        "tab": "Code",
+        "candidates": [
+            {
+                "id": "source",
+                "project": "tally",
+                "file": "src/ledger.rs",
+                "script": "settle\nkeys 18G^\nsettle\n",
+                "expect": ["impl Ledger", "self.entries.push(entry);", "18:9"],
+                "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank "
+                           "character. Follow the bracket beside the current block, or look for the matching "
+                           "line number and position in the status line.",
+                "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, "
+                       "column 9, inside the push method.",
+            },
+        ],
+    },
+    {
         "name": "find",
         "tab": "Find",
         "candidates": [
@@ -80,7 +98,7 @@ SCENARIOS = [
     },
     {
         "name": "replace",
-        "tab": "Search and replace",
+        "tab": "Replace",
         "candidates": [
             {
                 "id": "replace",

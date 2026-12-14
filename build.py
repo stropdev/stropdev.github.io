@@ -264,8 +264,8 @@ def frames_html() -> str:
         raise SystemExit("img/frames.json is missing; run tools/frames.py (see README)")
     manifest = json.loads(path.read_text(encoding="utf-8"))
     frames = list(manifest["frames"].items())
-    if not 1 <= len(frames) <= 4:
-        raise SystemExit("the frame tabs are styled for one to four frames")
+    if not 1 <= len(frames) <= 5:
+        raise SystemExit("the frame tabs are styled for one to five frames")
     picks, tabs, figures = [], [], []
     for i, (name, frame) in enumerate(frames):
         picks.append(f'<input class="frame-pick" type="radio" name="frame" id="pick-{name}"'

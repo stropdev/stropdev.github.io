@@ -74,7 +74,7 @@ It also prints the contrast ratios of each palette's text tokens.
 
 ## The frames
 
-The four scenes on the landing page (find, search and replace, git, help) are the
+The five scenes on the landing page (code, find, replace, Git, help) are the
 released binary's own screens, never drawings. One command makes them:
 
 ```sh
