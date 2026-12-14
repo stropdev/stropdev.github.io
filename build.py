@@ -68,7 +68,9 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
          "and how language servers start."),
     ]),
     ("Terminals and other machines", [
+        ("your-terminal", "Choosing a terminal", "What your terminal needs to display strop and send keys correctly."),
         ("terminal", "Terminals", "A shell in a split whose output you can search and yank from."),
+        ("gui", "The Windows window", "Build the preview frontend for Windows and connect it to strop inside WSL."),
         ("remote", "Edit over SSH", "Open files and directories on another machine with plain OpenSSH."),
     ]),
     ("Reference", [
@@ -134,7 +136,7 @@ def parse_claims(path: Path) -> List[str]:
     m = re.search(r"def claims : List Name := \[(.*?)\]", text, re.S)
     if not m:
         raise SystemExit("Audit.lean: no claims list")
-    names = re.findall(r"``Strop\.Kernel\.([A-Za-z0-9_]+)", m.group(1))
+    names = re.findall(r"``Strop\.Kernel\.([\w.']+)", m.group(1))
     if not names:
         raise SystemExit("Audit.lean: claims list is empty")
     return names
@@ -333,7 +335,10 @@ def build_docs(repo: Path, facts: Facts) -> List[str]:
         except ValueError as e:
             raise SystemExit(f"docs/{name}.md: {e}")
     # A document the table above does not know keeps the repository's own title and lead.
-    extra = [(n, html.escape(docs[n].title), docs[n].lead) for n in present if n not in listed]
+    # Card titles and summaries live inside a single link, even for a
+    # document whose first paragraph contains its own links.
+    extra = [(n, html.escape(docs[n].title), html.escape(strip_tags(docs[n].lead)))
+             for n in present if n not in listed]
     if extra:
         groups.append(("More", extra))
     order = [entry for _, entries in groups for entry in entries]
@@ -435,8 +440,9 @@ def compat_slots(repo: Path) -> Dict[str, str]:
         if title in ("Missing", "Reassigned"):
             continue
         count = len(re.findall(r"^- `✓", sections[title], flags=re.M))
+        label = f"{count} rows" if count else "Notes"
         rows.append(f'<li><a href="docs/vim-compat.html#{slugify(title)}">{html.escape(title)}</a>'
-                    f'<span>{count} rows</span></li>')
+                    f'<span>{label}</span></li>')
     return {
         "compat_sections": "\n      ".join(rows),
         "compat_missing": rendered("Missing", "0.59"),

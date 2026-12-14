@@ -61,6 +61,8 @@ class Page(html.parser.HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "a" and "a" in self.stack:
+            self.errors.append(f"nested link at line {self.getpos()[0]}")
         if "id" in a:
             if a["id"] in self.ids:
                 self.errors.append(f"duplicate id {a['id']}")
