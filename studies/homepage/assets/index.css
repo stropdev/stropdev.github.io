@@ -1,0 +1,15 @@
+.mast{gap:26px}.theme{margin-left:auto}
+main{padding-block:clamp(40px,5vw,76px)}
+h1{font:400 clamp(52px,6vw,84px)/1.05 var(--serif);letter-spacing:-.055em}em{color:var(--copper)}.lead{margin:16px 0 40px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,32px)}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--face);box-shadow:0 8px 14px -12px var(--shadow)}
+.card:hover{box-shadow:0 16px 24px -12px var(--shadow);transform:translateY(-4px);border-color:var(--copper)}
+.art{aspect-ratio:1.52;overflow:hidden;display:grid;place-items:center;background:var(--paper);color:var(--forest);border-bottom:1px solid var(--line)}
+.engraving{width:72%;height:100%}.card:nth-child(2) .art{background:radial-gradient(#bbe2c738 1px,transparent 1px) 0 0/12px 12px,#173c30}
+.mini-keys{width:55%;display:grid;gap:13% 5%;transform:rotate(-10deg) skew(5deg);grid-template-columns:repeat(3,1fr);padding-bottom:11%}
+.mini-keys span{display:grid;place-items:center;aspect-ratio:1.1;background:#faf6e9;box-shadow:-1px 2px #d8d5c9,-2px 4px #aba79d,-3px 6px #aba79d,-4px 8px #aba79d,-5px 10px #928e84;color:#173c30;font:600 clamp(15px,1.6vw,24px) var(--mono);border-radius:7px}
+.mini-keys span:last-child{grid-column:1/-1;aspect-ratio:3.6;background:#f2b17a;color:#492910;box-shadow:-1px 2px #d38350,-2px 4px #a2522e,-3px 6px #a2522e,-4px 8px #a2522e,-5px 10px #843c20}
+.card:last-child .art{background:#161513}.art img{width:89%;border:1px solid #504d49;border-radius:4px}
+.description{padding:clamp(18px,2vw,32px)}.eyeline{font-size:11px;letter-spacing:.06em}h2{display:flex;align-items:center;justify-content:space-between;font-size:clamp(22px,2.1vw,30px);letter-spacing:-.05em;margin-block:9px}h2 svg{flex:none;color:var(--copper)}.description p{color:var(--muted);font-size:15px}
+@media(max-width:830px){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:1fr 1.4fr}.art{height:100%;aspect-ratio:auto}.mast{gap:12px}}
+@media(max-width:600px){.card{display:block}.art{aspect-ratio:1.9;height:auto}.engraving{width:56%}.mini-keys{width:44%}.art img{width:72%}.version{font-size:10px;letter-spacing:0}.mast{gap:8px}.lead{margin-bottom:24px}h1{font-size:48px}.cards{gap:22px}}
