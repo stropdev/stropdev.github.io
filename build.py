@@ -167,6 +167,7 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
         cur = ' aria-current="page"' if key == current else ""
         return f'<a href="{href}"{cur}>{label}</a>'
 
+    mark = f"{root}assets/mark.svg"
     describes = ".".join(str(n) for n in SITE_DESCRIBES)
     preview = (f'<p class="preview-note">Preview: this site describes strop {describes}. It was built from '
                f'{html.escape(facts.version)}, which does not have all of it yet.</p>\n' if facts.preview else "")
@@ -183,7 +184,7 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
 <meta name="color-scheme" content="dark light">
 <meta name="strop-version" content="{html.escape(facts.version, quote=True)}">
 <meta name="strop-describes" content="{describes}">
-{source_meta}<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+{source_meta}<link rel="icon" href="{mark}" type="image/svg+xml">
 <link rel="preload" href="{root}assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/site.css">
 <script>try{{var p=localStorage.getItem("strop-palette");if(p)document.documentElement.dataset.palette=p}}catch(e){{}}</script>
@@ -192,23 +193,28 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="shell top-inner">
-    <a class="brand" href="{root}">strop</a>
+    <a class="brand" href="{root}" aria-label="strop home"><img src="{mark}" width="32" height="32" alt="">strop</a>
     <nav aria-label="Site">
       {nav(root + "docs/", "Docs", "docs")}
       {nav(root + "neovim.html", "From Neovim", "neovim")}
       {nav(root + "changelog.html", "Changelog", "changelog")}
-      <a href="{REPO_URL}">GitHub</a>
-      <button type="button" class="appearance js-only" data-appearance aria-label="Switch between light and dark"><span aria-hidden="true">◐</span></button>
+      <a href="{REPO_URL}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
+    <button type="button" class="appearance js-only" data-appearance aria-label="Switch between light and dark"></button>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 {preview}{body}
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="{root}start.html">First ten minutes</a> · <a href="{root}engineering.html">Engineering</a> · <a href="{REPO_URL}/releases/latest">Release v{html.escape(facts.version)}</a> · <a href="{root}#palette">Palette</a></p>
+    <p>© 2026 <a href="https://github.com/tknawara">Tarek Nawara</a> · MIT license</p>
+    <nav aria-label="More">
+      <a href="{root}start.html">First ten minutes</a>
+      <a href="{root}engineering.html">Engineering</a>
+      <a href="{root}#palette">Palette</a>
+      <a href="{REPO_URL}/releases/latest">Release <span class="mono">v{html.escape(facts.version)}</span></a>
+    </nav>
   </div>
 </footer>
 <script src="{root}assets/site.js"></script>
