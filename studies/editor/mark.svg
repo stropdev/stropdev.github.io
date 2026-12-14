@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A folded strip forms the S; a block cursor completes its top line. -->
+  <rect width="32" height="32" rx="6" fill="#201e1c"/>
+  <path fill="#efebe3" d="M4 10L10 4H20V10H10V13H22L28 19V22L22 28H4L10 22H22V19H10L4 13Z"/>
+  <rect x="22" y="4" width="6" height="6" fill="#e08a52"/>
+</svg>

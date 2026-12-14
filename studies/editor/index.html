@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strop · Copper editor studies</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="plates.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="mark.svg" width="32" height="32" alt="">strop</div>
+    <span class="edition label">Editor studies</span>
+    <div class="switch" role="group" aria-label="Palette">
+      <button data-theme="dark" aria-pressed="false" aria-label="Copper" title="Copper">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 0 0 10 10Z"/></svg>
+        <span>Copper</span>
+      </button>
+      <button data-theme="light" aria-pressed="true" aria-label="Copper Light" title="Copper Light">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <span>Copper Light</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Copper, <em>in detail.</em></h1>
+        <p>Three proposals for Strop’s terminal grid. Not shipped features.</p>
+      </div>
+      <svg class="proof" aria-hidden="true" viewBox="0 0 246 104" fill="none" stroke="currentColor">
+        <defs>
+          <pattern id="grid" width="14" height="22" patternUnits="userSpaceOnUse"><path d="M14 0H0V22"/></pattern>
+          <pattern id="hatch" width="4" height="4" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0V4"/></pattern>
+        </defs>
+        <path d="M1 9h12M7 3v12m226-6h12m-6-6v12M1 95h12M7 89v12m226-6h12m-6-6v12"/>
+        <g transform="matrix(1 -.19 .53 .72 21 48)">
+          <path d="M0 18h168v66H0Z" fill="url(#hatch)" opacity=".5"/>
+          <path d="M0 0h168v74H0Z" fill="var(--paper)"/>
+          <path d="M0 66h168v8H0Z" fill="url(#hatch)"/>
+          <path d="M0 0h168v66H0Z" fill="url(#grid)"/>
+          <path d="M14 22h70v22H14Zm84 0h42v22H98Z" fill="currentColor"/>
+          <path d="M84-15v59m14-59v59" stroke="var(--accent)" stroke-dasharray="3 3"/>
+          <path d="M84-10h14v22H84Z" fill="#e08a52" stroke="var(--accent)"/>
+          <path d="M84 12h14v6H84Z" fill="var(--accent)" stroke="var(--accent)"/>
+        </g>
+      </svg>
+    </div>
+    <noscript>Enable JavaScript to switch the mockups, or open the unmodified <a href="reference/frame-git.svg">Git</a> and <a href="reference/frame-replace.svg">search</a> captures.</noscript>
+    <div id="studies" role="group" aria-label="Editor study">
+      <button data-study="git" aria-pressed="true"><span>01</span> Hunk rail</button>
+      <button data-study="code" aria-pressed="false"><span>02</span> Threadline</button>
+      <button data-study="replace" aria-pressed="false"><span>03</span> Paired ink</button>
+    </div>
+    <div class="workspace">
+      <section aria-label="Compare screens">
+        <div class="tools">
+          <div class="switch" role="group" aria-label="Screen to show">
+            <button data-view="before" aria-pressed="false">Capture</button>
+            <button data-view="after" aria-pressed="true">Concept</button>
+          </div>
+          <button id="zoom" aria-controls="screen" aria-pressed="false" title="Toggle a larger, scrollable view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path d="M10 7v6"/></svg>
+            <span>Enlarge</span>
+          </button>
+        </div>
+        <figure>
+          <div id="screen" tabindex="0" role="region" aria-label="Editor screen, scroll when enlarged"></div>
+          <figcaption><strong id="source" aria-live="polite"></strong><span id="size"></span></figcaption>
+        </figure>
+      </section>
+      <aside aria-label="Design notes">
+        <p class="label" id="surface"></p>
+        <h2 id="headline"></h2>
+        <p id="note"></p>
+        <div id="details" role="group" aria-label="Magnified comparison">
+          <figure><figcaption id="before-label"></figcaption><div class="crop" id="before"></div></figure>
+          <figure><figcaption>Concept</figcaption><div class="crop" id="after"></div></figure>
+        </div>
+        <p id="constraint"></p>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>01 &amp; 03 · Unmodified Strop 0.82.0 captures alongside proposed treatments.</span>
+    <span>02 · Both views are illustrations.</span>
+  </footer>
+</body>
+</html>
