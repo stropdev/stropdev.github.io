@@ -3,11 +3,21 @@ title: Engineering — strop
 description: How strop is checked: an edit kernel proved in Lean, keys compared against Neovim, and release gates that all block.
 class: guide
 -->
-<div class="shell page guide">
-  <p class="eyebrow">How it's built</p>
-  <h1>Engineering</h1>
-  <p class="lede">strop is written in Rust. The closer a piece of code is to the edit itself, the harder it is checked: the innermost part is proved, the keys are compared against Neovim, and the rest is tested as behaviour you can see. This page is the short, honest version of each.</p>
-
+<article class="shell doc-layout">
+  <header class="doc-intro">
+    <p class="eyebrow">How it's built</p>
+    <h1>Engineering</h1>
+    <p class="lede">strop is written in Rust. A proof in Lean checks how an edit moves a cursor. Neovim tells us what a command should do. For the rest, tests drive the editor and check what appears on screen.</p>
+  </header>
+  <nav class="doc-side" aria-label="On this page">
+    <p class="side-title side-toc-title">On this page</p>
+    <ol class="side-toc">
+      <li><a href="#kernel">The edit kernel</a></li>
+      <li><a href="#keys">The Neovim comparison</a></li>
+      <li><a href="#rest">Behaviour tests</a></li>
+      <li><a href="#release">Release gates</a></li>
+    </ol>
+  </nav>
   <div class="prose">
     <h2 id="kernel">The edit kernel is proved in Lean</h2>
     <p>One small crate, <code>strop-kernel</code>, decides how positions move when text changes: where a cursor, a mark or a selection ends up after an edit, and which batches of edits are safe to apply together. It has no dependencies and does no input or output.</p>
@@ -19,24 +29,27 @@ class: guide
       <li>a batch the validator accepts really is sorted and non-overlapping;</li>
       <li>the counters that tell a stale handle from a live one advance as specified.</li>
     </ul>
-    <p>The required theorems, read from <code>proofs/Audit.lean</code> at <code>{{describe}}</code>:</p>
-    <ul class="claims">{{claims}}</ul>
-    <p>Two things keep the proofs from being decoration. Each theorem has a mutant: a deliberately broken copy of the code that must make its proof fail, or the gate fails. And an audit lists the axioms every theorem depends on and accepts only Lean's standard three.</p>
-    <p><strong>What this does not cover.</strong> Everything outside that crate: the Vim grammar, rendering, files, git, language servers, SSH. A proved kernel means cursors and marks do not drift or go out of bounds when text changes. It does not mean the editor has no bugs.</p>
+    <details>
+      <summary>Required theorems from <code>proofs/Audit.lean</code></summary>
+      <p class="provenance">Source revision: <code>{{describe}}</code></p>
+      <ul class="claims">{{claims}}</ul>
+    </details>
+    <p>Each required claim has a mutant: a deliberately broken version of the code that must make the proof fail. An audit lists the axioms every kernel theorem depends on and accepts only Lean’s standard three.</p>
+    <p><strong>What this does not cover.</strong> The proofs stop at the crate boundary. They establish how the kernel maps a position through an edit, not whether the caller supplied the right edit. The Vim grammar, rendering, files, Git, language servers and SSH all sit outside that boundary.</p>
     <p class="links"><a href="https://github.com/stropdev/strop/tree/main/proofs">The proofs</a> · <a href="https://github.com/stropdev/strop/tree/main/crates/strop-kernel">The kernel crate</a> · <a href="https://github.com/stropdev/strop/blob/62c3e0c9a84380ff115e95862e3e25190383baf8/docs/rfcs/2026-11-09-verified-foundation.md">The foundation RFC</a></p>
 
     <h2 id="keys">The keys are compared against Neovim</h2>
-    <p>Whether <code>d2aw</code> does the right thing is not a matter of opinion: Neovim already answers it. A test harness types the same keys into strop and into Neovim started with no configuration, then compares the final text, cursor, mode and registers.</p>
-    <p>As of 0.59 the corpus is about 4,000 sequences. Most are generated: every operator with every motion and text object, with and without a count, in Normal, in Visual and repeated with <code>.</code>. The rest are written by hand, including every case somebody once got wrong and the <code>:</code> commands.</p>
-    <p>A difference is a bug until it has a written reason. There are 18 such cases today, in four groups: keys that are missing, keys strop uses for something else, smart-case search, and one inherited edge case. A listed case that starts agreeing again fails the run until it is taken off the list. The lists are on <a href="neovim.html">Coming from Neovim</a>.</p>
-    <p><strong>What this does not cover.</strong> Only what a headless Neovim can be asked: editing commands on a buffer. Screen drawing, the finder, search, git and language servers have no Neovim answer to compare with.</p>
+    <p>What should <code>d2aw</code> delete? A test harness runs the command in strop and in Neovim with no configuration, then compares the final text, cursor, mode and registers. It also checks the modified flag, windows and tab pages.</p>
+    <p>The corpus has grown from about 4,000 sequences in 0.59 to more than 9,000 in 0.82. Most are generated: operators paired with motions and text objects, with and without a count, in Normal, in Visual and repeated with <code>.</code>. The hand-written cases include past bugs and <code>:</code> commands.</p>
+    <p>A difference is a bug until it has a written reason. The <a href="https://github.com/stropdev/strop/blob/main/crates/strop/tests/differential/divergences.rs">18 exceptions in 0.82</a> cover missing keys, reassigned keys, smart-case search and where a mark lands when its text is deleted. A listed case that starts agreeing again fails the run until it is taken off the list. See <a href="neovim.html">Coming from Neovim</a> for the key lists.</p>
+    <p><strong>What this does not cover.</strong> Screen drawing, the finder, project search, Git and language servers have no Neovim answer to compare with.</p>
 
     <h2 id="rest">The rest is tested as behaviour</h2>
     <ul>
       <li><strong>Screens.</strong> The cells of each surface are recorded and compared in tests, so a change to how something looks shows up as a diff.</li>
       <li><strong>Remote editing.</strong> The SSH tests run against a real <code>sshd</code>, not a stand-in.</li>
       <li><strong>Concurrent parts.</strong> Property tests, and Loom where ordering between threads matters.</li>
-      <li><strong>Speed.</strong> A keystroke never waits for the disk, git or a language server: those run in the background and report back. <code>strop bench</code> times the finder and project search on a 100,000-file tree, and a result over budget fails. The fuzzy matcher was chosen by measurement; <a href="https://github.com/stropdev/strop/blob/f8ce3af5a6146f4e18118ad0085fef8718132cc9/docs/nucleo-decision.md">the measurements are in the original decision record</a>.</li>
+      <li><strong>Speed.</strong> A keystroke never waits for the disk, git or a language server: those run in the background and report back. The development tool <code>strop-dev bench</code> times the finder on 100,000 paths and project search on 8,000 files. A missed timing budget is reported for comparison with the previous release, but does not block publication. The fuzzy matcher was chosen by measurement; <a href="https://github.com/stropdev/strop/blob/f8ce3af5a6146f4e18118ad0085fef8718132cc9/docs/nucleo-decision.md">the measurements are in the original decision record</a>.</li>
     </ul>
     <p>A test stays in the repository only if it is a proof about shipped code, a test of something a user can see, or a checker that has caught a real bug.</p>
 
@@ -44,10 +57,10 @@ class: guide
     <p>A release is done when it is publicly installable, not when a tag is pushed. Every gate blocks; one that could fail without stopping a release is deleted instead.</p>
     <ol>
       <li><strong>Qualification.</strong> On a clean checkout of the exact commit: tests, the comparison against Neovim, the model checks and the Lean proofs all pass, and the static binary is built and smoke-tested.</li>
-      <li><strong>Publication.</strong> That same artifact, not a rebuild, goes to GitHub with its checksum.</li>
+      <li><strong>Publication.</strong> That same artifact, not a rebuild, goes to GitHub with its checksum and <code>catalog.json</code>.</li>
       <li><strong>Installation.</strong> <code>install.sh</code> is run against the public download into an empty directory, and the installed <code>strop --version</code> must report the new version.</li>
       <li><strong>This site.</strong> It is rebuilt from the released source, and the frames on the front page are captured again from the released binary.</li>
     </ol>
     <p class="links"><a href="https://github.com/stropdev/strop/blob/main/AGENTS.md">The working rules</a> · <a href="https://github.com/stropdev/strop/issues?q=is%3Aissue+label%3Arfc">RFC tracking issues</a> · <a href="https://github.com/stropdev/strop/milestones">Release milestones</a> · <a href="changelog.html">Changelog</a></p>
   </div>
-</div>
+</article>
