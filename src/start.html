@@ -27,7 +27,7 @@ class: guide
   </nav>
   <div class="prose">
     <h2 id="install"><span class="step">01</span> Install</h2>
-    <p>On <strong>Linux or WSL, x86_64</strong>, open a <a href="docs/your-terminal.html">true-colour terminal</a>. Run the installer, then check the version:</p>
+    <p>On <strong>Linux or WSL, x86_64</strong>, open a <a href="{{terminal_doc}}">true-colour terminal</a>. Run the installer, then check the version:</p>
     <pre><code>curl -fsSL https://strop.dev/install.sh | sh
 strop --version</code></pre>
     <p>The <a href="install.sh">installer</a> checks the download and puts one binary in <code>~/.local/bin</code> by default. If your shell can’t find <code>strop</code>, add that directory to your <code>PATH</code>. There’s no configuration to write.</p>
@@ -93,8 +93,8 @@ strop</code></pre>
     <h2 id="next">Next steps</h2>
     <ul>
       <li><code>strop ssh://devbox/srv/app</code> opens a directory on another machine over SSH; <kbd>Space</kbd> <kbd>o</kbd> does the same from inside. See <a href="docs/remote.html">Edit over SSH</a>.</li>
-      <li><code>:theme</code> lets you choose from <a href="docs/editor.html#themes">nine palettes</a>. Try <code>:theme copper-light</code> for light paper.</li>
-      <li>In your shell, <code>strop config</code> prints the <a href="docs/editor.html#the-config-file">six settings</a> and their current values.</li>
+      <li><code>:theme</code> lets you choose from the <a href="docs/editor.html#themes">editor palettes</a>. Try <code>:theme {{light_theme}}</code> for light paper.</li>
+      <li>In your shell, <a href="docs/cli.html"><code>strop config</code></a> prints the settings and their current values.</li>
       <li><code>strop update</code> updates an installation made with <code>install.sh</code>.</li>
     </ul>
     <nav class="pager" aria-label="Continue reading">

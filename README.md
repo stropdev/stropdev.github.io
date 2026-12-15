@@ -46,12 +46,13 @@ source tree and set of frames.
 
 ### The site describes one release
 
-The copy in `src/` describes strop as of `SITE_DESCRIBES` in `build.py`
-(0.82). Built from an older tree, every page carries a "Preview" line, and
-`check_site.py` reports keys that tree does not have yet, and frames of an
-older version, as pending instead of failing. From 0.82 on the line is gone
-and either one fails. When the
-copy is next rewritten ahead of a release, raise `SITE_DESCRIBES`.
+The copy in `src/` targets `SITE_DESCRIBES` in `build.py` (0.82). To deploy a
+redesign ahead of the next release, build from the current released tag and
+capture its binary. The banner names that release and links to the upcoming
+design studies. The docs, changelog, installer and captures stay on the
+released version. `check_site.py` reports keys absent from an earlier release
+as pending; frame version mismatches always fail. When the copy is next
+rewritten ahead of a release, raise `SITE_DESCRIBES`.
 
 ### What the checker checks
 
@@ -95,7 +96,7 @@ How it works, and why it is honest:
 - `tools/ansi2svg.py` turns the capture into an SVG: one rect per background
   run, one text run per style run, each pinned to its cells.
 - The editor runs with an empty `HOME` and a `PATH` of `/usr/bin:/bin`, in
-  Copper and Copper Light, at 100×30 cells.
+  Copper and Copper Light (Hone and Paper before 0.82), at 100×30 cells.
 
 Fixtures, built fresh in a temporary directory on every run:
 
@@ -124,8 +125,9 @@ SIL OFL), written in the same ten tokens the palettes use; everything else in th
 stylesheet is derived from those tokens. On top of it sit the editor's nine
 palettes — Copper, Copper Light, Hone, Kiln, Slate, Carbide, Vellum, Paper, Paper Dark — as
 `:root[data-palette="…"]` blocks. `build.py` rewrites their values, and the
-swatches of the switcher on `/`, from the theme sources on every build, so the
-site never shows a palette colour the binary does not ship. Without a choice the
+swatches of the switcher on `/`, from the theme sources on every build. Before
+0.82 the header switch still previews Copper and Copper Light on the site, but
+only the shipped palettes appear in the editor palette picker. Without a choice the
 default applies; the switcher stores an explicit choice in `localStorage`
 (`strop-palette`) and a one-line script in each `<head>` applies it before first
 paint. Pressing the applied palette again returns to automatic. The header button switches

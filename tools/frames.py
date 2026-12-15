@@ -8,8 +8,8 @@ script below runs over the same fixture:
 
 1. through `strop headless SCRIPT FILE`, the editor's scripted driver, which
    settles its own work and prints the cell grid as plain text;
-2. in a detached tmux pane for each of Copper and Copper Light, with the
-   same keys, until the pane's text equals the headless frame cell for cell.
+2. in a detached tmux pane in a dark and a light palette, with the same
+   keys, until the pane's text equals the headless frame cell for cell.
 
 The headless frame has no colour, so the colours come from the pane
 (`tmux capture-pane -e`) and `ansi2svg` turns that into an SVG. A scenario
@@ -71,8 +71,7 @@ SCENARIOS = [
                 "script": "settle\nkeys 18G^\nsettle\n",
                 "expect": ["impl Ledger", "self.entries.push(entry);", "18:9"],
                 "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank "
-                           "character. Follow the bracket beside the current block, or look for the matching "
-                           "line number and position in the status line.",
+                           "character. The status line shows line 18, column 9.",
                 "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, "
                        "column 9, inside the push method.",
             },
@@ -366,9 +365,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     version = run([str(binary), "--version"]).stdout.split()[-1]
     crates = args.repo.resolve() / "crates"
     paths, = (crates / "strop-picker/fixtures").glob("linux-*-paths.txt.gz")
-    palette = crates / "strop-core/src/theme/copper.rs"
-    themes = {"copper": read_palette(palette, "COPPER"),
-              "copper-light": read_palette(palette, "COPPER_LIGHT")}
+    palette = crates / "strop-core/src/theme"
+    dark, light = ("copper", "copper-light") if (palette / "copper.rs").is_file() else ("hone", "paper")
+    themes = {theme: read_palette(palette / f"{theme.split('-')[0]}.rs", theme.upper().replace("-", "_"))
+              for theme in (dark, light)}
 
     manifest_path = args.out / "frames.json"
     frames = {}
@@ -400,13 +400,13 @@ def main(argv: Optional[List[str]] = None) -> int:
             files = {}
             for theme, colours in themes.items():
                 svg = capture(binary, cwd, cand, work, tag, want, theme, colours, title, alt)
-                suffix = "-light" if theme == "copper-light" else ""
+                suffix = "-light" if theme == light else ""
                 out = args.out / f"frame-{name}{suffix}.svg"
                 out.write_text(svg, encoding="utf-8")
                 files[theme] = f"img/{out.name}"
                 print(f"wrote {out} ({tag}, {len(svg)} bytes)", file=sys.stderr)
             width, height = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
-            frames[name] = {"file": files["copper"], "light": files["copper-light"],
+            frames[name] = {"file": files[dark], "light": files[light],
                             "tab": scenario["tab"], "surface": cand["id"],
                             "width": round(float(width)), "height": round(float(height)),
                             "caption": cand["caption"].format(**facts), "alt": alt}

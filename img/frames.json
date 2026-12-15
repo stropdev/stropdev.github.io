@@ -1,10 +1,10 @@
 {
-  "version": "0.82.0",
+  "version": "0.81.0",
   "cols": 100,
   "rows": 30,
   "palettes": [
-    "copper",
-    "copper-light"
+    "hone",
+    "paper"
   ],
   "frames": {
     "code": {
@@ -14,7 +14,7 @@
       "surface": "source",
       "width": 864,
       "height": 549,
-      "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank character. Follow the bracket beside the current block, or look for the matching line number and position in the status line.",
+      "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank character. The status line shows line 18, column 9.",
       "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9, inside the push method."
     },
     "find": {

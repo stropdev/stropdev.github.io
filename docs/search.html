@@ -6,7 +6,7 @@
 <title>Find files, search and replace — strop docs</title>
 <meta name="description" content="One filter language works in every list that takes filters: Files (Space f), Search (Space /), Replace (Space R), document symbols (Space s), workspace symbols (Space S), buffers (Space b), the jump l">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.81.0">
 <meta name="strop-describes" content="0.82">
 <meta name="strop-source" content="docs/search.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -29,10 +29,11 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
+<p class="preview-note">Current release: v0.81.0. <a href="../studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html" aria-current="page">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html" aria-current="page">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="terminal.html">Terminals</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#finding-files-space-f">Finding files (<code>Space f</code>)</a></li><li><a href="#keys-in-the-search-field">Keys in the search field</a></li><li><a href="#the-filters">The filters</a></li><li><a href="#what-each-list-takes">What each list takes</a></li><li><a href="#where-the-filters-apply">Where the filters apply</a></li><li><a href="#buffer-search">Buffer search</a></li><li><a href="#substitute-s">Substitute: <code>:s</code></a></li><li><a href="#search-across-the-project">Search across the project</a></li><li><a href="#collections-edit-every-hit-in-one-buffer">Collections: edit every hit in one buffer</a></li><li><a href="#replace-across-files">Replace across files</a></li><li><a href="#rename">Rename</a></li><li><a href="#searching-on-an-ssh-host">Searching on an SSH host</a></li></ol>
   </aside>
   <article class="doc">
@@ -211,7 +212,7 @@ kind:function parse AND NOT wrap</code></pre>
 <h2 id="replace-across-files">Replace across files</h2>
 <p>Replace is two steps.</p>
 <ol>
-<li><code>Space R</code>, type the term, <code>Tab</code>, type the replacement. (If Search already holds a term, <code>Space R</code> keeps it and starts in <strong>With</strong>.) Every hit shows a <code>-</code>/<code>+</code> pair that follows your typing. A bracket joins the selected pair. The matched text and its replacement use the colours of <strong>Find</strong> and <strong>With</strong>; the surrounding text stays plain. <code>Ctrl-X</code> and <code>Ctrl-D</code> exclude a hit or a file. <code>Enter</code> in <strong>With</strong> opens the review: the exact diff, nothing changed yet.</li>
+<li><code>Space R</code>, type the term, <code>Tab</code>, type the replacement. (If Search already holds a term, <code>Space R</code> keeps it and starts in <strong>With</strong>.) Every hit shows a <code>-</code>/<code>+</code> pair that follows your typing; <code>Ctrl-X</code> and <code>Ctrl-D</code> exclude a hit or a file. <code>Enter</code> in <strong>With</strong> opens the review: the exact diff, nothing changed yet.</li>
 <li><code>Enter</code> in the review changes every file and writes it. The heading says how many files were changed and written.</li>
 </ol>
 <p>In the review:</p>
@@ -231,7 +232,7 @@ With  fetch_$1()</code></pre>
 <p>Search works the same in a directory on an SSH host: the same fields, the same include and exclude keys, the same previews, the same limits. It runs <code>rg</code> on the host. If the host has no <code>rg</code>, Search says so and does not run. A search on a host that takes longer than two minutes is stopped. Collections work there. Replace does not, yet: <code>Space R</code>, <code>Ctrl-T</code> and the With field say so.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-next" href="filesystem.html">Create, rename, move and delete files →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/search.md"><code>docs/search.md</code></a> from the strop repository at <code>v0.81.0-1424-g42b2d6d2</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/search.md"><code>docs/search.md</code></a> from the strop repository at <code>v0.81.0</code>.</p>
   </article>
 </div>
 </main>
@@ -242,7 +243,7 @@ With  fetch_$1()</code></pre>
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
     </nav>
   </div>
 </footer>

@@ -64,7 +64,7 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
     ]),
     ("Editing and code", [
         ("editor", "Indentation, themes, completion and language servers",
-         "What the editor does as you type, the nine palettes, registers, windows, sessions, "
+         "What the editor does as you type, plus palettes, registers, windows, sessions, "
          "and how language servers start."),
     ]),
     ("Terminals and other machines", [
@@ -171,8 +171,9 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
 
     mark = f"{root}assets/mark.svg"
     describes = ".".join(str(n) for n in SITE_DESCRIBES)
-    preview = (f'<p class="preview-note">Preview: this site describes strop {describes}. It was built from '
-               f'{html.escape(facts.version)}, which does not have all of it yet.</p>\n' if facts.preview else "")
+    preview = (f'<p class="preview-note">Current release: v{html.escape(facts.version)}. '
+               f'<a href="{root}studies/editor/">Preview the editor designs for v{describes}</a>.</p>\n'
+               if facts.preview else "")
     # A page generated from a repository document says which; check_site.py holds
     # only the pages written here to the site's own wording rules.
     source_meta = f'<meta name="strop-source" content="{html.escape(source, quote=True)}">\n' if source else ""
@@ -287,11 +288,14 @@ def frames_html() -> str:
             + "\n  ".join(figures) + "\n  " + note)
 
 
-def palettes_html(repo: Path) -> str:
+def palettes_html(repo: Path, facts: Facts) -> str:
     buttons = []
+    themes = repo / "crates/strop-core/src/theme"
     for palette, name, kind in PALETTE_NAMES:
         file, const = next((f, c) for f, c, selector in PALETTES if f'data-palette="{palette}"' in selector)
-        values = read_palette(repo / "crates/strop-core/src/theme" / file, const)
+        if facts.preview and file == "copper.rs" and not (themes / file).is_file():
+            continue
+        values = read_palette(themes / file, const)
         buttons.append(
             f'<button type="button" data-set-palette="{palette}" aria-pressed="false">'
             f'<span class="sw" style="--sw-base:{values[("bg", "base")]};--sw-accent:{values[(None, "accent")]}"></span>'
@@ -321,9 +325,11 @@ def build_docs(repo: Path, facts: Facts) -> List[str]:
     for group, entries in DOC_GROUPS:
         kept = []
         for name, title, blurb in entries:
-            listed.add(name)
             if name not in present:
+                if facts.preview and name in {"gui", "your-terminal"}:
+                    continue
                 raise SystemExit(f"docs/{name}.md is missing from the repo")
+            listed.add(name)
             kept.append((name, title, blurb))
         if kept:
             groups.append((group, kept))
@@ -559,11 +565,14 @@ def read_palette(path: Path, const: str) -> dict:
     return values
 
 
-def sync_palettes(repo: Path) -> str:
+def sync_palettes(repo: Path, facts: Facts) -> str:
     css_path = SITE / "assets" / "site.css"
     css = css_path.read_text(encoding="utf-8")
     themes = repo / "crates/strop-core/src/theme"
     for file, const, selector in PALETTES:
+        # The site has its own Copper appearance even before the editor ships it.
+        if facts.preview and file == "copper.rs" and not (themes / file).is_file():
+            continue
         values = read_palette(themes / file, const)
         open_at = css.find(selector)
         if open_at < 0:
@@ -599,21 +608,27 @@ def main(argv: Optional[List[str]] = None) -> int:
         "claims": "".join(f"<li>{html.escape(c)}</li>" for c in facts.claims),
         "frames": frames_html(),
         "engraving": (SITE / "src/engraving.svg").read_text(encoding="utf-8").strip(),
-        "palettes": palettes_html(repo),
+        "palettes": palettes_html(repo, facts),
+        "palette_title": "Copper on the web." if facts.preview else "Copper by default.",
+        "palette_hint": ('Copper previews the next release’s look. Try <code>:theme paper</code> in the current editor.'
+                         if facts.preview else 'For warm paper and green-black ink, try <code>:theme copper-light</code>.'),
+        "light_theme": "paper" if facts.preview else "copper-light",
+        "terminal_doc": "docs/terminal.html" if facts.preview else "docs/your-terminal.html",
+        "gui_doc": f"{REPO_URL}/releases/tag/v0.81.0" if facts.preview else "docs/gui.html",
         **compat_slots(repo),
     }
     written = vendor(repo) + build_docs(repo, facts) + build_changelog(repo, facts)
     written += [build_fragment(name, values, facts) for name in ("index", "start", "neovim", "engineering")]
-    written.append(sync_palettes(repo))
+    written.append(sync_palettes(repo, facts))
     print(f"strop {facts.version} ({facts.describe}), released {facts.date}, {facts.languages} languages")
     for w in written:
         print(f"  wrote {w}")
     frames_version = json.loads((SITE / "img" / "frames.json").read_text(encoding="utf-8"))["version"]
     if frames_version != facts.version:
         print(f"  note: the frames are of strop {frames_version}; rerun tools/frames.py with the "
-              f"{facts.version} binary (tools/check_site.py fails on this once the site is not a preview)")
+              f"{facts.version} binary before publishing")
     if facts.preview:
-        print(f"  note: preview build; the copy describes {'.'.join(map(str, SITE_DESCRIBES))}")
+        print(f"  note: previewing designs for {'.'.join(map(str, SITE_DESCRIBES))}; release content is v{facts.version}")
     return 0
 
 

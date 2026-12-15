@@ -13,8 +13,7 @@ Fails (exit 1) when:
   keymap listing the binary generates (`docs/vim-compat.html`). While the
   site is built from a tree older than the release it describes, such keys
   are reported as pending instead; from that release on they fail;
-- the frames were captured from a different version than the site is built
-  from (pending, likewise, while the site is a preview).
+- the frames were captured from a different version than the site is built from.
 
 It also prints the contrast ratio of each palette's text tokens.
 Python 3.8+, standard library only.
@@ -227,14 +226,13 @@ def main() -> int:
             else:
                 manifest = json.loads(frames.read_text(encoding="utf-8"))
                 captured = manifest["version"]
-                if manifest.get("palettes") != ["copper", "copper-light"]:
-                    problems.append("expected Copper and Copper Light captures")
+                expected = ["hone", "paper"] if version_tuple(captured) < (0, 82) else ["copper", "copper-light"]
+                if manifest.get("palettes") != expected:
+                    problems.append(f"strop {captured}: expected {', '.join(expected)} captures")
                 for name, scene in manifest["frames"].items():
                     if not scene.get("light") or scene["light"] == scene["file"]:
                         problems.append(f"{name}: missing separate light capture")
-                if captured != built and preview:
-                    pending.append(f"img/frames.json: frames are of strop {captured}; capture them from {describes}")
-                elif captured != built:
+                if captured != built:
                     problems.append(f"frames are of strop {captured}, the site is built from {built}; "
                                     f"rerun tools/frames.py")
             if pending:

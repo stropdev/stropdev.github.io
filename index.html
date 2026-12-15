@@ -6,7 +6,7 @@
 <title>strop — A terminal editor, finely honed.</title>
 <meta name="description" content="strop is a modal editor for the terminal with Vim’s keys, project search and replace, Git, language server support and SSH editing. One static binary for Linux and WSL on x86_64.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.81.0">
 <meta name="strop-describes" content="0.82">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,10 +28,11 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
+<p class="preview-note">Current release: v0.81.0. <a href="./studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <section class="hero shell" aria-labelledby="hero-title">
   <div class="intro">
     <div>
-      <p class="eyebrow">strop v0.82.0 · Alpha</p>
+      <p class="eyebrow">strop v0.81.0 · Alpha</p>
       <h1 id="hero-title">A terminal editor,<br><em>finely honed.</em></h1>
     </div>
     <div>
@@ -93,7 +94,7 @@
   <div class="frame-tabs"><label for="pick-code">Code</label><label for="pick-find">Find</label><label for="pick-replace">Replace</label><label for="pick-git">Git</label><label for="pick-help">Help</label></div>
   <figure class="frame">
     <div class="frame-scroll"><picture><source media="(prefers-color-scheme: light)" srcset="img/frame-code-light.svg"><img src="img/frame-code.svg" width="864" height="549" alt="Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9, inside the push method."></picture></div>
-    <figcaption>Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank character. Follow the bracket beside the current block, or look for the matching line number and position in the status line.</figcaption>
+    <figcaption>Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank character. The status line shows line 18, column 9.</figcaption>
   </figure>
   <figure class="frame">
     <div class="frame-scroll"><picture><source media="(prefers-color-scheme: light)" srcset="img/frame-find-light.svg"><img src="img/frame-find.svg" width="864" height="549" alt="The strop file finder over 97,362 files with sched.h typed: a list of matching file names with their directories on the left, a preview of the selected file on the right." loading="lazy"></picture></div>
@@ -111,7 +112,7 @@
     <div class="frame-scroll"><picture><source media="(prefers-color-scheme: light)" srcset="img/frame-help-light.svg"><img src="img/frame-help.svg" width="864" height="549" alt="strop&#x27;s help page: a row of section names at the top, then the Move section: keys on the left in several colours and what they do on the right." loading="lazy"></picture></div>
     <figcaption><kbd>Space</kbd> <kbd>?</kbd>: every key strop has, in one read-only buffer. The top line lists its sections; <kbd>]]</kbd> and <kbd>[[</kbd> move between them, <kbd>Enter</kbd> on a name opens it, and <kbd>/</kbd> searches all of it. Keys are coloured by kind: plain keys, named keys like <code>space</code>, <code>ctrl-</code> chords, placeholders.</figcaption>
   </figure>
-  <p class="frames-note">Each frame is the screen of strop 0.82.0, 100 by 30 cells, captured from the binary and converted to SVG. Nothing is drawn by hand.</p>
+  <p class="frames-note">Each frame is the screen of strop 0.81.0, 100 by 30 cells, captured from the binary and converted to SVG. Nothing is drawn by hand.</p>
     </div>
   </div>
 </section>
@@ -141,7 +142,7 @@
 <section class="tools shell" aria-label="More built-in commands">
   <div>
     <h2>Follow a definition.</h2>
-    <p>Press <kbd>gd</kbd> to jump to a definition and <kbd>Ctrl-O</kbd> to come back. strop uses the <a href="docs/editor.html">language servers</a> on your <code>PATH</code>. Syntax highlighting for 20 languages ships in the binary.</p>
+    <p>Press <kbd>gd</kbd> to jump to a definition and <kbd>Ctrl-O</kbd> to come back. strop uses the <a href="docs/editor.html">language servers</a> on your <code>PATH</code>. Syntax highlighting for 27 languages ships in the binary.</p>
   </div>
   <div>
     <h2>Search shell output.</h2>
@@ -159,7 +160,7 @@
     <p class="eyebrow">Install and update</p>
     <h2 id="install-title">Linux on x86_64.</h2>
     <p>On Windows, use WSL. There are no current builds for macOS, ARM or native Windows.</p>
-    <p class="release"><a href="changelog.html">v0.82.0</a> · 2026-12-14 · Alpha · MIT</p>
+    <p class="release"><a href="changelog.html">v0.81.0</a> · 2026-12-08 · Alpha · MIT</p>
   </div>
   <div>
     <pre><code>curl -fsSL https://strop.dev/install.sh | sh</code></pre>
@@ -172,15 +173,13 @@
 <section class="spread shell" id="palette" aria-labelledby="palette-title">
   <div>
     <p class="eyebrow">Editor palettes</p>
-    <h2 id="palette-title">Copper by default.</h2>
-    <p>For warm paper and green-black ink, try <code>:theme copper-light</code>. Both Copper palettes take their colours from <a href="https://alderlinux.dev/">Alder Linux</a>, inspired by Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.</p>
-    <p>Run <code>:theme</code> to browse all nine palettes in strop.</p>
+    <h2 id="palette-title">Copper on the web.</h2>
+    <p>Copper previews the next release’s look. Try <code>:theme paper</code> in the current editor. The Copper palettes take their colours from <a href="https://alderlinux.dev/">Alder Linux</a>, inspired by Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.</p>
+    <p>Run <code>:theme</code> to browse the palettes in strop.</p>
   </div>
   <div class="js-only">
     <div class="palette-bar" role="group" aria-label="Preview a palette on this site">
-      <button type="button" data-set-palette="copper" aria-pressed="false"><span class="sw" style="--sw-base:#201e1c;--sw-accent:#e08a52"></span><span><span class="name">Copper</span><span class="kind">dark · default</span></span></button>
-    <button type="button" data-set-palette="copper-light" aria-pressed="false"><span class="sw" style="--sw-base:#f7f4ed;--sw-accent:#9a4a1e"></span><span><span class="name">Copper Light</span><span class="kind">light</span></span></button>
-    <button type="button" data-set-palette="hone" aria-pressed="false"><span class="sw" style="--sw-base:#15171c;--sw-accent:#e8a848"></span><span><span class="name">Hone</span><span class="kind">dark</span></span></button>
+      <button type="button" data-set-palette="hone" aria-pressed="false"><span class="sw" style="--sw-base:#15171c;--sw-accent:#e8a848"></span><span><span class="name">Hone</span><span class="kind">dark</span></span></button>
     <button type="button" data-set-palette="kiln" aria-pressed="false"><span class="sw" style="--sw-base:#141312;--sw-accent:#dc7a59"></span><span><span class="name">Kiln</span><span class="kind">dark</span></span></button>
     <button type="button" data-set-palette="slate" aria-pressed="false"><span class="sw" style="--sw-base:#1a1c20;--sw-accent:#c9b27e"></span><span><span class="name">Slate</span><span class="kind">low-chroma dark</span></span></button>
     <button type="button" data-set-palette="carbide" aria-pressed="false"><span class="sw" style="--sw-base:#0b0c0f;--sw-accent:#ffb74a"></span><span><span class="name">Carbide</span><span class="kind">high-contrast dark</span></span></button>
@@ -188,7 +187,7 @@
     <button type="button" data-set-palette="paper" aria-pressed="false"><span class="sw" style="--sw-base:#f8f8f3;--sw-accent:#1a6650"></span><span><span class="name">Paper</span><span class="kind">light</span></span></button>
     <button type="button" data-set-palette="paper-dark" aria-pressed="false"><span class="sw" style="--sw-base:#151d19;--sw-accent:#9bc7ac"></span><span><span class="name">Paper Dark</span><span class="kind">dark</span></span></button>
     </div>
-    <p class="palette-note">Pick a palette to try it on this site. Pick it again to follow your system. Screenshots always show Copper or Copper Light.</p>
+    <p class="palette-note">Pick a palette to try it on this site. Pick it again to follow your system. The gallery shows captures from the current release; switching the site palette does not recolour them.</p>
   </div>
 </section>
 </main>
@@ -199,7 +198,7 @@
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
     </nav>
   </div>
 </footer>

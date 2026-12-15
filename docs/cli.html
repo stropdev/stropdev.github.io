@@ -6,7 +6,7 @@
 <title>The command line — strop docs</title>
 <meta name="description" content="strop FILE opens a file. This page lists the other commands and the options. strop --help prints the same list (in colour on a terminal, plain when piped).">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.81.0">
 <meta name="strop-describes" content="0.82">
 <meta name="strop-source" content="docs/cli.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -29,10 +29,11 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
+<p class="preview-note">Current release: v0.81.0. <a href="../studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html" aria-current="page">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="terminal.html">Terminals</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html" aria-current="page">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#commands">Commands</a></li><li><a href="#options">Options</a></li><li><a href="#remote-locations">Remote locations</a></li><li><a href="#exit-codes">Exit codes</a></li></ol>
   </aside>
   <article class="doc">
@@ -43,17 +44,19 @@
 <pre><code class="language-text">Usage: strop [OPTIONS] [FILE[:LINE] | DIR | ssh://URL | -]</code></pre>
 <p>With no command, strop opens the file or directory, or an empty buffer. <code>strop</code> alone in a project brings back the files you had open there (see <a href="editor.html#sessions">Sessions</a>). <code>strop -</code> reads standard input (<a href="editor.html#reading-stdin">Reading stdin</a>).</p>
 <p>Use <code>--</code> to open a file whose name would otherwise be a command or option: <code>strop -- compat</code> edits the file <code>compat</code>. Commands such as <code>strop compat</code> and <code>strop config</code> do not take an editor file or stdin operand.</p>
-<p>strop needs a true-colour terminal; see <a href="your-terminal.html">your-terminal.md</a>.</p>
 <h2 id="commands">Commands</h2>
 <table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
+<tr><td><code>strop remote URL</code></td><td>open an <code>ssh://</code> file or directory for editing</td></tr>
 <tr><td><code>strop headless SCRIPT [FILE]</code></td><td>run a script of keys against a file, with no screen</td></tr>
 <tr><td><code>strop replay LOG</code></td><td>show a recorded session again (<code>--script</code> prints its keys as a script)</td></tr>
 <tr><td><code>strop export LOG</code></td><td>strip a recording down to event types, safe to share</td></tr>
-<tr><td><code>strop config</code></td><td>show the six config settings and their current values</td></tr>
-<tr><td><code>strop update</code></td><td>update strop itself (<code>--check</code> only checks); needs the <code>.strop-install.json</code> that <code>install.sh</code> writes beside the binary</td></tr>
+<tr><td><code>strop config</code></td><td>show the config file and its current values</td></tr>
+<tr><td><code>strop update</code></td><td>update strop itself (<code>--check</code> only checks)</td></tr>
+<tr><td><code>strop bench [SCENARIO]</code></td><td>run the built-in speed tests</td></tr>
 <tr><td><code>strop compat</code></td><td>print the list of Vim keys strop supports</td></tr>
+<tr><td><code>strop help</code></td><td>print help</td></tr>
 </tbody>
 </table>
 <p>Scripts, recordings and replay are described in <a href="scripting.html">scripting.md</a>.</p>
@@ -70,16 +73,15 @@
 <tr><td><code>-h</code>, <code>--help</code> / <code>-V</code>, <code>--version</code></td><td>help and version</td></tr>
 </tbody>
 </table>
-<p><code>--log=PATH</code> uses the exact filename, including non-UTF-8 bytes.</p>
-<p><code>strop update</code> reads <code>.strop-install.json</code>, the receipt <code>install.sh</code> writes next to the binary. Without it (a build from source, a copy of the binary, an install older than receipts) the command says so and changes nothing; install again with <code>install.sh</code> to get one.</p>
+<p><code>--log-file PATH</code> is <code>--log=PATH</code> with the path as its own argument. Both use the exact filename, including non-UTF-8 bytes.</p>
 <h2 id="remote-locations">Remote locations</h2>
 <pre><code class="language-text">ssh://[user@]host[:port]/absolute/path[:LINE]</code></pre>
-<p><code>strop ssh://user@devbox:2222/etc/app.conf:120</code> opens that file at line 120. Once connected you can edit and save; <code>-R</code> opens read-only. To read a growing log, pipe it in: <code>ssh devbox tail -f /var/log/app.log | strop -</code>. Details are in <a href="remote.html">remote.md</a>.</p>
+<p><code>strop remote ssh://user@devbox:2222/etc/app.conf:120</code> opens that file at line 120; a plain <code>strop ssh://…</code> operand does the same. Once connected you can edit and save; <code>-R</code> opens read-only. To read a growing log, pipe it in: <code>ssh devbox tail -f /var/log/app.log | strop -</code>. Details are in <a href="remote.html">remote.md</a>.</p>
 <h2 id="exit-codes">Exit codes</h2>
 <p><code>0</code> on success. Otherwise nonzero, with a one-line <code>strop: …</code> explanation on stderr.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="remote.html">← Edit over SSH</a><a class="pager-next" href="vim-compat.html">Every key →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/cli.md"><code>docs/cli.md</code></a> from the strop repository at <code>v0.81.0-1424-g42b2d6d2</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/cli.md"><code>docs/cli.md</code></a> from the strop repository at <code>v0.81.0</code>.</p>
   </article>
 </div>
 </main>
@@ -90,7 +92,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
     </nav>
   </div>
 </footer>
