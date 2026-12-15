@@ -6,7 +6,7 @@
 <title>Terminals — strop docs</title>
 <meta name="description" content="strop has a built-in terminal that works like Neovim&#x27;s :terminal. Run a shell in a pane, leave it with Ctrl-\ Ctrl-N, and move, search and yank in its output with the usual keys.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.81.0">
+<meta name="strop-version" content="0.82.0">
 <meta name="strop-describes" content="0.82">
 <meta name="strop-source" content="docs/terminal.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -29,11 +29,10 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<p class="preview-note">Current release: v0.81.0. <a href="../studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="terminal.html" aria-current="page">Terminals</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html" aria-current="page">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     
   </aside>
   <article class="doc">
@@ -45,7 +44,6 @@
 <thead><tr><th>Keys</th><th>Effect</th></tr></thead>
 <tbody>
 <tr><td><code>Space t</code></td><td>new shell in a split below, in TERMINAL mode</td></tr>
-<tr><td><code>Space T</code></td><td>new shell in the current pane (= <code>:terminal</code>)</td></tr>
 <tr><td><code>:terminal [CMD]</code>, <code>:term</code></td><td>new shell, or run <code>CMD</code> and keep its output</td></tr>
 <tr><td><code>Ctrl-\ Ctrl-N</code></td><td>TERMINAL → NORMAL (the only way out)</td></tr>
 <tr><td><code>i</code> <code>I</code> <code>a</code> <code>A</code></td><td>NORMAL → TERMINAL, at the program's cursor</td></tr>
@@ -61,10 +59,10 @@
 <p>A terminal buffer is named <code>term://{directory}//{N}:{program}</code> (<code>N</code> counts terminals from 1) in <code>Space b</code>, pane titles and the status line. Switching away and back (<code>Ctrl-^</code>, <code>Space b</code>, pane focus) restores the cursor and the scroll position and lands in NORMAL mode. A terminal whose program has exited stays readable, with its exit status; <code>:terminal</code> starts a new one.</p>
 <p>The shell is <code>$SHELL</code> (or <code>/bin/sh</code>), started in the project directory (<code>:pwd</code>). In a directory listing, <code>Space a</code> → <strong>Terminal here</strong> starts it in that directory. In a file or directory on a connected SSH host, the terminal is your login shell on that host, and its name shows the host. Ctrl-C and the window size reach it. If the host is not connected, strop says so and does not open a shell on your own machine by mistake. <code>:terminal-local</code> opens a shell on your machine on purpose. The directory in the terminal's name is where it started; it does not change when you <code>cd</code>.</p>
 <p>A program running in the terminal cannot change your real terminal's title or window size, and cannot read or write your clipboard. Your own <code>y</code> still copies. <code>:w!</code> and <code>:set noro</code> do not turn a terminal into a file: yank the text into an ordinary buffer to keep it. Closing a split does not stop the program in it. A program that put itself in the background (<code>nohup</code>, <code>setsid</code>) can keep running after its terminal is closed.</p>
-<p>When one terminal is shown in two panes, the pane you type in sets its size. The prebuilt strop needs nothing else installed. To build strop from source you need Zig 0.16.0.</p>
+<p>When one terminal is shown in two panes, the pane you type in sets its size. The prebuilt strop needs nothing else installed. To build strop from source you need Zig 0.16.0, or build with <code>-p strop-editor --no-default-features</code> to leave the terminal out (<code>Space t</code> and <code>:terminal</code> then say it is not built in).</p>
     </div>
-    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="editor.html">← Indentation, themes, completion and language servers</a><a class="pager-next" href="remote.html">Edit over SSH →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/terminal.md"><code>docs/terminal.md</code></a> from the strop repository at <code>v0.81.0</code>.</p>
+    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="your-terminal.html">← Choosing a terminal</a><a class="pager-next" href="gui.html">The Windows window →</a></nav>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/terminal.md"><code>docs/terminal.md</code></a> from the strop repository at <code>v0.82.0</code>.</p>
   </article>
 </div>
 </main>
@@ -75,7 +73,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
     </nav>
   </div>
 </footer>

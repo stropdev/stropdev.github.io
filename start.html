@@ -6,7 +6,7 @@
 <title>First ten minutes — strop</title>
 <meta name="description" content="Install strop, open a project, find a file, search, replace, commit. A plain walkthrough of the keys you will use every day.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.81.0">
+<meta name="strop-version" content="0.82.0">
 <meta name="strop-describes" content="0.82">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<p class="preview-note">Current release: v0.81.0. <a href="./studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <article class="shell doc-layout">
   <header class="doc-intro">
     <p class="eyebrow">Start</p>
@@ -53,7 +52,7 @@
   </nav>
   <div class="prose">
     <h2 id="install"><span class="step">01</span> Install</h2>
-    <p>On <strong>Linux or WSL, x86_64</strong>, open a <a href="docs/terminal.html">true-colour terminal</a>. Run the installer, then check the version:</p>
+    <p>On <strong>Linux or WSL, x86_64</strong>, open a <a href="docs/your-terminal.html">true-colour terminal</a>. Run the installer, then check the version:</p>
     <pre><code>curl -fsSL https://strop.dev/install.sh | sh
 strop --version</code></pre>
     <p>The <a href="install.sh">installer</a> checks the download and puts one binary in <code>~/.local/bin</code> by default. If your shell can’t find <code>strop</code>, add that directory to your <code>PATH</code>. There’s no configuration to write.</p>
@@ -119,7 +118,7 @@ strop</code></pre>
     <h2 id="next">Next steps</h2>
     <ul>
       <li><code>strop ssh://devbox/srv/app</code> opens a directory on another machine over SSH; <kbd>Space</kbd> <kbd>o</kbd> does the same from inside. See <a href="docs/remote.html">Edit over SSH</a>.</li>
-      <li><code>:theme</code> lets you choose from the <a href="docs/editor.html#themes">editor palettes</a>. Try <code>:theme paper</code> for light paper.</li>
+      <li><code>:theme</code> lets you choose from the <a href="docs/editor.html#themes">editor palettes</a>. Try <code>:theme copper-light</code> for light paper.</li>
       <li>In your shell, <a href="docs/cli.html"><code>strop config</code></a> prints the settings and their current values.</li>
       <li><code>strop update</code> updates an installation made with <code>install.sh</code>.</li>
     </ul>
@@ -137,7 +136,7 @@ strop</code></pre>
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
     </nav>
   </div>
 </footer>

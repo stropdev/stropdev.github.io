@@ -6,7 +6,7 @@
 <title>Coming from Neovim — strop</title>
 <meta name="description" content="What works in strop the way it does in Neovim, what strop does differently on purpose, and what is missing.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.81.0">
+<meta name="strop-version" content="0.82.0">
 <meta name="strop-describes" content="0.82">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<p class="preview-note">Current release: v0.81.0. <a href="./studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <article class="shell doc-layout">
   <header class="doc-intro">
     <p class="eyebrow">Start</p>
@@ -62,22 +61,23 @@
     <p>The <a href="docs/vim-compat.html">full keymap</a> comes from the binary’s command table. Jump to any section:</p>
     <ul class="compat-sections">
       <li><a href="docs/vim-compat.html#moving">Moving</a><span>43 rows</span></li>
-      <li><a href="docs/vim-compat.html#editing">Editing</a><span>44 rows</span></li>
+      <li><a href="docs/vim-compat.html#editing">Editing</a><span>41 rows</span></li>
       <li><a href="docs/vim-compat.html#insert">Insert</a><span>11 rows</span></li>
-      <li><a href="docs/vim-compat.html#visual">Visual</a><span>43 rows</span></li>
+      <li><a href="docs/vim-compat.html#visual">Visual</a><span>40 rows</span></li>
       <li><a href="docs/vim-compat.html#search">Search</a><span>7 rows</span></li>
-      <li><a href="docs/vim-compat.html#leader-space">Leader (space)</a><span>24 rows</span></li>
-      <li><a href="docs/vim-compat.html#panes">Panes</a><span>13 rows</span></li>
-      <li><a href="docs/vim-compat.html#git">Git</a><span>22 rows</span></li>
+      <li><a href="docs/vim-compat.html#leader-space">Leader (space)</a><span>18 rows</span></li>
+      <li><a href="docs/vim-compat.html#panes">Panes</a><span>11 rows</span></li>
+      <li><a href="docs/vim-compat.html#git">Git</a><span>19 rows</span></li>
       <li><a href="docs/vim-compat.html#folder">Folder</a><span>5 rows</span></li>
       <li><a href="docs/vim-compat.html#pickers">Pickers</a><span>12 rows</span></li>
-      <li><a href="docs/vim-compat.html#terminal">Terminal</a><span>7 rows</span></li>
+      <li><a href="docs/vim-compat.html#terminal">Terminal</a><span>6 rows</span></li>
       <li><a href="docs/vim-compat.html#command-line">Command line</a><span>26 rows</span></li>
       <li><a href="docs/vim-compat.html#command-line-text">Command line: text</a><span>25 rows</span></li>
       <li><a href="docs/vim-compat.html#command-line-buffers">Command line: buffers</a><span>5 rows</span></li>
-      <li><a href="docs/vim-compat.html#command-line-files-and-windows">Command line: files and windows</a><span>23 rows</span></li>
+      <li><a href="docs/vim-compat.html#command-line-files-and-windows">Command line: files and windows</a><span>22 rows</span></li>
       <li><a href="docs/vim-compat.html#command-line-tab-pages">Command line: tab pages</a><span>9 rows</span></li>
-      <li><a href="docs/vim-compat.html#command-line-strop">Command line: strop</a><span>21 rows</span></li>
+      <li><a href="docs/vim-compat.html#command-line-strop">Command line: strop</a><span>18 rows</span></li>
+      <li><a href="docs/vim-compat.html#deliberate-differences">Deliberate differences</a><span>Notes</span></li>
       <li><a href="docs/vim-compat.html#search-patterns">Search patterns</a><span>Notes</span></li>
     </ul>
 
@@ -96,14 +96,13 @@
     <p>Neovim binds these; strop uses the key for something different.</p>
     <ul>
 <li>Normal: <code>space</code> — Neovim: move right. strop: the leader.</li>
-<li>Normal: <code>Q</code> — Neovim: replay the last recorded register. strop: plant a cursor that stays while motions move the main one; Esc ends planting (<code>@@</code> replays).</li>
 <li>Normal: <code>gd gD</code> — Neovim: go to the local or global declaration by search. strop: language-server definition and declaration.</li>
 <li>Normal: <code>gI</code> — Neovim: insert in column 1. strop: language-server implementation.</li>
 <li>Normal: <code>gr</code> — Neovim: replace with a virtual character (<code>gr{char}</code>). strop: only the prefix of the language-server keys <code>grr</code> <code>grn</code> <code>gra</code> <code>gri</code>.</li>
 <li>Normal: <code>gs</code> — Neovim: sleep. strop: switch between source and header.</li>
-<li>Normal: <code>m</code> — Neovim: set a mark. strop: the match prefix (<code>ms</code> <code>mr</code> <code>md</code> add, replace and delete a surrounding pair, <code>mm</code> the matching bracket, <code>mi</code> <code>ma</code> select inside and around); marks are set with <code>gm</code>.</li>
+<li>Normal: <code>m</code> — Neovim: set a mark. strop: the match prefix (<code>ms</code> <code>mr</code> <code>md</code> add, replace and delete a surrounding pair, the matching bracket is <code>%</code>, and objects are <code>vi</code> <code>va</code>); marks are set with <code>gm</code>.</li>
 <li>Normal: <code>gm</code> — Neovim: go to the middle of the screen line. strop: set a mark (<code>gm{a-z}</code>); <code>&#x27;</code> and <code> ` </code> jump to it.</li>
-<li>Visual: <code>m</code> — Neovim: set a mark. strop: the match prefix (<code>ms</code> wraps the selection, <code>mi</code> <code>ma</code> select an object); marks are set with <code>gm</code>.</li>
+<li>Visual: <code>m</code> — Neovim: set a mark. strop: the match prefix (<code>ms</code> wraps the selection); marks are set with <code>gm</code>.</li>
 <li>Visual: <code>ctrl-c</code> — Neovim: leave Visual. strop: toggle comments on the selected lines (<code>Esc</code> leaves).</li>
 <li>Insert: <code>ctrl-e ctrl-y</code> — Neovim: insert the character below or above. strop: dismiss or accept the completion menu.</li>
 </ul>
@@ -129,10 +128,12 @@
 <li>Visual: <code>=</code> <code>gq</code> <code>gw</code> <code>zf</code> — reindent, reflow and fold the selection</li>
 <li>Insert: <code>ctrl-v</code> <code>ctrl-k</code> <code>ctrl-a</code> — insert a literal key, a digraph, the last inserted text</li>
 <li>Ex: <code>:fold</code> <code>:mksession</code> <code>:digraphs</code> — folds, session files, digraphs</li>
+<li>Ex: <code>:set wrap</code> <code>:set nowrap</code> <code>:set number</code> <code>:set tabstop=4</code> — soft wrap and every <code>:set</code> option except <code>ro</code> and <code>mouse</code>; long lines scroll sideways</li>
+<li>Ex: <code>:map</code> <code>:nmap</code> <code>:noremap</code> <code>:nnoremap</code> <code>:unmap</code> — key remapping; the keys are fixed</li>
 <li>Ex: <code>:tabs</code> <code>:tabdo</code> <code>:tabfind</code> <code>:tcd</code> — list tab pages, run a command in each, find into one, a directory per tab page</li>
 </ul>
-    <p>There are no autocommands, folds, spell checking, digraphs or diff mode. Releases are for Linux and WSL on x86_64. The <a href="https://github.com/stropdev/strop/releases/tag/v0.81.0">Windows window</a> is a preview you build yourself; the editor still runs inside WSL.</p>
-    <p class="provenance">The section list and the lists of missing and reassigned keys on this page are generated from <a href="docs/vim-compat.html"><code>docs/vim-compat.md</code></a> at <code>v0.81.0</code>, which the binary prints with <code>strop compat</code>.</p>
+    <p>There are no autocommands, folds, spell checking, digraphs or diff mode. Releases are for Linux and WSL on x86_64. The <a href="docs/gui.html">Windows window</a> is a preview you build yourself; the editor still runs inside WSL.</p>
+    <p class="provenance">The section list and the lists of missing and reassigned keys on this page are generated from <a href="docs/vim-compat.html"><code>docs/vim-compat.md</code></a> at <code>v0.82.0</code>, which the binary prints with <code>strop compat</code>.</p>
   </div>
 </article>
 </main>
@@ -143,7 +144,7 @@
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
     </nav>
   </div>
 </footer>

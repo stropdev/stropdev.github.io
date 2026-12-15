@@ -6,7 +6,7 @@
 <title>What changed — strop</title>
 <meta name="description" content="What changed in strop, release by release.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.81.0">
+<meta name="strop-version" content="0.82.0">
 <meta name="strop-describes" content="0.82">
 <meta name="strop-source" content="CHANGELOG.md">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
@@ -29,12 +29,39 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<p class="preview-note">Current release: v0.81.0. <a href="./studies/editor/">Preview the editor designs for v0.82</a>.</p>
 <div class="shell page changelog">
   <p class="eyebrow">Changelog</p>
   <h1>What changed</h1>
   <p class="lede">The last 3 releases, newest first. Tarballs and checksums are on <a href="https://github.com/stropdev/strop/releases">GitHub releases</a>.</p>
   <div class="prose">
+<h2 id="release-0-82-0-2026-12-14">0.82.0 — 2026-12-14</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Copper is the new default.</strong> For the same palette on warm paper, use <code>:theme copper-light</code>. Both draw on <a href="https://alderlinux.dev/">Alder Linux</a> and Sanzo Wada’s <em>A Dictionary of Color Combinations</em>. All seven earlier themes are still available. To keep the previous default, set <code>theme = &quot;hone&quot;</code> in <code>~/.config/strop/config.toml</code>.</li>
+<li><code>Ctrl-d</code> and <code>Ctrl-u</code> scroll the window as in Vim. The scrollbar now sits behind Git marks rather than hiding them.</li>
+<li><strong>Threadline</strong> links the current line number and status position and traces the block around the cursor. <strong>Hunk rail</strong> puts old and new line numbers beside an expanded Git patch. <strong>Paired ink</strong> highlights just the match and its replacement in <code>Space R</code> and joins the selected pair with a bracket.</li>
+<li><strong>Recordings:</strong> replay and export read trace schema 3 only. Tape semantics are now version 42; older semantics are refused. Record a new tape with this version before replaying it.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Repeating a Visual edit with <code>.</code> no longer leaves a selection anchor that later edits can strand inside a UTF-8 character. <code>gv</code> and <code>gi</code> track lines added or removed above their positions.</li>
+<li>Pasting text with bare carriage returns inserts line breaks. Frontend pastes now obey the paste size limit too.</li>
+<li>Renaming a file no longer stalls subsequent language-server notifications behind <code>workspace/didRenameFiles</code>.</li>
+<li>A normal save checks the original bytes as well as file metadata, so a change on disk with an unchanged modification time is not silently overwritten. Writing a collection no longer reports its own write as an external change.</li>
+</ul>
+<h3 id="removed">Removed</h3>
+<ul>
+<li><strong>Configuration:</strong> <code>strop config</code> now lists six settings: <code>theme</code>, <code>mouse</code>, <code>auto_format</code>, <code>tab_size</code>, <code>indent_style</code> and <code>completion.auto_popup</code>. Remove <code>indent_detect</code>, <code>indent_guides</code>, <code>search_show_hidden</code>, <code>search_respect_ignore</code>, <code>cursor_fade</code>, <code>completion.enabled</code> and <code>[language.*]</code> from older configurations. The editor no longer reads <code>.strop/workspace.toml</code>.</li>
+<li><strong>Keys and commands:</strong> use <code>%</code>, <code>vi</code> and <code>va</code> instead of <code>mm</code>, <code>mi</code> and <code>ma</code>; <code>ms</code>, <code>mr</code> and <code>md</code> stay. Use <code>gb</code>, <code>gB</code> and the selections menu instead of <code>Q</code>, <code>Space c</code>, <code>Space C</code>, <code>:select-next</code> and <code>:select-all</code>. Use <code>Space s</code> and <code>Space j</code> for <code>:symbols</code> and <code>:jumps</code>.</li>
+<li><strong>Windows and clipboard:</strong> <code>Space w</code> keeps the numbered windows only. Use <code>Ctrl-w</code>, <code>:vs</code>, <code>:sp</code> and <code>:q</code> for window operations, <code>:terminal</code> for <code>Space T</code>, and <code>&quot;+y</code>, <code>&quot;+p</code>, <code>&quot;+P</code> for <code>Space y</code>, <code>Space p</code>, <code>Space P</code>. Use <code>:view</code> instead of <code>:set ro</code>.</li>
+<li><strong>Command line:</strong> replace <code>strop help</code> with <code>strop --help</code>, <code>strop remote</code> with <code>strop ssh://…</code>, and <code>--log-file</code> with <code>--log=PATH</code>.</li>
+</ul>
+<h3 id="bridge-and-build">Bridge and build</h3>
+<ul>
+<li><strong>Typed facts on the bridge</strong> (<a href="https://github.com/stropdev/strop/issues/533">#533</a>). A frame can carry the document title with its unsaved marker, the theme's base, text and accent colours, and whether the mouse is captured, each only when the window said it can use it, and only when it changed. The window sets its title from the first. A frame that fails the window's checks now ends the session with a <code>Bye(Failed)</code> that names the reason.</li>
+<li><strong>Bridge protocol 2</strong> (<code>strop --ui-stdio</code> and the window). <code>Hello</code> carries the range of protocols a side speaks and the capabilities it can use; both sides run one <code>negotiate</code> and use the highest common protocol, so a later update on one side of WSL no longer locks the other out when the ranges still meet. When they do not, each side names both ranges and versions, says which one is older and how to update it. A session now ends with a typed <code>Bye</code> (<code>Quit</code>, <code>Detached</code>, <code>Mismatch</code>, <code>Failed</code>) and the window decides by its kind, never by its wording. A window or editor of protocol 1 is refused (<a href="https://github.com/stropdev/strop/issues/523">#523</a>, <a href="https://github.com/stropdev/strop/issues/444">#444</a>).</li>
+<li><strong>The release build traps on integer overflow</strong> (<code>overflow-checks = true</code>), so the shipped binary and the tested one have the same arithmetic: an underflow ends the editor with a panic instead of wrapping silently. Measured cost on the budgeted benchmarks: a few percent, inside their margins (<a href="https://github.com/stropdev/strop/issues/474">#474</a>).</li>
+</ul>
 <h2 id="release-0-81-0-2026-12-08">0.81.0 — 2026-12-08</h2>
 <h3 id="added">Added</h3>
 <ul>
@@ -47,7 +74,7 @@
 <li><strong>The mouse.</strong> A click puts the cursor on the character under the pointer, in the pane under the pointer, and focuses that pane; a click in the line numbers goes to the start of the line, below the text to the last line. A drag selects in Visual mode, and dragging past the top or bottom edge scrolls. A double click selects the word, a triple click the line, a right click extends the selection to the pointer and a middle click puts the <code>&quot;*</code> register there. The wheel scrolls the pane under the pointer three lines without focusing it, and moves its cursor only when the cursor's line would leave the screen; sideways it scrolls six columns. The mouse is on by default: hold Shift to select text with the terminal, or turn it off with <code>:set mouse=</code> (<code>:set mouse=a</code> turns it back on, <code>mouse = false</code> in the config file keeps it off).</li>
 <li><strong>PageUp and PageDown</strong> scroll a page, like <code>Ctrl-B</code> and <code>Ctrl-F</code>.</li>
 </ul>
-<h3 id="changed">Changed</h3>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li><strong>Key change: marks are set with <code>gm</code>, and <code>m</code> is the match prefix (as in Helix).</strong> Type <code>gma</code> where you typed <code>ma</code>; <code>&#x27;a</code> and <code> `a </code> jump as before, and jumping to a mark that is not set reminds you of <code>gma</code>. <code>m</code> now starts the match commands: <code>mm</code> jumps to the matching bracket (like <code>%</code>), <code>ms</code> adds a pair around a motion (<code>msiw(</code>), around the line's text (<code>mss&quot;</code>) or, in Visual, around each selection, <code>mr(&quot;</code> replaces a pair, <code>md(</code> deletes one, and <code>mi(</code> / <code>ma(</code> select inside / around (like <code>vi(</code> / <code>va(</code>). Macros recorded with <code>ma</code> need recording again.</li>
 <li><strong><code>ds</code> <code>cs</code> <code>ys</code> and Visual <code>S</code> no longer surround.</strong> Use <code>md</code> <code>mr</code> <code>ms</code> and Visual <code>ms</code>. Visual <code>S</code> changes the selected lines again, as in Vim.</li>
@@ -69,7 +96,7 @@
 <li><strong>Detection runs again</strong> when a file is reloaded after changing on disk, and when <code>:tab-size auto</code> or <code>:indent-style auto</code> clears an override. Saving a scratch buffer under a name, or <code>:saveas</code>, applies the new language's default.</li>
 <li><strong><code>:explain</code> shows the evidence:</strong> <code>detection: spaces 2 — 41 of 44 space-indented lines, 12 steps of 2; tabs 0</code>, and the tab width with its source when it differs from the indent width.</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li><strong>An arrow key after an operator</strong> is its motion, as in Vim: <code>d</code> then Down deletes two lines instead of answering "not an editor command: d". Home and End work the same way (<code>d</code> then End is <code>d$</code>).</li>
 <li><strong><code>Ctrl-Y</code> and <code>Ctrl-E</code> keep the cursor's screen column</strong> when they move it: on <code>X</code> of <code>abcdX</code> below <code>ééééX</code>, <code>Ctrl-Y</code> lands on the <code>X</code> above, not on the third <code>é</code>.</li>
@@ -85,36 +112,8 @@
 <li>Merging a set of selections, placing every cursor after a batch of edits, and choosing the innermost pair around the cursor are proved functions in the kernel: merged selections are apart, nothing is lost, the primary is tracked, merging twice changes nothing, and the one-pass placement equals the per-cursor computation it replaces.</li>
 <li>Where an edit made at every cursor leaves each cursor is proved: a cursor any distance past its own edit's start moves exactly as that start does. Which piece of a register each cursor puts is a proved kernel function: its own piece exactly when the register holds one per cursor, and the whole text otherwise.</li>
 </ul>
-<h2 id="release-0-79-0-2026-11-29">0.79.0 — 2026-11-29</h2>
-<h3 id="changed-2">Changed</h3>
-<ul>
-<li><strong>Search runs on Rust's regex engine.</strong> You still type Vim patterns (<code>\(…\)</code>, <code>\|</code>, <code>\&lt;word\&gt;</code>, <code>\{n,m}</code>, <code>\zs</code>, smartcase), but every pattern is now fast: a regex whose only match is on the last line of a 500 MB file is found in about 0.7 s, and no pattern can hang the editor or hit a "too complex" limit. Back-references inside a search pattern (<code>\(\w\+\) \1</code>) are refused with a clear message; <code>\1</code> in <code>:s</code> replacements still works. <code>strop compat</code> and the help list the few patterns strop reads differently from Neovim: an empty first alternative wins, a repeat stops at an empty pass, and word boundaries and case folding follow Unicode.</li>
-</ul>
-<h3 id="performance">Performance</h3>
-<ul>
-<li><strong>Drawing:</strong> screens draw about twice as fast. Text is painted straight into the terminal grid, and an unchanged file, prose, blame or split view allocates no memory for its panes. With the finder, project search or a symbol list open, the panes hidden behind it are no longer drawn.</li>
-<li><strong>Typing in a git repository:</strong> the change markers refresh on one background worker that keeps git's index and base texts between edits, instead of starting a new thread and re-reading the index on every keystroke: about 1 ms instead of over 100 ms in a 100,000-file repository.</li>
-<li><strong>Git status:</strong> <code>&lt;space&gt;gg</code> opens about three times faster on large repositories. Lines are counted only for the files that changed, so the tree is scanned once.</li>
-<li><strong>File finder:</strong> ranking runs across several threads, so each key in a 100,000-file tree settles about three times faster, in exactly the same order as before.</li>
-<li><strong>Commit log:</strong> a long history no longer slows every redraw of the log.</li>
-<li><strong>Search after paste:</strong> pressing Enter after pasting a search into a very large file is about three times faster.</li>
-</ul>
-<h3 id="fixed-2">Fixed</h3>
-<ul>
-<li><strong>Flag emoji</strong> always show as one character, even where a very large file's text is split internally between two chunks.</li>
-</ul>
-<h3 id="proofs-2">Proofs</h3>
-<ul>
-<li>Scrolling, the picker's list window and clipping wide characters at the screen edge now go through proved viewport geometry. The finder's parallel ranking merges through a proved rule: ranking in chunks gives exactly the single-pass order.</li>
-<li>The tab line's fit is proved: the current tab page always shows with its name, and the row never runs past the screen.</li>
-<li>Symbol scopes (the breadcrumb and <code>&lt;space&gt;s</code>) keep their extents through edits by a proved rule, and the git gutter's sign rows are clamped by a proved function.</li>
-</ul>
-<h3 id="compatibility">Compatibility</h3>
-<ul>
-<li>Full session replay uses editor semantics version 15. Replay a 0.78 recording with 0.78, or record it again.</li>
-</ul>
   </div>
-  <p class="more"><a href="changelog-all.html">All 116 releases →</a></p>
+  <p class="more"><a href="changelog-all.html">All 117 releases →</a></p>
 </div>
 </main>
 <footer class="foot">
@@ -124,7 +123,7 @@
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.81.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
     </nav>
   </div>
 </footer>
