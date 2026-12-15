@@ -19,19 +19,20 @@ const palettes = {
   }
 };
 
-function drawPlate(draw, theme, label, concept) {
+function drawPlate(draw, theme, label, concept, [cols, rows] = [100, 30]) {
   const palette = palettes[theme];
   function svg(tag, attributes) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
     return node;
   }
+  const cell = 8.4, line = 17.5;
+  const width = cols * cell + 24, height = rows * line + 24;
   const frame = svg('svg', {
-    viewBox: '0 0 864 549', role: 'img', 'aria-label': label, class: 'frame',
+    viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': label, class: 'frame',
     'font-size': 14, 'font-family': 'ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace'
   });
-  frame.append(svg('rect', { width: 864, height: 549, rx: 6, fill: palette.base }));
-  const cell = 8.4, line = 17.5;
+  frame.append(svg('rect', { width, height, rx: 6, fill: palette.base }));
   function band(row, col, width, color, rows = 1) {
     frame.append(svg('rect', {
       x: 12 + col * cell, y: 12 + row * line, width: width * cell, height: rows * line, fill: palette[color]

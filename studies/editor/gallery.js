@@ -1,10 +1,12 @@
 const studies = {
+  ...pickerStudies,
   git: {
+    capture: 'git',
     surface: '01 / Git status',
     headline: 'Follow the hunk.',
     note: 'Move the red and green bands into the gutter. Old and new line numbers sit beside the signs, leaving the code on plain paper. A copper band keeps the selected file in sight.',
     constraint: 'Cost: eight fewer columns for code. On a narrow screen, keep the signs and drop the numbers first.',
-    before: 'Strop 0.82.0 Git status capture. The diff for src/ledger.rs has one red and five green rows.',
+    before: 'Pre-release Git status capture. The diff for src/ledger.rs has one red and five green rows.',
     after: 'Git status concept. Two number columns track the deletion at line 25 and additions on lines 25–29.',
     draw: hunkRail,
     detail: [0, 11, 30, 4]
@@ -20,11 +22,12 @@ const studies = {
     detail: [0, 14, 30, 4]
   },
   replace: {
+    capture: 'replace',
     surface: '03 / Search & replace',
     headline: 'Isolate the edit.',
     note: 'Tint the old and new names instead of the whole sentence. The Find and With fields use the same two inks. A small bracket joins the selected pair.',
     constraint: 'The signs stay visible without colour. The bracket uses the existing marker cell on each row, so the file preview keeps its width.',
-    before: 'Strop 0.82.0 replace capture. Seven hits in five files, with deletion and addition lines and a README preview.',
+    before: 'Pre-release replacement capture. Seven hits in five files, with deletion and addition lines and a README preview.',
     after: 'Replace concept. Only total_cents and sum_cents are tinted within each pair. The preview marks line 8 of README.md.',
     draw: pairedInk,
     detail: [17, 7, 30, 4]
@@ -33,18 +36,18 @@ const studies = {
 
 const byId = id => document.getElementById(id);
 const screenBox = byId('screen');
-let selected = 'git';
+let selected;
 let theme = 'light';
 let view = 'after';
 let frames;
 
 function reference(study) {
-  if (selected === 'code') return drawPlate(study.draw, theme, study.before, false);
+  if (!study.capture) return drawPlate(study.draw, theme, study.before, false, study.grid);
   const img = document.createElement('img');
   img.className = 'frame';
   img.width = 864;
   img.height = 549;
-  img.src = `reference/frame-${selected}${theme === 'light' ? '-light' : ''}.svg`;
+  img.src = `reference/frame-${study.capture}${theme === 'light' ? '-light' : ''}.svg`;
   img.alt = study.before;
   return img;
 }
@@ -55,19 +58,24 @@ function detail(side, [col, row, columns, rows]) {
   const image = frames[side].cloneNode(true);
   const width = columns * 8.4, height = rows * 17.5;
   crop.style.aspectRatio = `${width} / ${height}`;
-  image.style.width = `${864 / width * 100}%`;
+  image.style.width = `${frameWidth() / width * 100}%`;
   image.style.left = `${-(12 + col * 8.4) / width * 100}%`;
   image.style.top = `${-(12 + row * 17.5) / height * 100}%`;
   image.setAttribute('aria-hidden', 'true');
   crop.replaceChildren(image);
 }
 
+function frameWidth() {
+  return (studies[selected].grid?.[0] ?? 100) * 8.4 + 24;
+}
+
 function showView() {
-  const baseline = selected === 'code' ? 'Baseline mock' : 'Real capture';
+  const { capture, grid = [100, 30] } = studies[selected];
+  const baseline = capture ? 'Early capture' : 'Baseline mock';
   document.querySelector('[data-view=before]').textContent = baseline;
   byId('before-label').textContent = baseline;
   byId('source').textContent = view === 'after' ? 'Concept mock' : baseline;
-  byId('size').textContent = `100 × 30 · ${theme === 'light' ? 'Copper Light' : 'Copper'}`;
+  byId('size').textContent = `${grid.join(' × ')} · ${theme === 'light' ? 'Copper Light' : 'Copper'}`;
   const left = screenBox.scrollLeft;
   screenBox.replaceChildren(frames[view]);
   screenBox.scrollLeft = left;
@@ -76,7 +84,9 @@ function showView() {
 function showStudy() {
   const study = studies[selected];
   for (const key of ['surface', 'headline', 'note', 'constraint']) byId(key).textContent = study[key];
-  frames = { before: reference(study), after: drawPlate(study.draw, theme, study.after, true) };
+  byId('keys').hidden = !study.keys;
+  byId('keys').textContent = study.keys || '';
+  frames = { before: reference(study), after: drawPlate(study.draw, theme, study.after, true, study.grid) };
   detail('before', study.detail);
   detail('after', study.detail);
   showView();
@@ -97,11 +107,22 @@ wireGroup('theme', value => {
   document.documentElement.dataset.theme = theme;
   showStudy();
 });
-wireGroup('study', value => {
-  selected = value;
-  screenBox.scrollLeft = 0;
+function focusDetail() {
+  const column = studies[selected].detail[0];
+  screenBox.scrollLeft = screenBox.classList.contains('large') ? column * 8.4 * screenBox.scrollWidth / frameWidth() : 0;
+}
+
+function openStudy() {
+  const key = location.hash.slice(1);
+  selected = Object.hasOwn(studies, key) ? key : 'files';
+  for (const button of document.querySelectorAll('[data-study]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.study === selected));
+  }
   showStudy();
-});
+  focusDetail();
+}
+wireGroup('study', value => { location.hash = value; });
+window.addEventListener('hashchange', openStudy);
 wireGroup('view', value => {
   view = value;
   showView();
@@ -110,7 +131,6 @@ byId('zoom').addEventListener('click', event => {
   const enlarged = screenBox.classList.toggle('large');
   event.currentTarget.setAttribute('aria-pressed', String(enlarged));
   event.currentTarget.lastElementChild.textContent = enlarged ? 'Fit screen' : 'Enlarge';
-  const column = studies[selected].detail[0];
-  screenBox.scrollLeft = enlarged ? column * 8.4 * screenBox.scrollWidth / 864 : 0;
+  focusDetail();
 });
-showStudy();
+openStudy();

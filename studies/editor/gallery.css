@@ -73,7 +73,9 @@ em { color: var(--accent); }
 .intro p { margin-top: 9px; }
 .proof { width: 22%; max-width: 240px; color: var(--forest); }
 #studies { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
-#studies button { gap: 16px; min-height: 56px; justify-content: start; font-size: 16px; }
+#studies button { gap: 14px; min-height: 46px; justify-content: start; font-size: 16px; }
+#studies button:nth-child(n+7) { border-top: 1px dashed var(--line); font-size: 14px; }
+#keys { font: 600 14px/1.6 var(--mono); margin-bottom: 10px; color: var(--forest); }
 #studies button:hover { background: var(--wash); }
 #studies [aria-pressed=true] { color: var(--accent); background: var(--wash); box-shadow: inset 0 -2px; }
 #studies span { color: inherit; font-weight: 400; }
@@ -120,7 +122,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 32px; flex-wrap: wra
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   aside { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 10px 5%; padding: 0; }
   aside > :not(#details) { grid-column: 1; }
-  #details { grid-column: 2; grid-row: 1 / 5; margin: 0; align-content: center; }
+  #details { grid-column: 2; grid-row: 1 / 6; margin: 0; align-content: center; }
   h2 { margin: 0; }
 }
 @media (max-width: 660px) {
@@ -132,7 +134,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 32px; flex-wrap: wra
   header .switch span, .proof { display: none; }
   h1 { font-size: clamp(36px, 10vw, 54px); }
   .intro p { font-size: 15px; }
-  #studies button { display: block; padding: 9px 3px; text-align: left; font-size: 14px; }
+  #studies button, #studies button:nth-child(n+7) { display: block; padding: 7px 4px; text-align: left; font-size: 13px; }
+  #keys { font-size: 13px; }
   #studies span { display: block; font-size: 11px; margin-bottom: 3px; }
   .workspace { margin-top: 18px; gap: 24px; }
   button { font-size: 13px; padding: 0 10px; }

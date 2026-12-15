@@ -7,6 +7,7 @@
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="gallery.css">
   <script defer src="plates.js"></script>
+  <script defer src="flows.js"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body>
@@ -28,7 +29,7 @@
     <div class="intro">
       <div>
         <h1>Copper, <em>in detail.</em></h1>
-        <p>Three proposals for Strop’s terminal grid. Not shipped features.</p>
+        <p>Six new picker studies and the original three designs. Compare the same cells in both palettes.</p>
       </div>
       <svg class="proof" aria-hidden="true" viewBox="0 0 246 104" fill="none" stroke="currentColor">
         <defs>
@@ -50,7 +51,13 @@
     </div>
     <noscript>Enable JavaScript to switch the mockups, or open the unmodified <a href="reference/frame-git.svg">Git</a> and <a href="reference/frame-replace.svg">search</a> captures.</noscript>
     <div id="studies" role="group" aria-label="Editor study">
-      <button data-study="git" aria-pressed="true"><span>01</span> Hunk rail</button>
+      <button data-study="files" aria-pressed="true"><span>04</span> Find file</button>
+      <button data-study="symbols" aria-pressed="false"><span>05</span> File symbols</button>
+      <button data-study="workspace" aria-pressed="false"><span>06</span> Project symbols</button>
+      <button data-study="grep" aria-pressed="false"><span>07</span> Search preview</button>
+      <button data-study="buffers" aria-pressed="false"><span>08</span> Buffers</button>
+      <button data-study="review" aria-pressed="false"><span>09</span> Review gate</button>
+      <button data-study="git" aria-pressed="false"><span>01</span> Hunk rail</button>
       <button data-study="code" aria-pressed="false"><span>02</span> Threadline</button>
       <button data-study="replace" aria-pressed="false"><span>03</span> Paired ink</button>
     </div>
@@ -74,6 +81,7 @@
       <aside aria-label="Design notes">
         <p class="label" id="surface"></p>
         <h2 id="headline"></h2>
+        <p id="keys" hidden></p>
         <p id="note"></p>
         <div id="details" role="group" aria-label="Magnified comparison">
           <figure><figcaption id="before-label"></figcaption><div class="crop" id="before"></div></figure>
@@ -84,8 +92,8 @@
     </div>
   </main>
   <footer>
-    <span>01 &amp; 03 · Unmodified Strop 0.82.0 captures alongside proposed treatments.</span>
-    <span>02 · Both views are illustrations.</span>
+    <span>04–09 · Illustrations based on development builds. The proposals are not shipped features.</span>
+    <span>01–03 · Original studies. Git and Replace use pre-release captures; Threadline is drawn.</span>
   </footer>
 </body>
 </html>
