@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Windows window — strop docs</title>
+<meta name="description" content="strop-gui is a native Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own. There is no download yet (#382): build it on Windows with cargo buil">
+<meta name="color-scheme" content="dark light">
+<meta name="strop-version" content="0.82.0">
+<meta name="strop-describes" content="0.82">
+<meta name="strop-source" content="docs/gui.md">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>try{var p=localStorage.getItem("strop-palette");if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
+</head>
+<body class="docs-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="../" aria-label="strop home"><img src="../assets/mark.svg" width="32" height="32" alt="">strop</a>
+    <nav aria-label="Site">
+      <a href="../docs/" aria-current="page">Docs</a>
+      <a href="../neovim.html">From Neovim</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="https://github.com/stropdev/strop">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button type="button" class="appearance js-only" data-appearance aria-label="Switch between light and dark"></button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="shell doc-layout">
+  <aside class="doc-side">
+    <p class="side-title"><a href="./">All docs</a></p>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html" aria-current="page">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#settings-appdata-strop-gui-toml">Settings: <code>%APPDATA%\strop\gui.toml</code></a></li></ol>
+  </aside>
+  <article class="doc">
+    <p class="eyebrow">Docs</p>
+    <h1>The Windows window</h1>
+    <div class="prose">
+<p><code>strop-gui</code> is a native Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own. There is no download yet (<a href="https://github.com/stropdev/strop/issues/382">#382</a>): build it on Windows with <code>cargo build --release</code> in <code>crates/strop-gui</code>, install strop inside WSL with <code>install.sh</code>, and run <code>target\release\strop-gui.exe</code>. A file operand (<code>strop-gui.exe C:\src\main.rs</code>) is turned into a WSL path with <code>wslpath</code>.</p>
+<p>The window talks to the editor over a protocol with a version number. When the editor in WSL is older or newer than the window, the window says so and asks you to run <code>install.sh</code> inside WSL.</p>
+<p>Because the window paints its own screen, the terminal requirements in <a href="your-terminal.html">your-terminal.md</a> do not apply to it. It is keyboard only for now: the mouse, the Windows clipboard for <code>&quot;+</code> and <code>&quot;*</code>, IME composition and Narrator are not in it yet, and dropping a file only says so.</p>
+<h2 id="settings-appdata-strop-gui-toml">Settings: <code>%APPDATA%\strop\gui.toml</code></h2>
+<p>The file is optional. A missing file means the defaults; an unknown key, an empty value or a <code>font_size</code> outside 6 to 96 is an error the window shows.</p>
+<table>
+<thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>distro</code></td><td>the default WSL distribution</td><td>the distribution to start (<code>wsl.exe -d</code>)</td></tr>
+<tr><td><code>user</code></td><td>the distribution's default user</td><td>the user to run as (<code>wsl.exe -u</code>)</td></tr>
+<tr><td><code>cwd</code></td><td><code>~</code></td><td>the directory strop starts in inside WSL</td></tr>
+<tr><td><code>strop</code></td><td><code>strop</code></td><td>the command that starts the editor in WSL; set a full path if it is not on the <code>PATH</code></td></tr>
+<tr><td><code>font</code></td><td><code>Consolas</code></td><td>the font, which should be monospaced</td></tr>
+<tr><td><code>font_size</code></td><td><code>15</code></td><td>the size in points</td></tr>
+</tbody>
+</table>
+<pre><code class="language-toml">distro = &quot;Ubuntu-24.04&quot;
+cwd = &quot;~/src&quot;
+font = &quot;Cascadia Mono&quot;
+font_size = 14</code></pre>
+    </div>
+    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="terminal.html">← Terminals</a><a class="pager-next" href="remote.html">Edit over SSH →</a></nav>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/gui.md"><code>docs/gui.md</code></a> from the strop repository at <code>v0.81.0-1415-gd72c8035-dirty</code>.</p>
+  </article>
+</div>
+</main>
+<footer class="foot">
+  <div class="shell foot-inner">
+    <p>© 2026 <a href="https://github.com/tknawara">Tarek Nawara</a> · MIT license</p>
+    <nav aria-label="More">
+      <a href="../start.html">First ten minutes</a>
+      <a href="../engineering.html">Engineering</a>
+      <a href="../#palette">Palette</a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

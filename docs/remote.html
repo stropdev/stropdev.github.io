@@ -6,10 +6,10 @@
 <title>Edit over SSH — strop docs</title>
 <meta name="description" content="Edit files on another machine over SSH. strop uses the ssh already on your machine. Nothing is installed on the host.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.81.0">
-<meta name="strop-describes" content="0.62">
+<meta name="strop-version" content="0.82.0">
+<meta name="strop-describes" content="0.82">
 <meta name="strop-source" content="docs/remote.md">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script>try{var p=localStorage.getItem("strop-palette");if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
@@ -18,20 +18,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="shell top-inner">
-    <a class="brand" href="../">strop</a>
+    <a class="brand" href="../" aria-label="strop home"><img src="../assets/mark.svg" width="32" height="32" alt="">strop</a>
     <nav aria-label="Site">
       <a href="../docs/" aria-current="page">Docs</a>
       <a href="../neovim.html">From Neovim</a>
       <a href="../changelog.html">Changelog</a>
-      <a href="https://github.com/stropdev/strop">GitHub</a>
+      <a href="https://github.com/stropdev/strop">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
+    <button type="button" class="appearance js-only" data-appearance aria-label="Switch between light and dark"></button>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="terminal.html">Terminals</a></li><li><a href="remote.html" aria-current="page">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html" aria-current="page">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#connecting">Connecting</a></li><li><a href="#saving">Saving</a></li><li><a href="#file-management">File management</a></li><li><a href="#search-git-language-servers-terminal">Search, Git, language servers, terminal</a></li></ol>
   </aside>
   <article class="doc">
@@ -41,8 +42,8 @@
 <p>Edit files on another machine over SSH. strop uses the <code>ssh</code> already on your machine. Nothing is installed on the host.</p>
 <pre><code class="language-sh">strop ssh://devbox/etc/
 strop +120 ssh://user@devbox/var/log/app.log
-strop remote &quot;ssh://user@devbox:2222/~/project/src/lib.rs&quot;</code></pre>
-<p><code>strop remote URL</code> is described in <a href="cli.html">cli.md</a>. <code>-R</code> opens read-only, as for a local file.</p>
+strop &quot;ssh://user@devbox:2222/~/project/src/lib.rs&quot;</code></pre>
+<p>Remote locations are described in <a href="cli.html">cli.md</a>. <code>-R</code> opens read-only, as for a local file.</p>
 <h2 id="connecting">Connecting</h2>
 <p>Press <strong>Space o</strong> or run <strong><code>:remote</code></strong> to pick a host: the directories you opened before, the hosts you are connected to, and the hosts in your SSH config and <code>known_hosts</code>. Or select <strong>Add a host…</strong> and enter <code>host</code>, <code>user@host:port</code> or a complete <code>ssh://</code> address. Opening the list does not log in; Enter connects. A new host starts at <code>/</code>. strop remembers, on this machine only, the directory you last opened on each host (in <code>remote-destinations.json</code> under <code>$XDG_STATE_HOME/strop</code>, normally <code>~/.local/state/strop</code>).</p>
 <pre><code class="language-vim">:e ssh://devbox/
@@ -81,15 +82,20 @@ strop remote &quot;ssh://user@devbox:2222/~/project/src/lib.rs&quot;</code></pre
 </ul>
 <p><code>rg</code>, <code>git</code> and the language server must be installed on the host. Each command runs through your login shell there, so a slow shell startup file slows every search and Git query. csh-family login shells are not supported for commands with special characters.</p>
     </div>
-    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="terminal.html">← Terminals</a><a class="pager-next" href="cli.html">The command line →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/remote.md"><code>docs/remote.md</code></a> from the strop repository at <code>v0.81.0</code>.</p>
+    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="gui.html">← The Windows window</a><a class="pager-next" href="cli.html">The command line →</a></nav>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/remote.md"><code>docs/remote.md</code></a> from the strop repository at <code>v0.81.0-1415-gd72c8035-dirty</code>.</p>
   </article>
 </div>
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="../start.html">First ten minutes</a> · <a href="../engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.81.0</a> · <a href="../#palette">Palette</a></p>
+    <p>© 2026 <a href="https://github.com/tknawara">Tarek Nawara</a> · MIT license</p>
+    <nav aria-label="More">
+      <a href="../start.html">First ten minutes</a>
+      <a href="../engineering.html">Engineering</a>
+      <a href="../#palette">Palette</a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+    </nav>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

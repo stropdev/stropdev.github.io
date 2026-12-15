@@ -1,11 +1,25 @@
 {
-  "version": "0.81.0",
+  "version": "0.82.0",
   "cols": 100,
   "rows": 30,
-  "palette": "hone",
+  "palettes": [
+    "copper",
+    "copper-light"
+  ],
   "frames": {
+    "code": {
+      "file": "img/frame-code.svg",
+      "light": "img/frame-code-light.svg",
+      "tab": "Code",
+      "surface": "source",
+      "width": 864,
+      "height": 549,
+      "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank character. Follow the bracket beside the current block, or look for the matching line number and position in the status line.",
+      "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9, inside the push method."
+    },
     "find": {
       "file": "img/frame-find.svg",
+      "light": "img/frame-find-light.svg",
       "tab": "Find",
       "surface": "files",
       "width": 864,
@@ -15,7 +29,8 @@
     },
     "replace": {
       "file": "img/frame-replace.svg",
-      "tab": "Search and replace",
+      "light": "img/frame-replace-light.svg",
+      "tab": "Replace",
       "surface": "replace",
       "width": 864,
       "height": 549,
@@ -24,6 +39,7 @@
     },
     "git": {
       "file": "img/frame-git.svg",
+      "light": "img/frame-git-light.svg",
       "tab": "Git",
       "surface": "status-diff",
       "width": 864,
@@ -33,6 +49,7 @@
     },
     "help": {
       "file": "img/frame-help.svg",
+      "light": "img/frame-help-light.svg",
       "tab": "Help",
       "surface": "help-sections",
       "width": 864,

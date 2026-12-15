@@ -6,10 +6,10 @@
 <title>Scripts and bug reports — strop docs</title>
 <meta name="description" content="Run strop without a screen from a script of keys, and record a session to attach to a bug report.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.81.0">
-<meta name="strop-describes" content="0.62">
+<meta name="strop-version" content="0.82.0">
+<meta name="strop-describes" content="0.82">
 <meta name="strop-source" content="docs/scripting.md">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script>try{var p=localStorage.getItem("strop-palette");if(p)document.documentElement.dataset.palette=p}catch(e){}</script>
@@ -18,21 +18,22 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="shell top-inner">
-    <a class="brand" href="../">strop</a>
+    <a class="brand" href="../" aria-label="strop home"><img src="../assets/mark.svg" width="32" height="32" alt="">strop</a>
     <nav aria-label="Site">
       <a href="../docs/" aria-current="page">Docs</a>
       <a href="../neovim.html">From Neovim</a>
       <a href="../changelog.html">Changelog</a>
-      <a href="https://github.com/stropdev/strop">GitHub</a>
+      <a href="https://github.com/stropdev/strop">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
+    <button type="button" class="appearance js-only" data-appearance aria-label="Switch between light and dark"></button>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="terminal.html">Terminals</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html" aria-current="page">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#running-a-script">Running a script</a></li><li><a href="#reporting-a-bug">Reporting a bug</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html" aria-current="page">Scripts and bug reports</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#running-a-script">Running a script</a></li><li><a href="#the-observation">The observation</a></li><li><a href="#acceptance-scripts">Acceptance scripts</a></li><li><a href="#reporting-a-bug">Reporting a bug</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -50,8 +51,9 @@
 <tr><td><code>input</code></td><td><code>JSON_INPUT</code></td><td>one exact key, text or paste event, with its modifiers</td></tr>
 <tr><td><code>paste</code></td><td><code>JSON_STRING</code></td><td>one paste, e.g. <code>&quot;first\nsecond&quot;</code></td></tr>
 <tr><td><code>resize</code></td><td><code>COLS ROWS</code></td><td>change the screen size</td></tr>
-<tr><td><code>frame</code></td><td></td><td>print the screen as text</td></tr>
-<tr><td><code>state</code></td><td></td><td>print the editor's state as JSON</td></tr>
+<tr><td><code>frame</code></td><td></td><td>print the screen as text, once the analysis worker (indent guides, syntax) has answered for it</td></tr>
+<tr><td><code>state</code></td><td></td><td>print the editor's <a href="#the-observation">observation</a> as JSON</td></tr>
+<tr><td><code>text</code></td><td></td><td>print the current buffer's text, as one JSON string</td></tr>
 <tr><td><code>settle</code></td><td><code>[MS]</code></td><td>wait until background work is finished; fails after MS (default 120000)</td></tr>
 <tr><td><code>wait</code></td><td><code>MS</code></td><td>wait this long</td></tr>
 <tr><td><code>quit-intent</code></td><td></td><td>quit at once, as when the terminal window is closed</td></tr>
@@ -66,6 +68,35 @@ state</code></pre>
 <p><code>settle [MS]</code> waits until background work has finished: file loads, saves, searches, git, language-server replies. It fails the script, with a nonzero exit status, if that takes longer than MS milliseconds (120,000 by default). Keys, pastes, repeats and macros always run in order and need no <code>settle</code>. Anything that reads a file or asks a language server does: put a <code>settle</code> before the script depends on the result. A terminal counts as settled once the shell has started and its output so far is drawn. <code>settle</code> does not wait for a command you ran in it; use <code>wait MS</code> for that. When the script ends, its terminals are closed.</p>
 <p><code>quit-intent</code> does not ask about unsaved buffers or running terminals. After the editor has quit, any further directive except <code>settle</code> fails the script.</p>
 <p>A project can name its own language-server command, and strop runs it only after you allow that project with <a href="editor.html#trust"><code>:trust</code></a>. Scripts follow the same rule and use the same saved answers. A headless run does not load or save a session.</p>
+<h2 id="the-observation">The observation</h2>
+<p><code>state</code> prints what an observer may know about the editor between two inputs, as one JSON object on a line starting <code>─── state </code>. The engine exposes the same value as <code>Editor::observation()</code> (<code>strop_engine::editor::Observation</code>), and tests read it instead of the editor's fields.</p>
+<table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>mode</code></td><td><code>NORMAL</code>, <code>INSERT</code>, <code>VISUAL</code>, <code>COMMAND</code>, <code>TERMINAL</code>, ...</td></tr>
+<tr><td><code>cursor</code>, <code>line</code>, <code>col</code></td><td>the primary cursor: byte offset; 1-based line and byte column</td></tr>
+<tr><td><code>selections</code>, <code>extra_cursors</code></td><td>every selection as <code>{anchor, head}</code> byte offsets, primary first; the heads of the others</td></tr>
+<tr><td><code>cmdline</code>, <code>message</code></td><td>the open command line with its sigil (<code>:2</code>); the echo row</td></tr>
+<tr><td><code>panes</code>, <code>active_pane</code>, <code>layout</code></td><td>the pane count, the active pane, the window tree as Vim's <code>winlayout()</code> with 1-based window numbers</td></tr>
+<tr><td><code>tabs</code>, <code>active_tab</code></td><td>the window tree of every tab page; the current one</td></tr>
+<tr><td><code>picker</code>, <code>picker_input</code>, <code>picker_items</code>, <code>picker_streaming</code></td><td>a picker is open, its query, how many items, still streaming</td></tr>
+<tr><td><code>register</code>, <code>registers</code></td><td>the unnamed register; <code>0 1 2 - a b</code></td></tr>
+<tr><td><code>dirty</code>, <code>dirty_buffers</code></td><td>unsaved changes in this buffer; how many buffers have them</td></tr>
+<tr><td><code>terminal</code>, <code>completion</code></td><td>the terminal and the completion menu, as small objects</td></tr>
+</tbody>
+</table>
+<p>The buffer text is not in <code>state</code>: session logs embed that JSON and carry file text only when asked. <code>text</code> prints it, as one line <code>─── text &quot;...&quot;</code> with a JSON string, so a carriage return or a line break inside the text cannot be mistaken for the end of the output. In Rust it is <code>Observation::text</code>.</p>
+<h2 id="acceptance-scripts">Acceptance scripts</h2>
+<p>strop's own tests keep one script per user-visible feature under <code>crates/strop/tests/acceptance/&lt;feature&gt;/&lt;case&gt;.strop</code>, next to the <code>&lt;case&gt;.out</code> it prints. <code>cargo test -p strop-editor --test acceptance</code> runs every script against the real binary in a temporary directory (with <code>HOME</code> and the XDG directories inside it, and a fixed <code>PATH</code>) and fails, naming the case and the first differing line, if the output changed in any character. The temporary directory prints as <code>&lt;tmp&gt;</code>, and the <code>completion</code> field of <code>state</code> is left out because its counters follow background timing.</p>
+<p>Lines at the top of a script that start with <code># </code> set the case up:</p>
+<table>
+<thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code># file PATH JSON_STRING</code></td><td>write a file before the run; <code>PATH</code> is relative to the project directory, so <code>../config/strop/config.toml</code> is the user's config</td></tr>
+<tr><td><code># open PATH</code></td><td>open that file, as <code>strop headless SCRIPT PATH</code> does</td></tr>
+</tbody>
+</table>
+<p><code>STROP_UPDATE_GOLDEN=1</code> rewrites the <code>.out</code> files; read the diff before committing it. <code>ACCEPTANCE_ONLY=substring</code> runs the cases whose name contains it.</p>
 <h2 id="reporting-a-bug">Reporting a bug</h2>
 <pre><code class="language-sh">strop --log=issue.jsonl path/to/file.rs
 # Also record file text, language-server replies and what was on screen:
@@ -78,19 +109,24 @@ strop export issue-full.jsonl &gt; issue-safe.jsonl
 # Optional: the keys as a script. Read it before you run it:
 strop replay --script issue-full.jsonl &gt; replay.keys</code></pre>
 <p>Attach the JSONL file and say what happened and what you expected. A log holds your keys, commands, paths and messages. A log made with <code>--log-content</code> also holds file text, pastes, language-server replies and what was on screen. <strong>Read it before you share it.</strong> strop never overwrites an existing log file: pick a new name. <code>--log</code> alone writes <code>strop-log.jsonl</code> in the current directory, and <code>STROP_LOG=PATH</code> in the environment does the same as <code>--log=PATH</code>.</p>
-<p><code>strop replay</code> shows the session again without touching your files or running any command, and prints the state it ends in. It needs a complete log made with <code>--log-content</code>, and the strop version that made it; a version that records differently refuses the log and asks you to record again. <code>strop replay --script</code> is different. It gives you the keys as a script. Running that script really does run the commands again, and a language server may answer differently, so read it first. From a log made without <code>--log-content</code> the script has the keys but not the file text; run it against the original file (<code>strop headless replay.keys FILE</code>).</p>
+<p><code>strop replay</code> shows the session again without touching your files or running any command, and prints the state it ends in. It needs a complete log made with <code>--log-content</code>, and the strop version that made it; a version that records differently refuses the log and asks you to record again (logs made by 0.81 or earlier are refused as an unsupported editor semantics version). A log is a bug-report attachment for the version that made it, not a file format strop keeps reading: there is no migration, and a release that changes what a recorded step means (a key, a command, the cells of a frame) raises the semantic version. Replay does not promise that another version can read the log, that running the same keys again gives the same result (a language server or the file system may answer differently), how long anything took, or anything about state the log does not check or content it did not record. <code>strop replay --script</code> is different. It gives you the keys as a script. Running that script really does run the commands again, and a language server may answer differently, so read it first. From a log made without <code>--log-content</code> the script has the keys but not the file text; run it against the original file (<code>strop headless replay.keys FILE</code>).</p>
 <p>What you type and see in a terminal is never recorded by <code>--log-content</code>. From the moment you open a terminal, the log keeps only event types, with no text, and can no longer be replayed. To record terminal content as well, use <code>--log-terminal-content</code>; the status line shows <strong>REC</strong> in a terminal while it is on. A log with terminal content can be replayed with <code>strop replay</code> but not turned into a script.</p>
 <p>A recording stops at 512 MiB or 100,000 events, and a single event is limited to 256 KiB. The editor keeps running; the log is marked incomplete and <code>strop replay</code> refuses it. <code>strop export</code> keeps only what kind of event happened and in what order. It has no text, paths or keys, so it is safe to share, and it cannot be replayed.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="vim-compat.html">← Every key</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/scripting.md"><code>docs/scripting.md</code></a> from the strop repository at <code>v0.81.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/scripting.md"><code>docs/scripting.md</code></a> from the strop repository at <code>v0.81.0-1415-gd72c8035-dirty</code>.</p>
   </article>
 </div>
 </main>
 <footer class="foot">
   <div class="shell foot-inner">
-    <p>MIT license · © 2026 <a href="https://github.com/tknawara">Tarek Nawara</a></p>
-    <p><a href="../start.html">First ten minutes</a> · <a href="../engineering.html">Engineering</a> · <a href="https://github.com/stropdev/strop/releases/latest">Release v0.81.0</a> · <a href="../#palette">Palette</a></p>
+    <p>© 2026 <a href="https://github.com/tknawara">Tarek Nawara</a> · MIT license</p>
+    <nav aria-label="More">
+      <a href="../start.html">First ten minutes</a>
+      <a href="../engineering.html">Engineering</a>
+      <a href="../#palette">Palette</a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+    </nav>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
