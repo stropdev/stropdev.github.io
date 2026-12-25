@@ -1,0 +1,306 @@
+{
+ "themes": {
+  "copper": {
+   "bg.base": "#201e1c",
+   "bg.surface": "#2a2826",
+   "bg.raised": "#35322f",
+   "bg.cursorline": "#262422",
+   "bg.selection": "#32434a",
+   "bg.preview": "#43332a",
+   "bg.flash": "#685329",
+   "bg.pair": "#2f4440",
+   "bg.diff_add": "#243530",
+   "bg.diff_del": "#3f2a24",
+   "bg.diff_add_strong": "#2f4f45",
+   "bg.diff_del_strong": "#663527",
+   "fg.text": "#efebe3",
+   "fg.secondary": "#d0cabf",
+   "fg.muted": "#968f85",
+   "fg.faint": "#625d57",
+   "fg.guide": "#403d39",
+   "fg.on_accent": "#1f130b",
+   "accent": "#e8985f",
+   "mode.insert": "#b5decc",
+   "mode.visual": "#a9c3cf",
+   "mode.replace": "#e98f77",
+   "mode.pending": "#eeb480",
+   "mode.terminal": "#8fc7c4",
+   "diag.error": "#ef9584",
+   "diag.warning": "#eeb480",
+   "diag.info": "#a9c3cf",
+   "diag.hint": "#b5decc",
+   "diff.add": "#a4d3bd",
+   "diff.del": "#f0a08c",
+   "diff.change": "#a9c3cf",
+   "syn.keyword": "#a9c3cf",
+   "syn.function": "#efebe3",
+   "syn.type": "#b5decc",
+   "syn.string": "#b9cf9b",
+   "syn.number": "#b9cf9b",
+   "syn.constant": "#b9cf9b",
+   "syn.attribute": "#d0cabf",
+   "syn.operator": "#d0cabf",
+   "syn.punctuation": "#d0cabf",
+   "syn.comment": "#968f85",
+   "syn.variable": "#efebe3",
+   "syn.property": "#efebe3",
+   "syn.namespace": "#d0cabf",
+   "syn.heading": "#efebe3",
+   "syn.link": "#a9c3cf",
+   "syn.code": "#b9cf9b"
+  },
+  "copper-light": {
+   "bg.base": "#f7f4ed",
+   "bg.surface": "#efebe1",
+   "bg.raised": "#e2ddd1",
+   "bg.cursorline": "#f1ede4",
+   "bg.selection": "#e6cc97",
+   "bg.preview": "#f5e5d5",
+   "bg.flash": "#e9be6c",
+   "bg.pair": "#cfe0dc",
+   "bg.diff_add": "#e0ebdf",
+   "bg.diff_del": "#f4dfda",
+   "bg.diff_add_strong": "#bbd8c4",
+   "bg.diff_del_strong": "#eebcb4",
+   "fg.text": "#1d2320",
+   "fg.secondary": "#424943",
+   "fg.muted": "#4e5448",
+   "fg.faint": "#a39f96",
+   "fg.guide": "#d9d5ca",
+   "fg.on_accent": "#ffffff",
+   "accent": "#9a4a1e",
+   "mode.insert": "#28583f",
+   "mode.visual": "#064f6e",
+   "mode.replace": "#8f2e25",
+   "mode.pending": "#60470c",
+   "mode.terminal": "#14546a",
+   "diag.error": "#8f2e25",
+   "diag.warning": "#60470c",
+   "diag.info": "#064f6e",
+   "diag.hint": "#35533a",
+   "diff.add": "#28583f",
+   "diff.del": "#8f2e25",
+   "diff.change": "#064f6e",
+   "syn.keyword": "#064f6e",
+   "syn.function": "#1d2320",
+   "syn.type": "#0d5c74",
+   "syn.string": "#3d5626",
+   "syn.number": "#3d5626",
+   "syn.constant": "#3d5626",
+   "syn.attribute": "#424943",
+   "syn.operator": "#424943",
+   "syn.punctuation": "#424943",
+   "syn.comment": "#4e5448",
+   "syn.variable": "#1d2320",
+   "syn.property": "#1d2320",
+   "syn.namespace": "#424943",
+   "syn.heading": "#1d2320",
+   "syn.link": "#064f6e",
+   "syn.code": "#3d5626"
+  },
+  "alder": {
+   "bg.base": "#1a2019",
+   "bg.surface": "#232b21",
+   "bg.raised": "#2f382c",
+   "bg.cursorline": "#20271e",
+   "bg.selection": "#34423b",
+   "bg.preview": "#3d3320",
+   "bg.flash": "#5f4a22",
+   "bg.pair": "#2c3f37",
+   "bg.diff_add": "#213527",
+   "bg.diff_del": "#3d2a24",
+   "bg.diff_add_strong": "#2f5238",
+   "bg.diff_del_strong": "#66382a",
+   "fg.text": "#ece9dc",
+   "fg.secondary": "#c9cbba",
+   "fg.muted": "#b2b6a3",
+   "fg.faint": "#5f6856",
+   "fg.guide": "#37402f",
+   "fg.on_accent": "#1c1206",
+   "accent": "#e29a52",
+   "mode.insert": "#bce4e5",
+   "mode.visual": "#d3b2b1",
+   "mode.replace": "#e58f78",
+   "mode.pending": "#e0b25e",
+   "mode.terminal": "#bce4e5",
+   "diag.error": "#f0998a",
+   "diag.warning": "#e0b25e",
+   "diag.info": "#bce4e5",
+   "diag.hint": "#b4cf86",
+   "diff.add": "#b4cf86",
+   "diff.del": "#f0a596",
+   "diff.change": "#bce4e5",
+   "syn.keyword": "#dcab9f",
+   "syn.function": "#ece9dc",
+   "syn.type": "#bce4e5",
+   "syn.string": "#b4cf86",
+   "syn.number": "#b4cf86",
+   "syn.constant": "#b4cf86",
+   "syn.attribute": "#c9cbba",
+   "syn.operator": "#c9cbba",
+   "syn.punctuation": "#c9cbba",
+   "syn.comment": "#b2b6a3",
+   "syn.variable": "#ece9dc",
+   "syn.property": "#ece9dc",
+   "syn.namespace": "#c9cbba",
+   "syn.heading": "#ece9dc",
+   "syn.link": "#bce4e5",
+   "syn.code": "#b4cf86"
+  },
+  "carbide": {
+   "bg.base": "#0b0c0f",
+   "bg.surface": "#14161b",
+   "bg.raised": "#1d2027",
+   "bg.cursorline": "#111318",
+   "bg.selection": "#2f4a6e",
+   "bg.preview": "#5a3d0c",
+   "bg.flash": "#8a5e14",
+   "bg.pair": "#3b4a63",
+   "bg.diff_add": "#143d1f",
+   "bg.diff_del": "#4a1a22",
+   "bg.diff_add_strong": "#1e5a2e",
+   "bg.diff_del_strong": "#6a2630",
+   "fg.text": "#f4f2ec",
+   "fg.secondary": "#cfd3da",
+   "fg.muted": "#a3a9b4",
+   "fg.faint": "#6a7280",
+   "fg.guide": "#3a3f48",
+   "fg.on_accent": "#0b0c0f",
+   "accent": "#ffb74a",
+   "mode.insert": "#9be08f",
+   "mode.visual": "#cfaaff",
+   "mode.replace": "#ff8a8a",
+   "mode.pending": "#ffb74a",
+   "mode.terminal": "#7fd6e4",
+   "diag.error": "#ff7b86",
+   "diag.warning": "#f0c060",
+   "diag.info": "#8fc8ff",
+   "diag.hint": "#a3a9b4",
+   "diff.add": "#9be08f",
+   "diff.del": "#ff7b86",
+   "diff.change": "#f0c060",
+   "syn.keyword": "#dcb0ff",
+   "syn.function": "#8fc8ff",
+   "syn.type": "#8fe3cf",
+   "syn.string": "#c3e088",
+   "syn.number": "#ffa98c",
+   "syn.constant": "#ffb74a",
+   "syn.attribute": "#f0c060",
+   "syn.operator": "#d8dbe2",
+   "syn.punctuation": "#aeb4bf",
+   "syn.comment": "#9aa1ad",
+   "syn.variable": "#f4f2ec",
+   "syn.property": "#e3dfd3",
+   "syn.namespace": "#8fe3cf",
+   "syn.heading": "#ffb74a",
+   "syn.link": "#8fc8ff",
+   "syn.code": "#c3e088"
+  }
+ },
+ "sizes": {
+  "code": [
+   864,
+   549
+  ],
+  "find-1": [
+   864,
+   549
+  ],
+  "find-2": [
+   864,
+   549
+  ],
+  "find-4": [
+   864,
+   549
+  ],
+  "replace-1": [
+   864,
+   549
+  ],
+  "replace-2": [
+   864,
+   549
+  ],
+  "replace-3": [
+   864,
+   549
+  ],
+  "replace-4": [
+   864,
+   549
+  ],
+  "open-1": [
+   864,
+   549
+  ],
+  "open-3": [
+   864,
+   549
+  ],
+  "open-4": [
+   864,
+   549
+  ],
+  "jumps-1": [
+   864,
+   549
+  ],
+  "jumps-2": [
+   864,
+   549
+  ],
+  "completion-1": [
+   864,
+   549
+  ],
+  "completion-2": [
+   864,
+   549
+  ],
+  "completion-3": [
+   864,
+   549
+  ],
+  "conflict-1": [
+   864,
+   549
+  ],
+  "conflict-2": [
+   864,
+   549
+  ],
+  "modeline": [
+   864,
+   322
+  ],
+  "keys": [
+   854,
+   193
+  ],
+  "hover": [
+   554,
+   175
+  ],
+  "hunk": [
+   636,
+   230
+  ],
+  "undo": [
+   636,
+   230
+  ],
+  "search": [
+   636,
+   230
+  ],
+  "folder": [
+   636,
+   230
+  ],
+  "remote": [
+   669,
+   230
+  ]
+ }
+}

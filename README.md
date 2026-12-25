@@ -41,16 +41,16 @@ site. Check locally with `python3 -m http.server`, then push `main`.
 
 `build.py` vendors `CHANGELOG.md` and `install.sh`, regenerates every page
 and syncs the palette values in `assets/site.css` from
-`crates/strop-core/src/theme/*.rs`. The output is deterministic for a given
+`img/next/palettes.json`. The output is deterministic for a given
 source tree and set of frames.
 
 ### The site describes one release
 
-The copy in `src/` targets `SITE_DESCRIBES` in `build.py` (0.82). To deploy a
+The copy in `src/` targets `SITE_DESCRIBES` in `build.py` (0.83). To deploy a
 redesign ahead of the next release, build from the current released tag and
-capture its binary. The banner names that release and links to the upcoming
-design studies. The docs, changelog, installer and captures stay on the
-released version. `check_site.py` reports keys absent from an earlier release
+draw the next screens (below). The front page then says which release it shows
+and which one the installer gives you. The docs, changelog and installer stay on
+the released version. `check_site.py` reports keys absent from an earlier release
 as pending; frame version mismatches always fail. When the copy is next
 rewritten ahead of a release, raise `SITE_DESCRIBES`.
 
@@ -73,10 +73,29 @@ rewritten ahead of a release, raise `SITE_DESCRIBES`.
 
 It also prints the contrast ratios of each palette's text tokens.
 
-## The frames
+## The screens on the front page
 
-The five scenes on the landing page (code, find, replace, Git, help) are the
-released binary's own screens, never drawings. One command makes them:
+The front page shows the **next** release, 0.83, at the maintainer's request. Its screens
+are the accepted design mocks from the editor repository's RFCs, not captures, and the page
+says so. One command draws them in all four themes:
+
+```sh
+python3 tools/next_frames.py /path/to/strop
+```
+
+It reads the mocks in `docs/rfcs/2026-12-24-flow-by-flow/` and
+`docs/rfcs/2026-12-25-flow-by-flow-round-two/` and the draft palettes, maps each colour to
+its role, and writes `img/next/<theme>/*.svg` and `img/next/palettes.json`. In
+`src/index.html`, `{{screen:name|alt}}` is one screen and `{{strip:label` followed by
+`name|caption` lines is a row of them.
+
+**When 0.83 ships:** replace the mocks with captures from the released binary
+(`tools/frames.py`, below), in each theme, and drop the "design previews" note.
+
+## The captures
+
+`img/frame-*.svg` are the released binary's own screens. The front page does not use them
+while it shows the next release. One command makes them:
 
 ```sh
 python3 tools/frames.py /path/to/strop-binary --repo /path/to/strop
@@ -118,21 +137,13 @@ is, with its caption and alt text. To change what a frame shows, edit its
 
 ## Palettes
 
-`assets/site.css` has two layers. The default is the site's own paper-and-ink
-design (warm paper and green-black ink, warm charcoal in dark under
-`prefers-color-scheme: dark`, copper accent, Inter from `assets/fonts/`, self-hosted,
-SIL OFL), written in the same ten tokens the palettes use; everything else in the
-stylesheet is derived from those tokens. On top of it sit the editor's nine
-palettes — Copper, Copper Light, Hone, Kiln, Slate, Carbide, Vellum, Paper, Paper Dark — as
-`:root[data-palette="…"]` blocks. `build.py` rewrites their values, and the
-swatches of the switcher on `/`, from the theme sources on every build. Before
-0.82 the header switch still previews Copper and Copper Light on the site, but
-only the shipped palettes appear in the editor palette picker. Without a choice the
-default applies; the switcher stores an explicit choice in `localStorage`
-(`strop-palette`) and a one-line script in each `<head>` applies it before first
-paint. Pressing the applied palette again returns to automatic. The header button switches
-between Copper and Copper Light. Each frame uses the editor capture for the
-page's light or dark scheme; changing palettes never recolours a capture.
+`assets/site.css` has two layers. The default is the site's own paper and charcoal, close to
+Copper Light and Copper, and follows the system. On top of it sit the four themes of the next
+release (Copper, Copper Light, Alder, Carbide) as `:root[data-palette="…"]` blocks. `build.py`
+rewrites their values from `img/next/palettes.json`. The switcher on `/` stores a choice in
+`localStorage` (`strop-palette`), and a one-line script in each `<head>` applies it before first
+paint. Choosing a theme changes the page, the plate behind the first screen and every screen.
+Pressing the chosen theme again follows the system.
 
 ## The Markdown converter
 
