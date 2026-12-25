@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4.0 11.0 635.6 229.5" width="635.6" height="229.5">
+<rect width="864.0" height="549.0" rx="6" fill="#0b0c0f"/>
+<g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#f4f2ec" xml:space="preserve">
+<text x="20.40" y="25.30" textLength="100.80" lengthAdjust="spacingAndGlyphs" font-weight="bold">undo history</text>
+<text x="138.00" y="25.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">src/</text>
+<text x="171.60" y="25.30" textLength="75.60" lengthAdjust="spacingAndGlyphs">ledger.rs</text>
+<text x="759.60" y="25.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">4 changes</text>
+<text x="12.00" y="42.80" textLength="840.00" lengthAdjust="spacingAndGlyphs" fill="#1d2027">────────────────────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="28.80" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#ffb74a">◆</text>
+<text x="70.80" y="60.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">#4</text>
+<text x="104.40" y="60.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#ffb74a" font-weight="bold">here</text>
+<text x="222.00" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#ff7b86" font-weight="bold">-</text>
+<text x="238.80" y="60.30" textLength="67.20" lengthAdjust="spacingAndGlyphs">"    }↵"</text>
+<text x="776.40" y="60.30" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">line 31</text>
+<rect x="12.00" y="64.50" width="840.00" height="17.5" fill="#1d2027"/>
+<text x="28.80" y="77.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#cfd3da">○</text>
+<text x="70.80" y="77.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">#3</text>
+<text x="104.40" y="77.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#cfd3da">1 undo</text>
+<text x="222.00" y="77.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9be08f" font-weight="bold">+</text>
+<text x="238.80" y="77.80" textLength="142.80" lengthAdjust="spacingAndGlyphs">"/// The total.↵"</text>
+<text x="776.40" y="77.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">line 18</text>
+<text x="45.60" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#cfd3da">○</text>
+<text x="70.80" y="95.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">#2</text>
+<text x="104.40" y="95.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#cfd3da">side branch</text>
+<text x="222.00" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9be08f" font-weight="bold">+</text>
+<text x="238.80" y="95.30" textLength="75.60" lengthAdjust="spacingAndGlyphs">"// two↵"</text>
+<text x="776.40" y="95.30" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">line 18</text>
+<text x="28.80" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#cfd3da">○</text>
+<text x="70.80" y="112.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">#1</text>
+<text x="104.40" y="112.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#cfd3da">2 undos</text>
+<text x="222.00" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9be08f" font-weight="bold">+</text>
+<text x="238.80" y="112.80" textLength="75.60" lengthAdjust="spacingAndGlyphs">"// one↵"</text>
+<text x="776.40" y="112.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">line 17</text>
+<text x="12.00" y="147.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#1d2027">─</text>
+<text x="28.80" y="147.80" textLength="210.00" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">what restoring #3 changes</text>
+<text x="247.20" y="147.80" textLength="604.80" lengthAdjust="spacingAndGlyphs" fill="#1d2027">────────────────────────────────────────────────────────────────────────</text>
+<text x="45.60" y="165.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">30</text>
+<rect x="12.00" y="169.50" width="840.00" height="17.5" fill="#143d1f"/>
+<text x="45.60" y="182.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">31</text>
+<text x="79.20" y="182.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9be08f" font-weight="bold">+</text>
+<text x="129.60" y="182.80" textLength="8.40" lengthAdjust="spacingAndGlyphs">}</text>
+<text x="45.60" y="200.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">32</text>
+<rect x="12.00" y="519.50" width="84.00" height="17.5" fill="#cfaaff"/>
+<rect x="96.00" y="519.50" width="756.00" height="17.5" fill="#14161b"/>
+<text x="37.20" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#0b0c0f" font-weight="bold">UNDO</text>
+<text x="112.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" font-weight="bold">enter</text>
+<text x="163.20" y="532.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">restore</text>
+<text x="247.20" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">j k</text>
+<text x="280.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">move</text>
+<text x="339.60" y="532.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">q</text>
+<text x="356.40" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">close</text>
+<rect x="12.00" y="64.50" width="4.20" height="17.5" fill="#ffb74a"/><rect x="32.33" y="82.00" width="1.34" height="17.5" fill="#cfd3da"/></g></svg>

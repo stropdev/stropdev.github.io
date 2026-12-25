@@ -45,7 +45,7 @@ sys.path.insert(0, str(SITE / "tools"))
 from md import Document, Markdown, convert, slugify  # noqa: E402
 
 REPO_URL = "https://github.com/stropdev/strop"
-SITE_DESCRIBES = (0, 82)
+SITE_DESCRIBES = (0, 83)
 RECENT_RELEASES = 3
 
 # The docs index, by what the reader wants to do. Each entry is
@@ -84,12 +84,11 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
 # the Engineering page links to them on GitHub.
 NOT_ON_SITE = {"nucleo-decision"}
 
-PALETTE_NAMES = [  # (data-palette, name, kind), in the switcher's order
-    ("copper", "Copper", "dark · default"), ("copper-light", "Copper Light", "light"),
-    ("hone", "Hone", "dark"), ("kiln", "Kiln", "dark"),
-    ("slate", "Slate", "low-chroma dark"),
-    ("carbide", "Carbide", "high-contrast dark"), ("vellum", "Vellum", "light"),
-    ("paper", "Paper", "light"), ("paper-dark", "Paper Dark", "dark"),
+PALETTE_NAMES = [  # (data-palette, name, note, colours of its plate), in the switcher's order
+    ("copper", "Copper", "Plate 263, dark", ("#ae5224", "#eeb480", "#b5decc", "#34454c")),
+    ("copper-light", "Copper Light", "Plate 343, light", ("#ae5224", "#ebd3a2", "#635a3a", "#064f6e")),
+    ("alder", "Alder", "Plate 268, dark green", ("#bb7125", "#b59392", "#bce4e5", "#253122")),
+    ("carbide", "Carbide", "High contrast, no plate", ("#ffb74a", "#f4f2ec", "#2f4a6e", "#0b0c0f")),
 ]
 
 
@@ -171,9 +170,10 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
 
     mark = f"{root}assets/mark.svg"
     describes = ".".join(str(n) for n in SITE_DESCRIBES)
-    preview = (f'<p class="preview-note">Current release: v{html.escape(facts.version)}. '
-               f'<a href="{root}studies/editor/">Preview the editor designs for v{describes}</a>.</p>\n'
-               if facts.preview else "")
+    # Only the front page shows the next release. The documentation is the released version's.
+    preview = (f'<p class="preview-note">This page shows strop {describes}, which is still being built. '
+               f'The screens are design previews. The installer gives you v{html.escape(facts.version)}.</p>\n'
+               if facts.preview and body_class == "home" else "")
     # A page generated from a repository document says which; check_site.py holds
     # only the pages written here to the site's own wording rules.
     source_meta = f'<meta name="strop-source" content="{html.escape(source, quote=True)}">\n' if source else ""
@@ -251,56 +251,54 @@ def build_fragment(name: str, values: Dict[str, str], facts: Facts) -> str:
             raise SystemExit(f"src/{name}.html: unknown slot {{{{{match.group(1)}}}}}")
         return values[match.group(1)]
 
-    body = re.sub(r"\{\{([a-z_]+)\}\}", slot, source[m.end():])
+    body = expand_screens(re.sub(r"\{\{([a-z_]+)\}\}", slot, source[m.end():]))
     text = page(title=meta["title"], description=meta["description"], body=body.rstrip("\n"), root="./",
                 current=meta.get("nav", ""), facts=facts, body_class=meta.get("class", ""))
     (SITE / f"{name}.html").write_text(text, encoding="utf-8")
     return f"{name}.html"
 
 
-def frames_html() -> str:
-    """The landing page's frames: radio-button tabs, so they work without script."""
-    path = SITE / "img" / "frames.json"
+def next_frames() -> dict:
+    path = SITE / "img" / "next" / "palettes.json"
     if not path.exists():
-        raise SystemExit("img/frames.json is missing; run tools/frames.py (see README)")
-    manifest = json.loads(path.read_text(encoding="utf-8"))
-    frames = list(manifest["frames"].items())
-    if not 1 <= len(frames) <= 5:
-        raise SystemExit("the frame tabs are styled for one to five frames")
-    picks, tabs, figures = [], [], []
-    for i, (name, frame) in enumerate(frames):
-        picks.append(f'<input class="frame-pick" type="radio" name="frame" id="pick-{name}"'
-                     f'{" checked" if i == 0 else ""}>')
-        tabs.append(f'<label for="pick-{name}">{html.escape(frame["tab"])}</label>')
-        lazy = "" if i == 0 else ' loading="lazy"'
-        figures.append(
-            f'<figure class="frame">\n'
-            f'    <div class="frame-scroll"><picture>'
-            f'<source media="(prefers-color-scheme: light)" srcset="{frame["light"]}">'
-            f'<img src="{frame["file"]}" width="{frame["width"]}" '
-            f'height="{frame["height"]}" alt="{html.escape(frame["alt"], quote=True)}"{lazy}></picture></div>\n'
-            f'    <figcaption>{frame["caption"]}</figcaption>\n'
-            f'  </figure>')
-    note = (f'<p class="frames-note">Each frame is the screen of strop {html.escape(manifest["version"])}, '
-            f'{manifest["cols"]} by {manifest["rows"]} cells, captured from the binary and converted to SVG. '
-            f'Nothing is drawn by hand.</p>')
-    return ("\n  ".join(picks) + '\n  <div class="frame-tabs">' + "".join(tabs) + "</div>\n  "
-            + "\n  ".join(figures) + "\n  " + note)
+        raise SystemExit("img/next is missing; run tools/next_frames.py (see README)")
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
-def palettes_html(repo: Path, facts: Facts) -> str:
-    buttons = []
-    themes = repo / "crates/strop-core/src/theme"
-    for palette, name, kind in PALETTE_NAMES:
-        file, const = next((f, c) for f, c, selector in PALETTES if f'data-palette="{palette}"' in selector)
-        if facts.preview and file == "copper.rs" and not (themes / file).is_file():
-            continue
-        values = read_palette(themes / file, const)
-        buttons.append(
-            f'<button type="button" data-set-palette="{palette}" aria-pressed="false">'
-            f'<span class="sw" style="--sw-base:{values[("bg", "base")]};--sw-accent:{values[(None, "accent")]}"></span>'
-            f'<span><span class="name">{name}</span><span class="kind">{kind}</span></span></button>')
-    return "\n    ".join(buttons)
+def screen_html(name: str, alt: str, sizes: dict, eager: bool = False) -> str:
+    """One screen. The system scheme picks dark or light; site.js swaps in the chosen theme."""
+    w, h = sizes[name]
+    lazy = "" if eager else ' loading="lazy"'
+    return (f'<picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/{name}.svg">'
+            f'<img src="img/next/copper/{name}.svg" data-screen="{name}" width="{w}" height="{h}" '
+            f'alt="{html.escape(alt, quote=True)}"{lazy}></picture>')
+
+
+def expand_screens(text: str) -> str:
+    """`{{screen:name|alt}}` is one screen; `{{strip:label` and `name|caption` lines are a row of them."""
+    sizes = next_frames()["sizes"]
+
+    def strip(m: re.Match) -> str:
+        label, *rows = [line.strip() for line in m[1].splitlines()]
+        figures = []
+        for i, row in enumerate(rows, 1):
+            name, caption = row.split("|", 1)
+            alt = f"{label}, step {i}. {strip_tags(caption)}"
+            figures.append(f'<figure>{screen_html(name, alt, sizes)}<figcaption>{caption}</figcaption></figure>')
+        return (f'<div class="strip" data-strip role="region" aria-label="{html.escape(label, quote=True)}, '
+                f'{len(rows)} screens" tabindex="0">\n    ' + "\n    ".join(figures) + "\n  </div>")
+
+    text = re.sub(r"\{\{strip:(.*?)\}\}", strip, text, flags=re.S)
+    return re.sub(r"\{\{screen:([\w-]+)\|(.*?)\}\}",
+                  lambda m: screen_html(m[1], m[2], sizes, eager=m[1] == "code"), text)
+
+
+def palettes_html() -> str:
+    return "\n      ".join(
+        f'<button type="button" data-set-palette="{palette}" aria-pressed="false">'
+        f'<span class="plate" aria-hidden="true">' + "".join(f'<i style="background:{c}"></i>' for c in plate)
+        + f'</span><span class="name">{name}</span><span class="kind">{note}</span></button>'
+        for palette, name, note, plate in PALETTE_NAMES)
 
 
 # --------------------------------------------------------------------------- docs
@@ -326,8 +324,6 @@ def build_docs(repo: Path, facts: Facts) -> List[str]:
         kept = []
         for name, title, blurb in entries:
             if name not in present:
-                if facts.preview and name in {"gui", "your-terminal"}:
-                    continue
                 raise SystemExit(f"docs/{name}.md is missing from the repo")
             listed.add(name)
             kept.append((name, title, blurb))
@@ -515,26 +511,15 @@ def vendor(repo: Path) -> List[str]:
 
 
 # --------------------------------------------------------------------------- palettes
-# The site's nine palettes are the editor's, read from the compiled-in theme
-# sources so the two can never disagree. Each CSS block is located by its
-# selector; only the token values inside it are rewritten.
-PALETTES = [  # (theme file, Rust const, CSS selector that opens the block)
-    ("copper.rs", "COPPER", ':root[data-palette="copper"] {'),
-    ("copper.rs", "COPPER_LIGHT", ':root[data-palette="copper-light"] {'),
-    ("hone.rs", "HONE", ':root[data-palette="hone"] {'),
-    ("kiln.rs", "KILN", ':root[data-palette="kiln"] {'),
-    ("vellum.rs", "VELLUM", ':root[data-palette="vellum"] {'),
-    ("slate.rs", "SLATE", ':root[data-palette="slate"] {'),
-    ("carbide.rs", "CARBIDE", ':root[data-palette="carbide"] {'),
-    ("paper.rs", "PAPER", ':root[data-palette="paper"] {'),
-    ("paper.rs", "PAPER_DARK", ':root[data-palette="paper-dark"] {'),
-]
-TOKENS = {  # CSS custom property -> (Rust group, field); group None = top level
-    "--bg-base": ("bg", "base"), "--bg-surface": ("bg", "surface"),
-    "--bg-raised": ("bg", "raised"), "--bg-selection": ("bg", "selection"),
-    "--fg-text": ("fg", "text"), "--fg-secondary": ("fg", "secondary"),
-    "--fg-muted": ("fg", "muted"), "--fg-faint": ("fg", "faint"),
-    "--accent": (None, "accent"), "--on-accent": ("fg", "on_accent"),
+# The site's palettes are the next release's four themes, as tools/next_frames.py read
+# them from the editor repository. Only the token values inside each block are rewritten.
+PALETTES = ["copper", "copper-light", "alder", "carbide"]
+TOKENS = {  # CSS custom property -> the theme's field
+    "--bg-base": "bg.base", "--bg-surface": "bg.surface",
+    "--bg-raised": "bg.raised", "--bg-selection": "bg.selection",
+    "--fg-text": "fg.text", "--fg-secondary": "fg.secondary",
+    "--fg-muted": "fg.muted", "--fg-faint": "fg.faint",
+    "--accent": "accent", "--on-accent": "fg.on_accent",
 }
 
 
@@ -565,24 +550,19 @@ def read_palette(path: Path, const: str) -> dict:
     return values
 
 
-def sync_palettes(repo: Path, facts: Facts) -> str:
+def sync_palettes() -> str:
     css_path = SITE / "assets" / "site.css"
     css = css_path.read_text(encoding="utf-8")
-    themes = repo / "crates/strop-core/src/theme"
-    for file, const, selector in PALETTES:
-        # The site has its own Copper appearance even before the editor ships it.
-        if facts.preview and file == "copper.rs" and not (themes / file).is_file():
-            continue
-        values = read_palette(themes / file, const)
+    themes = next_frames()["themes"]
+    for name in PALETTES:
+        selector = f':root[data-palette="{name}"] {{'
         open_at = css.find(selector)
         if open_at < 0:
             raise SystemExit(f"site.css has no block {selector}")
         close_at = css.find("}", open_at + len(selector))
         block = css[open_at:close_at]
         for prop, key in TOKENS.items():
-            if key not in values:
-                raise SystemExit(f"{file}:{const} has no {key}")
-            block, n = re.subn(re.escape(prop) + r": #[0-9a-fA-F]{6};", f"{prop}: {values[key]};", block)
+            block, n = re.subn(re.escape(prop) + r": #[0-9a-fA-F]{6};", f"{prop}: {themes[name][key]};", block)
             if n != 1:
                 raise SystemExit(f"site.css block {selector} must set {prop} exactly once")
         css = css[:open_at] + block + css[close_at:]
@@ -606,27 +586,19 @@ def main(argv: Optional[List[str]] = None) -> int:
         "describe": html.escape(facts.describe),
         "languages": str(facts.languages),
         "claims": "".join(f"<li>{html.escape(c)}</li>" for c in facts.claims),
-        "frames": frames_html(),
         "engraving": (SITE / "src/engraving.svg").read_text(encoding="utf-8").strip(),
-        "palettes": palettes_html(repo, facts),
-        "palette_title": "Copper on the web." if facts.preview else "Copper by default.",
-        "palette_hint": ('Copper previews the next release’s look. Try <code>:theme paper</code> in the current editor.'
-                         if facts.preview else 'For warm paper and green-black ink, try <code>:theme copper-light</code>.'),
-        "light_theme": "paper" if facts.preview else "copper-light",
-        "terminal_doc": "docs/terminal.html" if facts.preview else "docs/your-terminal.html",
-        "gui_doc": f"{REPO_URL}/releases/tag/v0.81.0" if facts.preview else "docs/gui.html",
+        "palettes": palettes_html(),
+        "light_theme": "copper-light",
+        "terminal_doc": "docs/your-terminal.html",
+        "gui_doc": "docs/gui.html",
         **compat_slots(repo),
     }
     written = vendor(repo) + build_docs(repo, facts) + build_changelog(repo, facts)
     written += [build_fragment(name, values, facts) for name in ("index", "start", "neovim", "engineering")]
-    written.append(sync_palettes(repo, facts))
+    written.append(sync_palettes())
     print(f"strop {facts.version} ({facts.describe}), released {facts.date}, {facts.languages} languages")
     for w in written:
         print(f"  wrote {w}")
-    frames_version = json.loads((SITE / "img" / "frames.json").read_text(encoding="utf-8"))["version"]
-    if frames_version != facts.version:
-        print(f"  note: the frames are of strop {frames_version}; rerun tools/frames.py with the "
-              f"{facts.version} binary before publishing")
     if facts.preview:
         print(f"  note: previewing designs for {'.'.join(map(str, SITE_DESCRIBES))}; release content is v{facts.version}")
     return 0
