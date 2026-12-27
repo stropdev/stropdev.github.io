@@ -11,7 +11,7 @@ Reads the editor repo and writes, deterministically:
 - `changelog.html` (the last three releases) and `changelog-all.html` from
   `CHANGELOG.md`;
 - vendored copies of `CHANGELOG.md` and `install.sh`;
-- the palette values in `assets/site.css`, from the theme sources.
+- the palette values in `assets/site.css`, from the capture manifest.
 
 Facts come from the repo (version, release date, language count, the proved
 claims in `proofs/Audit.lean`, the Missing and Reassigned lists in
@@ -19,7 +19,7 @@ claims in `proofs/Audit.lean`, the Missing and Reassigned lists in
 writes next to the frames it captures.
 
 The site describes strop as of SITE_DESCRIBES. Built from an older tree,
-every page carries a line saying so, and `tools/check_site.py` lets keys
+the landing page says so, and `tools/check_site.py` lets keys
 that tree does not have yet pass as pending; from that release on, the line
 is gone and a missing key fails the check.
 
@@ -70,7 +70,7 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
     ("Terminals and other machines", [
         ("your-terminal", "Choosing a terminal", "What your terminal needs to display strop and send keys correctly."),
         ("terminal", "Terminals", "A shell in a split whose output you can search and yank from."),
-        ("gui", "The Windows window", "Build the preview frontend for Windows and connect it to strop inside WSL."),
+        ("gui", "Windows preview (source only)", "The release ships the terminal editor for WSL. The native window must be built from source."),
         ("remote", "Edit over SSH", "Open files and directories on another machine with plain OpenSSH."),
     ]),
     ("Reference", [
@@ -170,9 +170,8 @@ def page(*, title: str, description: str, body: str, root: str, current: str, fa
 
     mark = f"{root}assets/mark.svg"
     describes = ".".join(str(n) for n in SITE_DESCRIBES)
-    # Only the front page shows the next release. The documentation is the released version's.
-    preview = (f'<p class="preview-note">This page shows strop {describes}, which is still being built. '
-               f'The screens are design previews. The installer gives you v{html.escape(facts.version)}.</p>\n'
+    preview = (f'<p class="preview-note">This page describes strop {describes}. '
+               f'The installer gives you v{html.escape(facts.version)}.</p>\n'
                if facts.preview and body_class == "home" else "")
     # A page generated from a repository document says which; check_site.py holds
     # only the pages written here to the site's own wording rules.
@@ -258,39 +257,40 @@ def build_fragment(name: str, values: Dict[str, str], facts: Facts) -> str:
     return f"{name}.html"
 
 
-def next_frames() -> dict:
-    path = SITE / "img" / "next" / "palettes.json"
+def capture_manifest() -> dict:
+    path = SITE / "img" / "frames.json"
     if not path.exists():
-        raise SystemExit("img/next is missing; run tools/next_frames.py (see README)")
+        raise SystemExit("img/frames.json is missing; run tools/frames.py (see README)")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def screen_html(name: str, alt: str, sizes: dict, eager: bool = False) -> str:
-    """One screen. The system scheme picks dark or light; site.js swaps in the chosen theme."""
-    w, h = sizes[name]
-    lazy = "" if eager else ' loading="lazy"'
-    return (f'<picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/{name}.svg">'
-            f'<img src="img/next/copper/{name}.svg" data-screen="{name}" width="{w}" height="{h}" '
-            f'alt="{html.escape(alt, quote=True)}"{lazy}></picture>')
-
-
 def expand_screens(text: str) -> str:
-    """`{{screen:name|alt}}` is one screen; `{{strip:label` and `name|caption` lines are a row of them."""
-    sizes = next_frames()["sizes"]
+    """Screens, figures and strips share the captured dimensions, descriptions and captions."""
+    if "{{" not in text:
+        return text
+    frames = capture_manifest()["frames"]
+
+    def screen(name: str) -> str:
+        if name not in frames:
+            raise SystemExit(f"missing capture: {name}; run tools/frames.py (see README)")
+        frame = frames[name]
+        files = frame["files"]
+        lazy = "" if name == "code" else ' loading="lazy"'
+        return (f'<picture><source media="(prefers-color-scheme: light)" srcset="{files["copper-light"]}">'
+                f'<img src="{files["copper"]}" data-screen="{name}" width="{frame["width"]}" height="{frame["height"]}" '
+                f'alt="{html.escape(frame["alt"], quote=True)}"{lazy}></picture>')
+
+    def figure(name: str) -> str:
+        return f'<figure>{screen(name)}<figcaption>{frames[name]["caption"]}</figcaption></figure>'
 
     def strip(m: re.Match) -> str:
-        label, *rows = [line.strip() for line in m[1].splitlines()]
-        figures = []
-        for i, row in enumerate(rows, 1):
-            name, caption = row.split("|", 1)
-            alt = f"{label}, step {i}. {strip_tags(caption)}"
-            figures.append(f'<figure>{screen_html(name, alt, sizes)}<figcaption>{caption}</figcaption></figure>')
+        label, names = m[1], m[2].split()
         return (f'<div class="strip" data-strip role="region" aria-label="{html.escape(label, quote=True)}, '
-                f'{len(rows)} screens" tabindex="0">\n    ' + "\n    ".join(figures) + "\n  </div>")
+                f'{len(names)} screens" tabindex="0">\n    ' + "\n    ".join(map(figure, names)) + "\n  </div>")
 
-    text = re.sub(r"\{\{strip:(.*?)\}\}", strip, text, flags=re.S)
-    return re.sub(r"\{\{screen:([\w-]+)\|(.*?)\}\}",
-                  lambda m: screen_html(m[1], m[2], sizes, eager=m[1] == "code"), text)
+    text = re.sub(r"\{\{strip:([^|]+)\|([\w -]+)\}\}", strip, text)
+    text = re.sub(r"\{\{figure:([\w-]+)\}\}", lambda m: figure(m[1]), text)
+    return re.sub(r"\{\{screen:([\w-]+)\}\}", lambda m: screen(m[1]), text)
 
 
 def palettes_html() -> str:
@@ -306,7 +306,7 @@ def palettes_html() -> str:
 def docs_link(url: str) -> str:
     if url.startswith(("http://", "https://", "#", "mailto:")):
         return url
-    if url.startswith("rfcs/"):
+    if url.startswith(("rfcs/", "specs/")):
         return f"{REPO_URL}/blob/main/docs/{url}"
     if url.startswith("../"):
         return f"{REPO_URL}/blob/main/{url[3:]}"
@@ -511,15 +511,14 @@ def vendor(repo: Path) -> List[str]:
 
 
 # --------------------------------------------------------------------------- palettes
-# The site's palettes are the next release's four themes, as tools/next_frames.py read
-# them from the editor repository. Only the token values inside each block are rewritten.
-PALETTES = ["copper", "copper-light", "alder", "carbide"]
+# The page and the captures use the same compiled theme roles.
+PALETTES = [name for name, *_ in PALETTE_NAMES]
 TOKENS = {  # CSS custom property -> the theme's field
-    "--bg-base": "bg.base", "--bg-surface": "bg.surface",
-    "--bg-raised": "bg.raised", "--bg-selection": "bg.selection",
-    "--fg-text": "fg.text", "--fg-secondary": "fg.secondary",
-    "--fg-muted": "fg.muted", "--fg-faint": "fg.faint",
-    "--accent": "accent", "--on-accent": "fg.on_accent",
+    "--bg-base": "base", "--bg-surface": "surface",
+    "--bg-raised": "raised", "--bg-selection": "selection",
+    "--fg-text": "text", "--fg-secondary": "secondary",
+    "--fg-muted": "muted", "--fg-faint": "faint",
+    "--accent": "accent", "--on-accent": "on_accent",
 }
 
 
@@ -553,7 +552,7 @@ def read_palette(path: Path, const: str) -> dict:
 def sync_palettes() -> str:
     css_path = SITE / "assets" / "site.css"
     css = css_path.read_text(encoding="utf-8")
-    themes = next_frames()["themes"]
+    themes = capture_manifest()["themes"]
     for name in PALETTES:
         selector = f':root[data-palette="{name}"] {{'
         open_at = css.find(selector)
@@ -580,6 +579,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not (repo / "Cargo.toml").exists():
         raise SystemExit(f"{repo} is not the strop repository")
     facts = read_facts(repo)
+    if capture_manifest()["version"] != facts.version:
+        raise SystemExit(f"capture strop {facts.version} with tools/frames.py before building (see README)")
     values = {
         "version": html.escape(facts.version),
         "date": html.escape(facts.date),
@@ -600,7 +601,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     for w in written:
         print(f"  wrote {w}")
     if facts.preview:
-        print(f"  note: previewing designs for {'.'.join(map(str, SITE_DESCRIBES))}; release content is v{facts.version}")
+        print(f"  note: copy describes {'.'.join(map(str, SITE_DESCRIBES))}; release content is v{facts.version}")
     return 0
 
 

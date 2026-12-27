@@ -6,7 +6,7 @@
 <title>The command line — strop docs</title>
 <meta name="description" content="strop FILE opens a file. This page lists the other commands and the options. strop --help prints the same list (in colour on a terminal, plain when piped).">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.83.0">
 <meta name="strop-describes" content="0.83">
 <meta name="strop-source" content="docs/cli.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html" aria-current="page">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html" aria-current="page">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#commands">Commands</a></li><li><a href="#options">Options</a></li><li><a href="#remote-locations">Remote locations</a></li><li><a href="#exit-codes">Exit codes</a></li></ol>
   </aside>
   <article class="doc">
@@ -52,6 +52,10 @@
 <tr><td><code>strop replay LOG</code></td><td>show a recorded session again (<code>--script</code> prints its keys as a script)</td></tr>
 <tr><td><code>strop export LOG</code></td><td>strip a recording down to event types, safe to share</td></tr>
 <tr><td><code>strop config</code></td><td>show the six config settings and their current values</td></tr>
+<tr><td><code>strop session serve NAME [FILE]</code></td><td>run an editor in the background that outlives its windows, behind a Unix socket (<code>$XDG_RUNTIME_DIR/strop/sessions/NAME.sock</code>)</td></tr>
+<tr><td><code>strop session attach [NAME] [FILE]</code></td><td>connect stdin and stdout to that session (the bridge protocol), starting it when none runs; the name defaults to <code>default</code></td></tr>
+<tr><td><code>strop session list</code></td><td>the sessions, their process ids and start times, and whether a client is attached</td></tr>
+<tr><td><code>strop session stop NAME [--force]</code></td><td>quit the session as <code>:qa</code> would; refused while a buffer is modified unless <code>--force</code></td></tr>
 <tr><td><code>strop update</code></td><td>update strop itself (<code>--check</code> only checks); needs the <code>.strop-install.json</code> that <code>install.sh</code> writes beside the binary</td></tr>
 <tr><td><code>strop compat</code></td><td>print the list of Vim keys strop supports</td></tr>
 </tbody>
@@ -79,7 +83,7 @@
 <p><code>0</code> on success. Otherwise nonzero, with a one-line <code>strop: …</code> explanation on stderr.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="remote.html">← Edit over SSH</a><a class="pager-next" href="vim-compat.html">Every key →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/cli.md"><code>docs/cli.md</code></a> from the strop repository at <code>v0.82.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/cli.md"><code>docs/cli.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
   </article>
 </div>
 </main>
@@ -90,7 +94,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
     </nav>
   </div>
 </footer>

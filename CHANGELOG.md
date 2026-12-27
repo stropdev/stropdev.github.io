@@ -2,6 +2,43 @@
 
 Earlier releases cite designs by number; find the original decision and its delivery issue in the [RFC registry](https://github.com/stropdev/strop/blob/main/docs/rfcs/README.md).
 
+## 0.83.0 — 2026-12-26
+
+### Added
+
+- **Four themes** ([#1035](https://github.com/stropdev/strop/issues/1035), [#453](https://github.com/stropdev/strop/issues/453)). Copper is the default. Try `:theme copper-light` for light paper, `:theme alder` for green or `:theme carbide` for a cooler dark background. Comments and syntax text keep at least 4.5:1 contrast even in a selection. A config naming a retired palette starts in Copper or Copper Light and reports which one.
+
+- **Windows preview (source only).** On Windows, run the terminal editor inside WSL. The separate [native window](https://github.com/stropdev/strop/blob/v0.83.0/docs/gui.md) is not packaged in 0.83.0 ([#382](https://github.com/stropdev/strop/issues/382)). If you build it from source, these changes are included:
+  - **Mouse** ([#398](https://github.com/stropdev/strop/issues/398)): clicks, drags, double and triple clicks, the wheel and the right and middle buttons reach the editor.
+  - **Windows clipboard** ([#399](https://github.com/stropdev/strop/issues/399)): `"+` and `"*` use it, and Ctrl+Shift+V and Shift+Insert paste it. The write happens off the window's thread, retries when another program holds the clipboard and says so in the strip when it gives up ([#1015](https://github.com/stropdev/strop/issues/1015)). A paste whose owner never answers is dropped after a second instead of stalling your keys ([#986](https://github.com/stropdev/strop/issues/986)). Texts over 1 MiB cross in pieces, up to 64 MiB ([#408](https://github.com/stropdev/strop/issues/408)).
+  - **Input methods** ([#375](https://github.com/stropdev/strop/issues/375)): Japanese, Chinese and Korean IMEs and the emoji panel compose at the cursor in Insert mode, the command line and picker fields.
+  - **Theme and scale** ([#443](https://github.com/stropdev/strop/issues/443), [#401](https://github.com/stropdev/strop/issues/401)): the window starts in Copper and follows `:theme`, light or dark ([#1031](https://github.com/stropdev/strop/issues/1031)); it follows the Windows display scale, with no seams between cells, and draws a character the font lacks smaller instead of shifting the grid.
+  - **Drag and drop** ([#409](https://github.com/stropdev/strop/issues/409)): dropping a file from Explorer opens it in the current editor, as `:e` would.
+  - **Crash log and startup errors** ([#445](https://github.com/stropdev/strop/issues/445), [#440](https://github.com/stropdev/strop/issues/440), [#439](https://github.com/stropdev/strop/issues/439)): a panic in the window is written to `%LOCALAPPDATA%\strop\crash.log` (the last five), and a strop that is missing, too old, or a `cwd` or `user` WSL does not know is explained in plain words. `strop-gui.exe .\notes.txt` finds a path relative to where you started it. A key held when the window loses focus is released ([#971](https://github.com/stropdev/strop/issues/971)), and a worker that dies is shown instead of leaving the window silent ([#1016](https://github.com/stropdev/strop/issues/1016)).
+  - **Alt+F4 and Alt+Space** stay with Windows ([#438](https://github.com/stropdev/strop/issues/438)). The close button asks strop to quit as `:qa` would: with an unsaved buffer strop refuses, says so on the screen and the window stays open ([#1014](https://github.com/stropdev/strop/issues/1014)).
+- **Sessions that outlive the window** ([#405](https://github.com/stropdev/strop/issues/405)). `strop session serve NAME [FILE]` starts an editor with no window, `strop session attach NAME` attaches to it over stdin and stdout, `strop session list` shows names, process ids and whether one is attached, and `strop session stop NAME` quits as `:qa` would (`--force` quits anyway). With `session = "name"` in `gui.toml` the window attaches instead of starting its own editor, and closing it only detaches: buffers, undo history, registers, language servers and terminals are still there when the next window attaches. A second window takes the session over and the first says so.
+- **The mouse in the editor** ([#360](https://github.com/stropdev/strop/issues/360)): a click on a tab label switches tabs, a click on a pane title focuses the pane, a click on a picker row selects it and a double click answers it, and the wheel over a picker moves the selection or scrolls its preview. A double click on a row in a folder, git status, log or help buffer is Enter. Alt-click plants a cursor at the pointer or removes the one there, and Ctrl-click places the cursor and runs `gd`.
+
+### Changed
+
+- **The accent marks your place** ([#1036](https://github.com/stropdev/strop/issues/1036)). Normal has no fill and the position is bold accent text. A stronger fill follows the current search match as you press `n` or `N`. List matches are bold, cards have no frame, and a half-width bar shows how much of the file is visible.
+
+### Fixed
+
+- **Saving and quitting** ([#1085](https://github.com/stropdev/strop/issues/1085)): `:wq` now closes an unchanged file even if the file watcher sees the save before the editor gets its receipt.
+- **Git status** ([#1053](https://github.com/stropdev/strop/issues/1053)) warns before staging an unmerged file that still contains conflict markers. Press `s` again on that file to stage them deliberately. Staging a section, Visual selection or all files (`S`) skips those files. `cc` refuses to start a commit until every conflict is resolved and staged.
+- **Function and type definitions** ([#1037](https://github.com/stropdev/strop/issues/1037)) are bold. Calls stay plain, and a generic identifier match no longer hides a more specific function name.
+- **Read-only buffers** ([#1059](https://github.com/stropdev/strop/issues/1059)) allow non-editing actions such as `Space t`, `Space S` and `Space m x`. Edits still check their target.
+- **Super, Hyper and Meta chords** ([#1030](https://github.com/stropdev/strop/issues/1030)) no longer run the bare key in the editor. In Normal mode, Super+x no longer deletes a character.
+- **Caps Lock types capitals** ([#433](https://github.com/stropdev/strop/issues/433)). A terminal with the kitty keyboard protocol sends `a` plus a Caps Lock state, and strop dropped the state. It now applies in text, the command line, pickers and Normal mode (`j` is `J`, as in Vim); with Shift it types a lowercase letter, and Ctrl and Alt chords are unchanged. Programs in a terminal pane that don't use the protocol, such as a shell, get the capital too.
+- A search pattern with a `[[:` opener and no `:]` after it (`/[[:]`) no longer panics: `[` is an ordinary member, as in Neovim, so `[[:]` matches `[` or `:`; `[[:a` and `[[:alpha:` are refused as unclosed classes ([#973](https://github.com/stropdev/strop/issues/973)). The same change brings in more Vim pattern behaviour from the corpora: collection escapes and character codes, `\%o`, a leading `*` as a literal, refusals for `\+ \= \? \{` and `\&` where Vim has none, refusal of option classes (`\i \k \f \p`), `\ze` before `\zs`, and a quantifier after `\c` as a literal.
+
+### Bridge and build
+
+- **Three new bridge capabilities, no protocol bump.** `detach` (a window can leave a session running and reattach), `open` (the window asks the editor to open a file, `Request::Open`) and `clipboard_chunks` (a clipboard text over one message crosses in 1 MiB chunks, 1 to 64 MiB, either side can cancel; [#408](https://github.com/stropdev/strop/issues/408)). A side that lacks one simply does not use it; protocol 2 is unchanged. The editor sends no frame when the paint equals what the window already acknowledged: typing 100 characters went from 203 frames to 101 ([#442](https://github.com/stropdev/strop/issues/442)).
+- **Recordings:** tape semantics move to version 51 for the new behaviour and painted cells. Buffer switches restore the last selection and scroll in each pane ([#1052](https://github.com/stropdev/strop/issues/1052)), and a recorded letter with Caps Lock on now types its other case ([#433](https://github.com/stropdev/strop/issues/433)). Tapes recorded with 0.82.0 are refused; record them again. `Request` gained two variants, `Close` and `Open`.
+- **Service crates** ([#532](https://github.com/stropdev/strop/issues/532)). The engine now reaches the terminal and Git through their service interfaces. `strop-server` connects them to `strop-terminal-io` and `strop-git-io`. `strop-core`, `strop-trace` and their I/O crates join `strop-terminal` on the clean list ([#972](https://github.com/stropdev/strop/issues/972)).
+
 ## 0.82.0 — 2026-12-14
 
 ### Changed

@@ -1,61 +1,431 @@
 {
-  "version": "0.82.0",
+  "version": "0.83.0",
   "cols": 100,
   "rows": 30,
   "palettes": [
     "copper",
-    "copper-light"
+    "copper-light",
+    "alder",
+    "carbide"
   ],
+  "themes": {
+    "copper": {
+      "accent": "#e8985f",
+      "add": "#a4d3bd",
+      "attribute": "#d0cabf",
+      "base": "#201e1c",
+      "change": "#a9c3cf",
+      "code": "#b9cf9b",
+      "comment": "#968f85",
+      "constant": "#b9cf9b",
+      "cursorline": "#262422",
+      "del": "#f0a08c",
+      "diff_add": "#243530",
+      "diff_add_strong": "#2f4f45",
+      "diff_del": "#3f2a24",
+      "diff_del_strong": "#663527",
+      "error": "#ef9584",
+      "faint": "#625d57",
+      "flash": "#685329",
+      "function": "#efebe3",
+      "guide": "#403d39",
+      "heading": "#efebe3",
+      "hint": "#b5decc",
+      "info": "#a9c3cf",
+      "insert": "#b5decc",
+      "keyword": "#a9c3cf",
+      "link": "#a9c3cf",
+      "muted": "#968f85",
+      "namespace": "#d0cabf",
+      "number": "#b9cf9b",
+      "on_accent": "#1f130b",
+      "operator": "#d0cabf",
+      "pair": "#2f4440",
+      "pending": "#eeb480",
+      "preview": "#43332a",
+      "property": "#efebe3",
+      "punctuation": "#d0cabf",
+      "raised": "#35322f",
+      "replace": "#e98f77",
+      "scrollbar": "#807b75",
+      "secondary": "#d0cabf",
+      "selection": "#32434a",
+      "string": "#b9cf9b",
+      "surface": "#2a2826",
+      "terminal": "#8fc7c4",
+      "text": "#efebe3",
+      "type": "#b5decc",
+      "variable": "#efebe3",
+      "visual": "#a9c3cf",
+      "warning": "#eeb480"
+    },
+    "copper-light": {
+      "accent": "#9a4a1e",
+      "add": "#28583f",
+      "attribute": "#424943",
+      "base": "#f7f4ed",
+      "change": "#064f6e",
+      "code": "#3d5626",
+      "comment": "#4e5448",
+      "constant": "#3d5626",
+      "cursorline": "#f1ede4",
+      "del": "#8f2e25",
+      "diff_add": "#e0ebdf",
+      "diff_add_strong": "#bbd8c4",
+      "diff_del": "#f4dfda",
+      "diff_del_strong": "#eebcb4",
+      "error": "#8f2e25",
+      "faint": "#a39f96",
+      "flash": "#e9be6c",
+      "function": "#1d2320",
+      "guide": "#d9d5ca",
+      "heading": "#1d2320",
+      "hint": "#35533a",
+      "info": "#064f6e",
+      "insert": "#28583f",
+      "keyword": "#064f6e",
+      "link": "#064f6e",
+      "muted": "#4e5448",
+      "namespace": "#424943",
+      "number": "#3d5626",
+      "on_accent": "#ffffff",
+      "operator": "#424943",
+      "pair": "#cfe0dc",
+      "pending": "#60470c",
+      "preview": "#f5e5d5",
+      "property": "#1d2320",
+      "punctuation": "#424943",
+      "raised": "#e2ddd1",
+      "replace": "#8f2e25",
+      "scrollbar": "#817d74",
+      "secondary": "#424943",
+      "selection": "#e3c993",
+      "string": "#3d5626",
+      "surface": "#efebe1",
+      "terminal": "#14546a",
+      "text": "#1d2320",
+      "type": "#0d5c74",
+      "variable": "#1d2320",
+      "visual": "#064f6e",
+      "warning": "#60470c"
+    },
+    "alder": {
+      "accent": "#e29a52",
+      "add": "#b4cf86",
+      "attribute": "#c9cbba",
+      "base": "#1a2019",
+      "change": "#bce4e5",
+      "code": "#b4cf86",
+      "comment": "#b2b6a3",
+      "constant": "#b4cf86",
+      "cursorline": "#20271e",
+      "del": "#f0a596",
+      "diff_add": "#213527",
+      "diff_add_strong": "#2f5238",
+      "diff_del": "#3d2a24",
+      "diff_del_strong": "#66382a",
+      "error": "#f0998a",
+      "faint": "#5f6856",
+      "flash": "#5f4a22",
+      "function": "#ece9dc",
+      "guide": "#37402f",
+      "heading": "#ece9dc",
+      "hint": "#b4cf86",
+      "info": "#bce4e5",
+      "insert": "#bce4e5",
+      "keyword": "#dcab9f",
+      "link": "#bce4e5",
+      "muted": "#b2b6a3",
+      "namespace": "#c9cbba",
+      "number": "#b4cf86",
+      "on_accent": "#1c1206",
+      "operator": "#c9cbba",
+      "pair": "#2c3f37",
+      "pending": "#e0b25e",
+      "preview": "#3d3320",
+      "property": "#ece9dc",
+      "punctuation": "#c9cbba",
+      "raised": "#2f382c",
+      "replace": "#e58f78",
+      "scrollbar": "#798270",
+      "secondary": "#c9cbba",
+      "selection": "#34423b",
+      "string": "#b4cf86",
+      "surface": "#232b21",
+      "terminal": "#bce4e5",
+      "text": "#ece9dc",
+      "type": "#bce4e5",
+      "variable": "#ece9dc",
+      "visual": "#d3b2b1",
+      "warning": "#e0b25e"
+    },
+    "carbide": {
+      "accent": "#ffb74a",
+      "add": "#9be08f",
+      "attribute": "#f0c060",
+      "base": "#0b0c0f",
+      "change": "#f0c060",
+      "code": "#c3e088",
+      "comment": "#9aa1ad",
+      "constant": "#f0c060",
+      "cursorline": "#111318",
+      "del": "#ff7b86",
+      "diff_add": "#143d1f",
+      "diff_add_strong": "#1e5a2e",
+      "diff_del": "#4a1a22",
+      "diff_del_strong": "#6a2630",
+      "error": "#ff7b86",
+      "faint": "#6a7280",
+      "flash": "#8a5e14",
+      "function": "#8fc8ff",
+      "guide": "#3a3f48",
+      "heading": "#f0c060",
+      "hint": "#a3a9b4",
+      "info": "#8fc8ff",
+      "insert": "#9be08f",
+      "keyword": "#dcb0ff",
+      "link": "#8fc8ff",
+      "muted": "#a3a9b4",
+      "namespace": "#8fe3cf",
+      "number": "#ffa98c",
+      "on_accent": "#0b0c0f",
+      "operator": "#d8dbe2",
+      "pair": "#3b4a63",
+      "pending": "#f0c060",
+      "preview": "#5a3d0c",
+      "property": "#e3dfd3",
+      "punctuation": "#aeb4bf",
+      "raised": "#1d2027",
+      "replace": "#ff8a8a",
+      "scrollbar": "#6a7280",
+      "secondary": "#cfd3da",
+      "selection": "#2f4a6e",
+      "string": "#c3e088",
+      "surface": "#14161b",
+      "terminal": "#7fd6e4",
+      "text": "#f4f2ec",
+      "type": "#8fe3cf",
+      "variable": "#f4f2ec",
+      "visual": "#cfaaff",
+      "warning": "#f0c060"
+    }
+  },
   "frames": {
     "code": {
-      "file": "img/frame-code.svg",
-      "light": "img/frame-code-light.svg",
-      "tab": "Code",
-      "surface": "source",
+      "files": {
+        "copper": "img/frames/copper/code.svg",
+        "copper-light": "img/frames/copper-light/code.svg",
+        "alder": "img/frames/alder/code.svg",
+        "carbide": "img/frames/carbide/code.svg"
+      },
       "width": 864,
       "height": 549,
-      "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank character. The status line shows line 18, column 9.",
-      "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9, inside the push method."
+      "caption": "",
+      "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9."
     },
     "find": {
-      "file": "img/frame-find.svg",
-      "light": "img/frame-find-light.svg",
-      "tab": "Find",
-      "surface": "files",
+      "files": {
+        "copper": "img/frames/copper/find.svg",
+        "copper-light": "img/frames/copper-light/find.svg",
+        "alder": "img/frames/alder/find.svg",
+        "carbide": "img/frames/carbide/find.svg"
+      },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>, in a tree with the Linux kernel's 97,362 file paths. The fixture has the kernel's paths, not its sources: each file is a two-line stub, which is what the preview shows.",
-      "alt": "The strop file finder over 97,362 files with sched.h typed: a list of matching file names with their directories on the left, a preview of the selected file on the right."
+      "caption": "<kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>. This tree has the Linux kernel’s 97,362 file paths, with a two-line stub in place of each file.",
+      "alt": "File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed on the right."
+    },
+    "find-path": {
+      "files": {
+        "copper": "img/frames/copper/find-path.svg",
+        "copper-light": "img/frames/copper-light/find-path.svg",
+        "alder": "img/frames/alder/find-path.svg",
+        "carbide": "img/frames/carbide/find-path.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Add <code>include/linux</code> to narrow the list. <kbd>Enter</kbd> opens the selected file.",
+      "alt": "The finder now has include/linux/sched.h selected and shows a preview of that stub."
     },
     "replace": {
-      "file": "img/frame-replace.svg",
-      "light": "img/frame-replace-light.svg",
-      "tab": "Replace",
-      "surface": "replace",
+      "files": {
+        "copper": "img/frames/copper/replace.svg",
+        "copper-light": "img/frames/copper-light/replace.svg",
+        "alder": "img/frames/alder/replace.svg",
+        "carbide": "img/frames/carbide/replace.svg"
+      },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>R</kbd> in a small Rust project: <code>total_cents</code> to <code>sum_cents</code>. Every hit is listed under its file as a <code>-</code> row and a <code>+</code> row while you type; nothing has changed on disk yet.",
-      "alt": "strop's search with a Find field reading total_cents and a With field reading sum_cents; below, each hit grouped by file as a removed line and an added line, and a preview of the first file on the right."
+      "caption": "<kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Seven matches in five files.",
+      "alt": "Project search for total_cents, with hits grouped by file and a preview of the first match."
+    },
+    "replace-with": {
+      "files": {
+        "copper": "img/frames/copper/replace-with.svg",
+        "copper-light": "img/frames/copper-light/replace-with.svg",
+        "alder": "img/frames/alder/replace-with.svg",
+        "carbide": "img/frames/carbide/replace-with.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Press <kbd>Tab</kbd> and type <code>sum_cents</code>. <kbd>Ctrl-X</kbd> leaves one match out.",
+      "alt": "Each match has a minus line for total_cents and a plus line for sum_cents."
+    },
+    "review": {
+      "files": {
+        "copper": "img/frames/copper/review.svg",
+        "copper-light": "img/frames/copper-light/review.svg",
+        "alder": "img/frames/alder/review.svg",
+        "carbide": "img/frames/carbide/review.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Enter</kbd> in With opens the diff. Press <kbd>Enter</kbd> again to write the files or <kbd>q</kbd> to cancel.",
+      "alt": "The replacement review shows the proposed edits, starting with README.md. No files have been written."
+    },
+    "buffers": {
+      "files": {
+        "copper": "img/frames/copper/buffers.svg",
+        "copper-light": "img/frames/copper-light/buffers.svg",
+        "alder": "img/frames/alder/buffers.svg",
+        "carbide": "img/frames/carbide/buffers.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>b</kbd> lists open buffers. <kbd>Enter</kbd> takes you back to the previous one.",
+      "alt": "Three open Rust files. The previous buffer, src/main.rs, is selected and previewed."
+    },
+    "jumps": {
+      "files": {
+        "copper": "img/frames/copper/jumps.svg",
+        "copper-light": "img/frames/copper-light/jumps.svg",
+        "alder": "img/frames/alder/jumps.svg",
+        "carbide": "img/frames/carbide/jumps.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>j</kbd> lists the places you jumped from, down to the line.",
+      "alt": "Jump list with the previous position in src/main.rs selected and line 10 marked in the preview."
+    },
+    "complete": {
+      "files": {
+        "copper": "img/frames/copper/complete.svg",
+        "copper-light": "img/frames/copper-light/complete.svg",
+        "alder": "img/frames/alder/complete.svg",
+        "carbide": "img/frames/carbide/complete.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "In Insert mode, press <kbd>Ctrl-N</kbd> after <code>en</code> to see words from the buffer.",
+      "alt": "The completion menu offers entry and entries under the partial word en."
+    },
+    "complete-next": {
+      "files": {
+        "copper": "img/frames/copper/complete-next.svg",
+        "copper-light": "img/frames/copper-light/complete-next.svg",
+        "alder": "img/frames/alder/complete-next.svg",
+        "carbide": "img/frames/carbide/complete-next.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Tab</kbd> previews the next word in the line. <kbd>Ctrl-Y</kbd> accepts it.",
+      "alt": "The menu now highlights entries and the line previews self.entries."
     },
     "git": {
-      "file": "img/frame-git.svg",
-      "light": "img/frame-git-light.svg",
-      "tab": "Git",
-      "surface": "status-diff",
+      "files": {
+        "copper": "img/frames/copper/git.svg",
+        "copper-light": "img/frames/copper-light/git.svg",
+        "alder": "img/frames/alder/git.svg",
+        "carbide": "img/frames/carbide/git.svg"
+      },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd>: the status buffer of the same project, with one file's diff opened by <kbd>=</kbd>. <kbd>s</kbd> stages and <kbd>u</kbd> unstages the file or hunk under the cursor.",
-      "alt": "strop's git status buffer: sections for staged, unstaged and untracked files, with the diff of one file shown under its row."
+      "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd> opens Git status. <kbd>]c</kbd> moves to the next file.",
+      "alt": "Git status with one staged file, two unstaged files and an untracked notes.md."
+    },
+    "git-diff": {
+      "files": {
+        "copper": "img/frames/copper/git-diff.svg",
+        "copper-light": "img/frames/copper-light/git-diff.svg",
+        "alder": "img/frames/alder/git-diff.svg",
+        "carbide": "img/frames/carbide/git-diff.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Press <kbd>=</kbd> on a file to open its diff. Old and new line numbers sit beside the patch.",
+      "alt": "The expanded diff of src/ledger.rs adds an is_empty method and changes a comment."
+    },
+    "conflict": {
+      "files": {
+        "copper": "img/frames/copper/conflict.svg",
+        "copper-light": "img/frames/copper-light/conflict.svg",
+        "alder": "img/frames/alder/conflict.svg",
+        "carbide": "img/frames/carbide/conflict.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Press <kbd>s</kbd> on an unresolved file. Git status names the first conflict instead of staging it.",
+      "alt": "Git status warns of a conflict at line 25 in src/ledger.rs. Pressing s again would stage the markers."
+    },
+    "markers": {
+      "files": {
+        "copper": "img/frames/copper/markers.svg",
+        "copper-light": "img/frames/copper-light/markers.svg",
+        "alder": "img/frames/alder/markers.svg",
+        "carbide": "img/frames/carbide/markers.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Enter</kbd> opens the file. Here, <code>25G</code> goes to the line in the warning.",
+      "alt": "Git conflict markers around two versions of a comment and the new is_empty method."
+    },
+    "keys": {
+      "files": {
+        "copper": "img/frames/copper/keys.svg",
+        "copper-light": "img/frames/copper-light/keys.svg",
+        "alder": "img/frames/alder/keys.svg",
+        "carbide": "img/frames/carbide/keys.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Press <kbd>Space</kbd> and wait. The card shows what can follow.",
+      "alt": "A list of Space commands over the Rust file, including the file finder, project search and Git."
     },
     "help": {
-      "file": "img/frame-help.svg",
-      "light": "img/frame-help-light.svg",
-      "tab": "Help",
-      "surface": "help-sections",
+      "files": {
+        "copper": "img/frames/copper/help.svg",
+        "copper-light": "img/frames/copper-light/help.svg",
+        "alder": "img/frames/alder/help.svg",
+        "carbide": "img/frames/carbide/help.svg"
+      },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>?</kbd>: every key strop has, in one read-only buffer. The top line lists its sections; <kbd>]]</kbd> and <kbd>[[</kbd> move between them, <kbd>Enter</kbd> on a name opens it, and <kbd>/</kbd> searches all of it. Keys are coloured by kind: plain keys, named keys like <code>space</code>, <code>ctrl-</code> chords, placeholders.",
-      "alt": "strop's help page: a row of section names at the top, then the Move section: keys on the left in several colours and what they do on the right."
+      "caption": "<kbd>Space</kbd> <kbd>?</kbd> opens help. Search it with <kbd>/</kbd>.",
+      "alt": "Help lists sections at the top and movement keys with their descriptions below."
+    },
+    "search": {
+      "files": {
+        "copper": "img/frames/copper/search.svg",
+        "copper-light": "img/frames/copper-light/search.svg",
+        "alder": "img/frames/alder/search.svg",
+        "carbide": "img/frames/carbide/search.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Search for <code>/entries</code>. The stronger highlight follows the match as you press <kbd>n</kbd>.",
+      "alt": "The second of seven matches for entries is highlighted in the push method."
+    },
+    "hunk": {
+      "files": {
+        "copper": "img/frames/copper/hunk.svg",
+        "copper-light": "img/frames/copper-light/hunk.svg",
+        "alder": "img/frames/alder/hunk.svg",
+        "carbide": "img/frames/carbide/hunk.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> opens the current change in a read-only buffer.",
+      "alt": "A Git hunk for src/ledger.rs with the old and new line numbers beside the code."
     }
   }
 }

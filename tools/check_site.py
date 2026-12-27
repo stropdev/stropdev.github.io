@@ -13,7 +13,7 @@ Fails (exit 1) when:
   keymap listing the binary generates (`docs/vim-compat.html`). While the
   site is built from a tree older than the release it describes, such keys
   are reported as pending instead; from that release on they fail;
-- the frames were captured from a different version than the site is built from.
+- a landing screen lacks a capture in any theme, or the captures and site versions differ.
 
 It also prints the contrast ratio of each palette's text tokens.
 Python 3.8+, standard library only.
@@ -29,6 +29,7 @@ import pathlib
 import re
 import sys
 import urllib.parse
+import xml.etree.ElementTree as ET
 from typing import Dict, List, Optional, Set
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source",
@@ -52,6 +53,7 @@ class Page(html.parser.HTMLParser):
         self.links: List[str] = []
         self.loads: List[str] = []       # URLs the browser fetches without a click
         self.meta: Dict[str, str] = {}
+        self.screens: Set[str] = set()
         self.errors: List[str] = []
         self.chords: List[str] = []      # runs of adjacent <kbd>, e.g. "space g g"
         self.codes: List[str] = []       # text of every <code>
@@ -66,6 +68,8 @@ class Page(html.parser.HTMLParser):
             if a["id"] in self.ids:
                 self.errors.append(f"duplicate id {a['id']}")
             self.ids.add(a["id"])
+        if tag == "img" and a.get("data-screen"):
+            self.screens.add(a["data-screen"])
         if tag == "meta" and a.get("name"):
             self.meta[a["name"]] = a.get("content") or ""
         if a.get("href"):
@@ -226,12 +230,29 @@ def main() -> int:
             else:
                 manifest = json.loads(frames.read_text(encoding="utf-8"))
                 captured = manifest["version"]
-                expected = ["hone", "paper"] if version_tuple(captured) < (0, 82) else ["copper", "copper-light"]
+                expected = ["copper", "copper-light", "alder", "carbide"]
                 if manifest.get("palettes") != expected:
                     problems.append(f"strop {captured}: expected {', '.join(expected)} captures")
+                if not home.screens or home.screens != set(manifest["frames"]):
+                    problems.append("index.html: screens do not match img/frames.json")
                 for name, scene in manifest["frames"].items():
-                    if not scene.get("light") or scene["light"] == scene["file"]:
-                        problems.append(f"{name}: missing separate light capture")
+                    # Alder and Carbide are loaded by site.js, not static HTML links.
+                    for theme in expected:
+                        path = f"img/frames/{theme}/{name}.svg"
+                        if scene.get("files", {}).get(theme) != path or not (root / path).is_file():
+                            problems.append(f"{name}: missing {theme} capture at {path}")
+                            continue
+                        try:
+                            svg = ET.parse(root / path)
+                        except ET.ParseError as error:
+                            problems.append(f"{path}: {error}")
+                            continue
+                        if svg.findtext("{*}title") != f"strop {captured}: {name}":
+                            problems.append(f"{path}: wrong release or screen")
+                        bg = svg.find("{*}rect")
+                        base = manifest.get("themes", {}).get(theme, {}).get("base")
+                        if bg is None or not base or bg.get("fill") != base:
+                            problems.append(f"{path}: wrong background for {theme}")
                 if captured != built:
                     problems.append(f"frames are of strop {captured}, the site is built from {built}; "
                                     f"rerun tools/frames.py")

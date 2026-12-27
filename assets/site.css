@@ -3,8 +3,8 @@
    paper and green-black ink in light, warm charcoal in dark (it follows the
    system setting), copper for links and the one call to action, Inter for text.
    Its palette is inspired by Sanzo Wada's "A Dictionary of Color Combinations".
-   Alongside it sit the four themes of the next editor release. build.py writes
-   their values from img/next/palettes.json. The switcher on the landing page
+   Alongside it sit the four themes of the editor. build.py writes
+   their values from img/frames.json. The switcher on the landing page
    stores an explicit choice in `data-palette` on <html>, and a palette overrides
    the default completely. The screens follow the same choice. */
 
@@ -57,7 +57,7 @@ html[data-palette="carbide"] { --p1: #ffb74a; --p2: #f4f2ec; --p3: #2f4a6e; --p4
 }
 :root[data-palette="copper-light"] {
   color-scheme: light;
-  --bg-base: #f7f4ed; --bg-surface: #efebe1; --bg-raised: #e2ddd1; --bg-selection: #e6cc97;
+  --bg-base: #f7f4ed; --bg-surface: #efebe1; --bg-raised: #e2ddd1; --bg-selection: #e3c993;
   --fg-text: #1d2320; --fg-secondary: #424943; --fg-muted: #4e5448; --fg-faint: #a39f96;
   --accent: #9a4a1e; --on-accent: #ffffff;
 }
@@ -261,8 +261,7 @@ html:not(.js) .js-only { display: none; }
 .strip-nav span { margin-left: .4rem; }
 
 .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.75rem; padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem); }
-.details h2 { max-width: 18ch; }
-.details h2, .details .wide { grid-column: 1 / -1; }
+.details h2 { max-width: 18ch; grid-column: 1 / -1; }
 .details figure { margin: 0; }
 
 .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 4%; padding-block: clamp(2.5rem, 5.5vw, 4.5rem); border-top: 1px solid var(--line-strong); color: var(--fg-secondary); font-size: 1rem; overflow-wrap: anywhere; }
@@ -295,8 +294,8 @@ html:not(.js) .js-only { display: none; }
   .strip figure { flex-basis: 44rem; }
   .strip figcaption { max-width: calc(100vw - 4rem); }
   .details { grid-template-columns: minmax(0, 1fr); }
-  .details .wide picture { overflow-x: auto; }
-  .details .wide img[data-screen] { min-width: 44rem; }
+  .details picture { overflow-x: auto; }
+  .details img[data-screen] { min-width: 44rem; }
   .plate-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .plate { height: 5rem; }
 }

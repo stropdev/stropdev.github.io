@@ -16,8 +16,8 @@ and the frames on the front page are captured from the binary by
 | `docs/*.html` | Generated from the editor repo's `docs/*.md`, one page each, plus `docs/index.html`, which groups them by task (`DOC_GROUPS` in `build.py` holds the site's titles and one-liners; a new doc it does not list appears under "More"; `NOT_ON_SITE` names engineering records that stay on GitHub) |
 | `changelog.html`, `changelog-all.html` | The last three releases, and all of them, from the editor repo's `CHANGELOG.md` |
 | `CHANGELOG.md`, `install.sh` | Vendored copies from the editor repo at the released tag (`install.sh` is what `curl -fsSL https://strop.dev/install.sh` serves) |
-| `img/frame-*.svg`, `img/frames.json` | The landing page's frames and their manifest (version, captions), written by `tools/frames.py` |
-| `assets/site.css`, `assets/site.js`, `assets/favicon.svg` | The site's tokens and the editor's nine palettes as CSS custom properties, the palette switcher and copy button, the icon; `fonts/` holds Inter |
+| `img/frames/<theme>/*.svg`, `img/frames.json` | The landing page's frames and their manifest (version, captions), written by `tools/frames.py` |
+| `assets/site.css`, `assets/site.js`, `assets/favicon.svg` | The site's tokens and the editor's four palettes as CSS custom properties, the palette switcher and copy button, the icon; `fonts/` holds Inter |
 | `docs.html` | Meta-refresh stub for an old link |
 | `build.py`, `tools/` | The build (`tools/md.py` is its Markdown converter), the frame capture (`frames.py`, `ansi2svg.py`, `fixture/`) and the site checker; Python 3.8+, standard library only |
 | `notes/` | Working notes, not part of the site's content |
@@ -26,10 +26,10 @@ and the frames on the front page are captured from the binary by
 
 From a checkout of `stropdev/strop` at the released tag (the build refuses a
 tree whose `Cargo.toml` version has no `CHANGELOG.md` entry), with the
-released binary:
+extracted release binary and `strop-dev` built from that same checkout:
 
 ```sh
-python3 tools/frames.py /path/to/strop-binary --repo /path/to/strop
+python3 tools/frames.py /path/to/strop-binary --strop-dev /path/to/strop-dev --repo /path/to/strop
 python3 build.py /path/to/strop
 python3 tools/check_site.py .
 git add -A && git commit -m "Publish strop X.Y.Z"
@@ -41,18 +41,13 @@ site. Check locally with `python3 -m http.server`, then push `main`.
 
 `build.py` vendors `CHANGELOG.md` and `install.sh`, regenerates every page
 and syncs the palette values in `assets/site.css` from
-`img/next/palettes.json`. The output is deterministic for a given
+`img/frames.json`. The output is deterministic for a given
 source tree and set of frames.
 
-### The site describes one release
-
-The copy in `src/` targets `SITE_DESCRIBES` in `build.py` (0.83). To deploy a
-redesign ahead of the next release, build from the current released tag and
-draw the next screens (below). The front page then says which release it shows
-and which one the installer gives you. The docs, changelog and installer stay on
-the released version. `check_site.py` reports keys absent from an earlier release
-as pending; frame version mismatches always fail. When the copy is next
-rewritten ahead of a release, raise `SITE_DESCRIBES`.
+`tools/frames.py` looks beside the binary for `strop-dev` if `--strop-dev`
+is omitted. Use a full capture, not `--only`, for publication. Local preview
+builds are for review only: repeat all three Python commands with the actual
+release binary and tagged editor checkout before publishing.
 
 ### What the checker checks
 
@@ -69,39 +64,18 @@ rewritten ahead of a release, raise `SITE_DESCRIBES`.
   the keymap the binary generates (`docs/vim-compat.html`). Adjacent `<kbd>`
   elements are one chord (`Space` `g` `g`); put a word between keys that are
   separate;
-- the frames are of another version than the site.
+- the screens on the landing page do not match the manifest, a theme is
+  missing a capture, or a capture has the wrong version, name or background.
 
 It also prints the contrast ratios of each palette's text tokens.
 
 ## The screens on the front page
 
-The front page shows the **next** release, 0.83, at the maintainer's request. Its screens
-are the accepted design mocks from the editor repository's RFCs, not captures, and the page
-says so. One command draws them in all four themes:
-
-```sh
-python3 tools/next_frames.py /path/to/strop
-```
-
-It reads the mocks in `docs/rfcs/2026-12-24-flow-by-flow/` and
-`docs/rfcs/2026-12-25-flow-by-flow-round-two/` and the draft palettes, maps each colour to
-its role, and writes `img/next/<theme>/*.svg` and `img/next/palettes.json`. In
-`src/index.html`, `{{screen:name|alt}}` is one screen and `{{strip:label` followed by
-`name|caption` lines is a row of them.
-
-**When 0.83 ships:** replace the mocks with captures from the released binary
-(`tools/frames.py`, below), in each theme, and drop the "design previews" note.
-
-## The captures
-
-`img/frame-*.svg` are the released binary's own screens. The front page does not use them
-while it shows the next release. One command makes them:
-
-```sh
-python3 tools/frames.py /path/to/strop-binary --repo /path/to/strop
-```
-
-It needs `tmux`, `git` and a checkout at the same tag as the binary.
+Every screen is captured separately in Copper, Copper Light, Alder and Carbide.
+The first command above needs `tmux`, `git` and the matching editor checkout.
+In `src/index.html`, `{{screen:name}}` is the hero image, `{{figure:name}}` a
+captioned screen and `{{strip:label|name name}}` a scrollable row. Dimensions,
+alt text and captions come from `img/frames.json`.
 
 How it works, and why it is honest:
 
@@ -114,8 +88,10 @@ How it works, and why it is honest:
   for cell; if the two never agree the run fails.
 - `tools/ansi2svg.py` turns the capture into an SVG: one rect per background
   run, one text run per style run, each pinned to its cells.
-- The editor runs with an empty `HOME` and a `PATH` of `/usr/bin:/bin`, in
-  Copper and Copper Light (Hone and Paper before 0.82), at 100×30 cells.
+- The editor runs with an empty `HOME` and a `PATH` of `/usr/bin:/bin`, at
+  100×30 cells. `strop-dev theme-roles NAME` supplies the compiled colours
+  for the page. The capture checks them against the checkout, which also
+  supplies the ANSI palettes.
 
 Fixtures, built fresh in a temporary directory on every run:
 
@@ -125,22 +101,19 @@ Fixtures, built fresh in a temporary directory on every run:
   from 0.60). The stubs say they are stubs, and so does the caption;
 - `tools/fixture/project`, a small Rust crate, committed to a git repository
   at a fixed date, then `tools/fixture/changes` copied over it: one file
-  staged, two modified, one untracked.
+  staged, two modified, one untracked;
+- a separate copy of that project where two branches change the same comment
+  and Git reports a merge conflict.
 
-Each scenario in `frames.py` lists candidates, newest surface first, and
-uses the first whose frame contains its `expect` strings. On 0.62 the git
-frame is the status buffer (`Space g g`) with one file's diff open; on an
-older binary it falls back to the hunk preview. `img/frames.json` records which candidate each frame
-is, with its caption and alt text. To change what a frame shows, edit its
-`script` (headless directives: `keys`, `settle`, `wait`), `expect` and
-`caption` together.
+Each `Scenario` in `tools/frames.py` supplies the keys (settling after each
+group), the strings the screen must show, its caption and alt text. To recapture
+just one while working, add `--only NAME` to the capture command.
 
 ## Palettes
 
 `assets/site.css` has two layers. The default is the site's own paper and charcoal, close to
-Copper Light and Copper, and follows the system. On top of it sit the four themes of the next
-release (Copper, Copper Light, Alder, Carbide) as `:root[data-palette="…"]` blocks. `build.py`
-rewrites their values from `img/next/palettes.json`. The switcher on `/` stores a choice in
+Copper Light and Copper, and follows the system. On top of it sit the four editor themes (Copper, Copper Light, Alder, Carbide) as `:root[data-palette="…"]` blocks. `build.py`
+rewrites their values from `img/frames.json`. The switcher on `/` stores a choice in
 `localStorage` (`strop-palette`), and a one-line script in each `<head>` applies it before first
 paint. Choosing a theme changes the page, the plate behind the first screen and every screen.
 Pressing the chosen theme again follows the system.
@@ -151,7 +124,7 @@ Pressing the chosen theme again follows the system.
 ATX headings, paragraphs, `-`/`1.` lists with wrapped lines, fenced code,
 pipe tables, inline code, links, reference links, bold, italic — and fails
 the build on anything else rather than guessing. Relative `*.md` links
-become `*.html`; `rfcs/…` links point to the decision in the editor repository.
+become `*.html`; `rfcs/…` and `specs/…` links point to the editor repository.
 
 ## DNS (manual, Porkbun)
 

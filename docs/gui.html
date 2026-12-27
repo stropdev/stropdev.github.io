@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Windows window — strop docs</title>
-<meta name="description" content="strop-gui is a native Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own. There is no download yet (#382): build it on Windows with cargo buil">
+<title>Windows preview (source only) — strop docs</title>
+<meta name="description" content="strop-gui is a native Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own. 0.83.0 ships the terminal editor only. Run strop inside WSL or build">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.83.0">
 <meta name="strop-describes" content="0.83">
 <meta name="strop-source" content="docs/gui.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -32,16 +32,83 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html" aria-current="page">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#settings-appdata-strop-gui-toml">Settings: <code>%APPDATA%\strop\gui.toml</code></a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html" aria-current="page">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#download-verify-install-future-packaged-releases">Download, verify, install (future packaged releases)</a></li><li><a href="#running-it">Running it</a></li><li><a href="#keys-mouse-and-clipboard">Keys, mouse and clipboard</a></li><li><a href="#input-methods">Input methods</a></li><li><a href="#themes-and-scaling">Themes and scaling</a></li><li><a href="#sessions-that-outlive-the-window">Sessions that outlive the window</a></li><li><a href="#when-the-window-crashes">When the window crashes</a></li><li><a href="#when-the-editor-does-not-start">When the editor does not start</a></li><li><a href="#when-the-two-sides-disagree">When the two sides disagree</a></li><li><a href="#detach-and-reattach">Detach and reattach</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#settings-appdata-strop-gui-toml">Settings: <code>%APPDATA%\strop\gui.toml</code></a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
-    <h1>The Windows window</h1>
+    <h1>Windows preview (source only)</h1>
     <div class="prose">
-<p><code>strop-gui</code> is a native Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own. There is no download yet (<a href="https://github.com/stropdev/strop/issues/382">#382</a>): build it on Windows with <code>cargo build --release</code> in <code>crates/strop-gui</code>, install strop inside WSL with <code>install.sh</code>, and run <code>target\release\strop-gui.exe</code>. A file operand (<code>strop-gui.exe C:\src\main.rs</code>) is turned into a WSL path with <code>wslpath</code>.</p>
-<p>The window talks to the editor over a protocol with a version number. When the editor in WSL is older or newer than the window, the window says so and asks you to run <code>install.sh</code> inside WSL.</p>
-<p>Because the window paints its own screen, the terminal requirements in <a href="your-terminal.html">your-terminal.md</a> do not apply to it. It is keyboard only for now: the mouse, the Windows clipboard for <code>&quot;+</code> and <code>&quot;*</code>, IME composition and Narrator are not in it yet, and dropping a file only says so.</p>
+<p><code>strop-gui</code> is a native Windows program that runs strop inside WSL, next to your files, and paints its screen in a window of its own. <strong>0.83.0 ships the terminal editor only.</strong> Run <code>strop</code> inside WSL or build the preview from source on Windows with <code>cargo build --release --locked</code> in <code>crates/strop-gui</code>. The window never installs or replaces anything in WSL.</p>
+<p>You need Windows 11 (or 10) on x86_64 with WSL 2 and a distribution, such as Ubuntu. strop has to be installed inside it.</p>
+<h2 id="download-verify-install-future-packaged-releases">Download, verify, install (future packaged releases)</h2>
+<ol>
+<li>Install strop inside WSL, from a WSL shell:
+<pre><code class="language-sh">curl -fsSL https://strop.dev/install.sh | sh</code></pre></li>
+</ol>
+<ol>
+<li>When a <a href="https://github.com/stropdev/strop/releases">release</a> includes the window, download <code>strop-gui-&lt;version&gt;-x86_64-pc-windows-msvc.zip</code> and its <code>.sha256</code> file.</li>
+<li>Check the download. In PowerShell, in the folder you saved both files in:
+<pre><code class="language-powershell">(Get-FileHash .\strop-gui-&lt;version&gt;-x86_64-pc-windows-msvc.zip -Algorithm SHA256).Hash.ToLower()
+Get-Content .\strop-gui-&lt;version&gt;-x86_64-pc-windows-msvc.zip.sha256</code></pre></li>
+</ol>
+<p>The first line must equal the start of the second. If it does not, delete the download and fetch it again.</p>
+<ol>
+<li>Unzip it anywhere you like (it needs no installer and writes nothing outside <code>%APPDATA%\strop</code> and <code>%LOCALAPPDATA%\strop</code>) and run <code>strop-gui.exe</code>. The zip also holds <code>THIRD-PARTY-LICENSES.txt</code> (the licences of GPUI and the libraries inside the program), <code>LICENSE</code> and a short README that points here.</li>
+</ol>
+<p><strong>SmartScreen.</strong> The program is not code-signed, so the first run may show "Windows protected your PC". The checksum above is how you know the file is the one that was published. If you accept it, choose <strong>More info</strong>, then <strong>Run anyway</strong>. Windows also marks a downloaded zip: right-click the zip, Properties, <strong>Unblock</strong>, before unzipping, to avoid the warning for every file in it. Signing may come later; nothing else about the program depends on it.</p>
+<p><strong>Updating.</strong> Download the new zip, check it, and replace <code>strop-gui.exe</code> with the new one (close the window first). To update strop itself, run <code>strop update</code> (or the <code>install.sh</code> line above) inside WSL. Updating one side never needs the other; see "When the two sides disagree" below.</p>
+<p><strong>Removing it.</strong> Delete the folder you unzipped it into. That is all of the program. Your work is not in it: files live in WSL and are untouched, and an unsaved buffer is handled by strop in WSL, not by the window. The two small folders <code>%APPDATA%\strop</code> (<code>gui.toml</code>) and <code>%LOCALAPPDATA%\strop</code> (<code>crash.log</code>) are yours to keep or delete.</p>
+<p><strong>Inside WSL.</strong> <code>install.sh</code> puts <code>strop</code> in <code>~/.local/bin</code>. A program started by <code>wsl.exe --exec</code> reads no profile, so that directory is not on its <code>PATH</code>; the window therefore also tries <code>~/.local/bin/strop</code> itself, and no change to your shell setup is needed. If you installed strop somewhere else, set <code>strop</code> in <code>gui.toml</code> to its full path.</p>
+<h2 id="running-it">Running it</h2>
+<p><code>strop-gui.exe</code> starts the editor in your default WSL distribution, in your WSL home directory (change that in <code>gui.toml</code>, below). A file operand is turned into a WSL path with <code>wslpath</code> by this rule:</p>
+<ul>
+<li><code>strop-gui.exe C:\src\main.rs</code> (a drive or <code>\\server</code> prefix) is converted.</li>
+<li>Any other operand that exists relative to the Windows directory the program was started from (<code>.\notes.txt</code>, <code>..\src\main.rs</code>, <code>notes.txt</code>) is made absolute there and converted. Windows wins when both places have the name.</li>
+<li>Otherwise the operand goes to strop as it is and is resolved against the WSL <code>cwd</code> of <code>gui.toml</code> (<code>strop-gui.exe Cargo.toml</code> with <code>cwd</code> set to a WSL project).</li>
+<li>An operand containing a backslash that exists in neither place is refused with a message naming both directories, rather than opening a buffer with a backslash in its name.</li>
+</ul>
+<h2 id="keys-mouse-and-clipboard">Keys, mouse and clipboard</h2>
+<p>The window sends keys to strop as you type them, with these exceptions that Windows keeps (the list lives in one table in <code>crates/strop-gui/src/keys.rs</code>):</p>
+<ul>
+<li>Alt+F4 closes the window the same way the close button does. Without a <code>session</code> strop is asked to quit, as <code>:qa</code> would: with an unsaved buffer (or a running terminal, or unconfirmed file changes) strop refuses, shows its usual message on the screen and the window stays open. With a <code>session</code> the window detaches instead (see below).</li>
+<li>Alt+Space opens the window menu.</li>
+</ul>
+<p>Every other Alt chord, such as Alt+letter, goes to strop.</p>
+<p><strong>Mouse.</strong> Clicks, drags, double and triple clicks (the same count as Windows gives, counted per cell), the wheel and a right or middle button are sent to strop, which owns selection, scrolling and panes. <code>:set mouse=</code> turns the mouse off in the editor, and the window then sends nothing.</p>
+<p><strong>Clipboard.</strong> Anything strop yanks into <code>&quot;+</code> or <code>&quot;*</code> goes to the Windows clipboard, and <code>&quot;+p</code>, <code>&quot;*p</code> read from it. Ctrl+Shift+V and Shift+Insert paste the Windows clipboard as text into the focused field or buffer; no other chord is taken from the editor. Line endings are converted (CRLF to LF) on the way in. A clipboard that holds no text is refused with a notice, and so is a text over 64 MiB. A text over 1 MiB crosses in pieces, both when you paste with <code>&quot;+p</code> and when you copy; only the paste shortcut is limited to one message (8 MiB), and a larger text is refused with a notice there: use <code>&quot;+p</code> for it. If the program holding the clipboard does not answer, that one paste is dropped after a second or two; nothing else stops.</p>
+<p><strong>Dropping a file</strong> from Explorer on the window opens it in the editor you are already in, as <code>:e FILE</code> would: no new window and no new session. A buffer with unsaved changes refuses the drop with <code>:e</code>'s own message and nothing changes; save and drop again. A directory opens as a listing. The drop is never typed, so it does not reach a terminal pane, whichever pane has focus. Of several files the first opens and the strip says how many were left. If the path cannot be converted (<code>wslpath</code> failed, WSL is not running) the strip says why, and an older strop in WSL that does not know the request says to run <code>strop update</code>. The rule is in <a href="https://github.com/stropdev/strop/blob/main/docs/specs/bridge.md#opening-a-file">the bridge spec</a>.</p>
+<h2 id="input-methods">Input methods</h2>
+<p>You can type through an input method (Japanese, Chinese or Korean IMEs, the emoji panel on Win+.) wherever strop takes text: Insert mode, the command line and picker fields. The text you are still composing is drawn at the cursor and strop does not change until you commit it, which arrives as one text input. Cancelling leaves nothing. In Normal and Visual mode the input method is off, so keys stay commands. Clicking another pane, or anything that moves the cursor, while composing drops the composition: nothing is inserted, here or in the other pane.</p>
+<h2 id="themes-and-scaling">Themes and scaling</h2>
+<p>The window paints the editor's own theme: its margin, cursor and notice strip follow <code>:theme</code>, light or dark, as soon as the editor sends it. Until then (or with an older editor that does not send it) it uses a built-in dark palette.</p>
+<p>The font and size come from <code>gui.toml</code>. The window follows the Windows display scale: it snaps a cell to whole device pixels, so a fractional scale leaves no seams, and it re-lays out when you move the window to a monitor with another scale. A character from a font the configured one lacks (CJK, emoji, symbols) is drawn smaller to fit its cells rather than shifting the grid.</p>
+<h2 id="sessions-that-outlive-the-window">Sessions that outlive the window</h2>
+<p>With <code>session = &quot;work&quot;</code> in <code>gui.toml</code>, closing the window no longer stops strop. The window starts <code>strop session attach work</code> in WSL (instead of <code>strop --ui-stdio</code>), which starts the session when none runs and attaches to it when one does. Its buffers, undo history, registers, language servers, terminals and open pickers are all still there when the next window attaches. The close button and Alt+F4 only detach, so they never ask about unsaved buffers; <code>:qa</code> (or <code>strop session stop</code>) is what ends the session, and the window then closes as usual.</p>
+<p>One window is attached at a time. Opening a second window with the same session takes it over, and the first one stays open, empty, with "This session was opened in another window" in its strip. Close it, or reopen strop there to take the session back. Without <code>session</code> nothing changes: each window starts its own editor, and the close button asks it to quit as <code>:qa</code> would: with an unsaved buffer strop refuses, shows its message on the screen, and the window stays open until you save or quit with <code>:qa!</code>.</p>
+<p><code>session</code> is a name of up to 64 letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, not starting with a dot. The window checks WSL as usual before it starts; if the strop in WSL is too old to have <code>session</code> it says so and suggests <code>strop update</code>. A file named on the command line is opened when the session is first started; an existing session keeps what it has.</p>
+<p>In a WSL shell the same commands are available:</p>
+<pre><code class="language-text">strop session serve work notes.md    # an editor with no window; it keeps running
+strop session attach work            # a client over stdin and stdout (the bridge protocol)
+strop session list                   # names, process ids, start times, attached or not
+strop session stop work              # quit as :qa would; --force quits anyway</code></pre>
+<p>Sockets live in <code>$XDG_RUNTIME_DIR/strop/sessions</code> (or <code>/tmp/strop-$UID/sessions</code>), in a directory only you can enter. If WSL shuts down the session is gone; the usual draft recovery offers what was unsaved.</p>
+<h2 id="when-the-window-crashes">When the window crashes</h2>
+<p>A panic in the window (it would otherwise just vanish) is written to <code>%LOCALAPPDATA%\strop\crash.log</code>: the message, location, backtrace, window version, protocol version and GPUI revision. The log keeps the last five crashes. The next start says where the log is, once, in the strip at the bottom of the window. Nothing is sent anywhere; attach the file to a bug report if you want to share it. Setting <code>STROP_GUI_TEST_PANIC</code> to any value makes the window panic at startup, to check all of this.</p>
+<h2 id="when-the-editor-does-not-start">When the editor does not start</h2>
+<p>Before it launches the editor the window runs one short probe in WSL, and turns each failure into a sentence with the raw WSL text after it under "Details": strop not found (it names what it tried and the <code>install.sh</code> command), a <code>cwd</code> that does not exist in the distribution, a <code>user</code> WSL does not know, and a strop older than 0.81 (which has no <code>--ui-stdio</code>, or, with <code>session</code> set, no <code>session</code>; run <code>strop update</code> or <code>install.sh</code> inside WSL). Until the first frame arrives the window says "Starting strop in WSL…", and "Still waiting for WSL…" after 3 seconds. The message strip at the bottom has <strong>Copy</strong> and <strong>Dismiss</strong>.</p>
+<h2 id="when-the-two-sides-disagree">When the two sides disagree</h2>
+<p>The window and the editor in WSL speak a protocol with a version number, and each says which versions it can talk. In user terms:</p>
+<ul>
+<li>A release that raises the protocol still accepts the previous one for at least one release cycle, so updating one side first keeps working.</li>
+<li>Features that can be left out (a theme, mouse reports, later detach) are agreed separately; a missing one is just missing, not an error.</li>
+<li>When the two cannot talk, the window shows a message that names both versions, says which side is older, and says how to update it: <strong>strop in WSL</strong> is updated with <code>strop update</code> (or <code>install.sh</code>); <strong>the window</strong> is updated by downloading the new zip from the release page. It never says to update the wrong side.</li>
+</ul>
+<p>Nothing is lost when this happens: the editor in WSL has not opened your files yet. The rules are in <a href="https://github.com/stropdev/strop/blob/main/docs/specs/bridge.md">bridge.md</a> ("Compatibility") and decisions F10, D-033 and D-034.</p>
+<h2 id="detach-and-reattach">Detach and reattach</h2>
+<p>With a <code>session</code> in <code>gui.toml</code> (see "Sessions that outlive the window") closing the window detaches and strop keeps running in WSL; the next window reattaches. Without one, closing the window follows the <code>:qa</code> rules described under "Keys, mouse and clipboard". The protocol is in <a href="https://github.com/stropdev/strop/blob/main/docs/specs/bridge.md#detach-and-reattach">the bridge spec</a>.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>There is no screen-reader support: the window paints a grid and does not expose it to assistive technology (<a href="https://github.com/stropdev/strop/issues/402">#402</a>, dropped by the maintainer on 2026-12-09).</p>
 <h2 id="settings-appdata-strop-gui-toml">Settings: <code>%APPDATA%\strop\gui.toml</code></h2>
 <p>The file is optional. A missing file means the defaults; an unknown key, an empty value or a <code>font_size</code> outside 6 to 96 is an error the window shows.</p>
 <table>
@@ -50,7 +117,8 @@
 <tr><td><code>distro</code></td><td>the default WSL distribution</td><td>the distribution to start (<code>wsl.exe -d</code>)</td></tr>
 <tr><td><code>user</code></td><td>the distribution's default user</td><td>the user to run as (<code>wsl.exe -u</code>)</td></tr>
 <tr><td><code>cwd</code></td><td><code>~</code></td><td>the directory strop starts in inside WSL</td></tr>
-<tr><td><code>strop</code></td><td><code>strop</code></td><td>the command that starts the editor in WSL; set a full path if it is not on the <code>PATH</code></td></tr>
+<tr><td><code>strop</code></td><td><code>strop</code></td><td>the command that starts the editor in WSL. <code>wsl.exe --exec</code> reads no profile, so <code>~/.local/bin</code> is not on its <code>PATH</code>: while this is the default <code>strop</code>, the window also tries <code>~/.local/bin/strop</code> (where <code>install.sh</code> puts it). Set a full path for any other place</td></tr>
+<tr><td><code>session</code></td><td>none</td><td>the name of a session to attach to (see <em>Sessions that outlive the window</em>); unset starts a fresh editor per window</td></tr>
 <tr><td><code>font</code></td><td><code>Consolas</code></td><td>the font, which should be monospaced</td></tr>
 <tr><td><code>font_size</code></td><td><code>15</code></td><td>the size in points</td></tr>
 </tbody>
@@ -61,7 +129,7 @@ font = &quot;Cascadia Mono&quot;
 font_size = 14</code></pre>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="terminal.html">← Terminals</a><a class="pager-next" href="remote.html">Edit over SSH →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/gui.md"><code>docs/gui.md</code></a> from the strop repository at <code>v0.82.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/gui.md"><code>docs/gui.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
   </article>
 </div>
 </main>
@@ -72,7 +140,7 @@ font_size = 14</code></pre>
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
     </nav>
   </div>
 </footer>

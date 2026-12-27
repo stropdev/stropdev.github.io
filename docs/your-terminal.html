@@ -6,7 +6,7 @@
 <title>Choosing a terminal — strop docs</title>
 <meta name="description" content="strop draws on the terminal you start it in. This page lists what that terminal has to do, what is optional and what you lose without it. For strop&#x27;s own built-in terminal (Space t), see terminal.md. ">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.83.0">
 <meta name="strop-describes" content="0.83">
 <meta name="strop-source" content="docs/your-terminal.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html" aria-current="page">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html" aria-current="page">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#required">Required</a></li><li><a href="#used-when-present">Used when present</a></li><li><a href="#escape">Escape</a></li></ol>
   </aside>
   <article class="doc">
@@ -49,7 +49,7 @@
 <h2 id="used-when-present">Used when present</h2>
 <p>These are requested at startup. A terminal that ignores one still works; the feature is simply absent.</p>
 <ul>
-<li><strong>The kitty keyboard protocol.</strong> strop asks for disambiguated escape codes, key release and repeat events, alternate keys and every key as an escape code. With it strop tells apart keys that older terminals send as the same byte (Tab and Ctrl-I, Enter and Ctrl-M, Esc and Ctrl-[) and receives Ctrl and Shift chords on punctuation correctly. Without it you get the traditional terminal encoding, and those pairs are the same key. Everything in the Vim grammar still works.</li>
+<li><strong>The kitty keyboard protocol.</strong> strop asks for disambiguated escape codes, key release and repeat events, alternate keys and every key as an escape code. With it strop tells apart keys that older terminals send as the same byte (Tab and Ctrl-I, Enter and Ctrl-M, Esc and Ctrl-[) and receives Ctrl and Shift chords on punctuation correctly. Caps Lock is reported as a state beside the letter, and strop types the capital itself. Without it you get the traditional terminal encoding, and those pairs are the same key. Everything in the Vim grammar still works.</li>
 <li><strong>Mouse reports</strong> (SGR, modes 1002 and 1006): clicks, drags and the wheel. <code>:set mouse=</code> turns them off, and then your terminal's own selection works.</li>
 <li><strong>Focus reports</strong>, <strong>synchronised updates</strong> (mode 2026, so a frame lands in one piece) and <strong>cursor shapes</strong> (the block, bar and underline for the modes).</li>
 <li><strong>OSC 52</strong> for the clipboard: a yank is written to your system clipboard through the terminal, so it also works over SSH. A terminal that does not accept OSC 52 leaves the yank in strop's registers only.</li>
@@ -59,7 +59,7 @@
 <p>Two Escapes in a row are two keys, never Alt-Esc, as in Vim.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="editor.html">← Indentation, themes, completion and language servers</a><a class="pager-next" href="terminal.html">Terminals →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/your-terminal.md"><code>docs/your-terminal.md</code></a> from the strop repository at <code>v0.82.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/your-terminal.md"><code>docs/your-terminal.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
   </article>
 </div>
 </main>
@@ -70,7 +70,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
     </nav>
   </div>
 </footer>

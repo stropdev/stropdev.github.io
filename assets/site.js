@@ -29,7 +29,7 @@ document.documentElement.classList.add("js");
     var shown = name || (dark ? "copper" : "copper-light");
     document.querySelectorAll("img[data-screen]").forEach(function (img) {
       var source = img.parentNode.querySelector("source");
-      var file = "img/next/" + shown + "/" + img.dataset.screen + ".svg";
+      var file = "img/frames/" + shown + "/" + img.dataset.screen + ".svg";
       if (source) source.remove();
       if (img.getAttribute("src") !== file) img.src = file;
     });

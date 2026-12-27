@@ -6,7 +6,7 @@
 <title>Every key — strop docs</title>
 <meta name="description" content="Generated from the command table (strop compat). ✓ works today; (soon) is planned. What Neovim binds and strop does not is listed at the end, under Missing and Reassigned. Where strop differs from Neo">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.83.0">
 <meta name="strop-describes" content="0.83">
 <meta name="strop-source" content="docs/vim-compat.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html" aria-current="page">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html" aria-current="page">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#command-line">Command line</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li><li><a href="#deliberate-differences">Deliberate differences</a></li><li><a href="#search-patterns">Search patterns</a></li></ol>
   </aside>
   <article class="doc">
@@ -246,6 +246,7 @@
 <li><code>✓ space g X</code> — hunk: discard</li>
 <li><code>✓ space g p</code> — hunk: preview</li>
 <li><code>✓ s u -</code> — status: stage / unstage / toggle the file, hunk or section</li>
+<li><code>✓ S</code> — status: stage all (Visual s stages selected files)</li>
 <li><code>✓ =</code> — status: show / hide the file's diff</li>
 <li><code>✓ X</code> — status: discard (y confirms)</li>
 <li><code>✓ cc ca</code> — status: commit / amend</li>
@@ -466,7 +467,7 @@
 </ul>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="cli.html">← The command line</a><a class="pager-next" href="scripting.html">Scripts and bug reports →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.82.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
   </article>
 </div>
 </main>
@@ -477,7 +478,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
     </nav>
   </div>
 </footer>

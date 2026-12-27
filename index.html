@@ -6,7 +6,7 @@
 <title>strop — A terminal editor, finely honed.</title>
 <meta name="description" content="strop is a modal editor for the terminal with Vim’s keys, project search and replace, Git, language server support and SSH editing. One static binary for Linux and WSL on x86_64.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.83.0">
 <meta name="strop-describes" content="0.83">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,7 +28,6 @@
   </div>
 </header>
 <main id="main" tabindex="-1">
-<p class="preview-note">This page shows strop 0.83, which is still being built. The screens are design previews. The installer gives you v0.82.0.</p>
 <section class="hero" aria-labelledby="hero-title">
   <div class="shell intro">
     <h1 id="hero-title">A terminal editor, <em>finely honed.</em></h1>
@@ -44,13 +43,14 @@
   </div>
   <div class="card">
     <div class="shell">
-      <picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/code.svg"><img src="img/next/copper/code.svg" data-screen="code" width="864" height="549" alt="Rust source for a small ledger. Function names are bold where they are defined, strings are green, and only the current line number and the position are copper."></picture>
+      <picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/code.svg"><img src="img/frames/copper/code.svg" data-screen="code" width="864" height="549" alt="Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9."></picture>
     </div>
   </div>
   <div class="shell plates" id="palette">
     <div>
-      <h2>Four themes, one rule.</h2>
-      <p>The accent marks where you are and nothing else. Three themes start from four-colour plates in Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.<span class="js-only"> Pick one to see the whole page in it.</span></p>
+      <h2>Four terminal themes.</h2>
+      <p>These screens were captured in strop 0.83.0.<span class="js-only"> Pick a theme to change the page and every screen.</span> In the editor, type <code>:theme</code> to switch from Copper to Copper Light, Alder or Carbide.</p>
+      <p>The first three themes draw on plates in Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.</p>
     </div>
     <div class="plate-row js-only" role="group" aria-label="Theme for this page">
       <button type="button" data-set-palette="copper" aria-pressed="false"><span class="plate" aria-hidden="true"><i style="background:#ae5224"></i><i style="background:#eeb480"></i><i style="background:#b5decc"></i><i style="background:#34454c"></i></span><span class="name">Copper</span><span class="kind">Plate 263, dark</span></button>
@@ -65,85 +65,77 @@
 <section class="flow shell" aria-labelledby="find-title">
   <div class="flow-head">
     <h2 id="find-title">Find a file.</h2>
-    <p>The file you just left is on top, so <kbd>Space</kbd> <kbd>f</kbd> and <kbd>Enter</kbd> takes you back. Paths are never cut, so nine files named <code>status.rs</code> stay nine different files.</p>
+    <p>A match in a file name beats a match in a directory. Type several words and the path has to match them all.</p>
   </div>
-  <div class="strip" data-strip role="region" aria-label="Find a file, 3 screens" tabindex="0">
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/find-1.svg"><img src="img/next/copper/find-1.svg" data-screen="find-1" width="864" height="549" alt="Find a file, step 1. Space f opens the list. Open files come first." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>f</kbd> opens the list. Open files come first.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/find-2.svg"><img src="img/next/copper/find-2.svg" data-screen="find-2" width="864" height="549" alt="Find a file, step 2. Type a few letters. Matches are bold and the preview follows." loading="lazy"></picture><figcaption>Type a few letters. Matches are bold and the preview follows.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/find-4.svg"><img src="img/next/copper/find-4.svg" data-screen="find-4" width="864" height="549" alt="Find a file, step 3. Alt-V opens the file beside the one you are in." loading="lazy"></picture><figcaption><kbd>Alt-V</kbd> opens the file beside the one you are in.</figcaption></figure>
+  <div class="strip" data-strip role="region" aria-label="Find a file, 2 screens" tabindex="0">
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/find.svg"><img src="img/frames/copper/find.svg" data-screen="find" width="864" height="549" alt="File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed on the right." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>. This tree has the Linux kernel’s 97,362 file paths, with a two-line stub in place of each file.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/find-path.svg"><img src="img/frames/copper/find-path.svg" data-screen="find-path" width="864" height="549" alt="The finder now has include/linux/sched.h selected and shows a preview of that stub." loading="lazy"></picture><figcaption>Add <code>include/linux</code> to narrow the list. <kbd>Enter</kbd> opens the selected file.</figcaption></figure>
   </div>
 </section>
 
 <section class="flow shell" aria-labelledby="replace-title">
   <div class="flow-head">
     <h2 id="replace-title">Change a name everywhere.</h2>
-    <p>Every match is one row, with the old and new text side by side. Leave some out, read the diff, then write. Nothing touches the disk before that.</p>
+    <p>Each match shows the line before and after the change. Leave some out, read the diff, then write. Nothing touches the disk before that.</p>
   </div>
-  <div class="strip" data-strip role="region" aria-label="Find and replace, 4 screens" tabindex="0">
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/replace-1.svg"><img src="img/next/copper/replace-1.svg" data-screen="replace-1" width="864" height="549" alt="Find and replace, step 1. Space R, then the text to find." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>R</kbd>, then the text to find.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/replace-2.svg"><img src="img/next/copper/replace-2.svg" data-screen="replace-2" width="864" height="549" alt="Find and replace, step 2. Type the new name. Ctrl-X leaves a match out." loading="lazy"></picture><figcaption>Type the new name. <kbd>Ctrl-X</kbd> leaves a match out.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/replace-3.svg"><img src="img/next/copper/replace-3.svg" data-screen="replace-3" width="864" height="549" alt="Find and replace, step 3. Enter shows the whole change as a diff." loading="lazy"></picture><figcaption><kbd>Enter</kbd> shows the whole change as a diff.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/replace-4.svg"><img src="img/next/copper/replace-4.svg" data-screen="replace-4" width="864" height="549" alt="Find and replace, step 4. Enter again writes it and puts you back in your file." loading="lazy"></picture><figcaption><kbd>Enter</kbd> again writes it and puts you back in your file.</figcaption></figure>
+  <div class="strip" data-strip role="region" aria-label="Find and replace, 3 screens" tabindex="0">
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/replace.svg"><img src="img/frames/copper/replace.svg" data-screen="replace" width="864" height="549" alt="Project search for total_cents, with hits grouped by file and a preview of the first match." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Seven matches in five files.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/replace-with.svg"><img src="img/frames/copper/replace-with.svg" data-screen="replace-with" width="864" height="549" alt="Each match has a minus line for total_cents and a plus line for sum_cents." loading="lazy"></picture><figcaption>Press <kbd>Tab</kbd> and type <code>sum_cents</code>. <kbd>Ctrl-X</kbd> leaves one match out.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/review.svg"><img src="img/frames/copper/review.svg" data-screen="review" width="864" height="549" alt="The replacement review shows the proposed edits, starting with README.md. No files have been written." loading="lazy"></picture><figcaption><kbd>Enter</kbd> in With opens the diff. Press <kbd>Enter</kbd> again to write the files or <kbd>q</kbd> to cancel.</figcaption></figure>
   </div>
 </section>
 
 <section class="flow shell" aria-labelledby="open-title">
   <div class="flow-head">
-    <h2 id="open-title">Everything you have open.</h2>
-    <p><kbd>Space</kbd> <kbd>b</kbd> lists open files, unnamed text and running terminals, each with the line you will land on. A dot means unsaved.</p>
+    <h2 id="open-title">Go back to where you were.</h2>
+    <p>Look through your open files or retrace your jumps. If you only need to go back one place, press <kbd>Ctrl-O</kbd>.</p>
   </div>
-  <div class="strip" data-strip role="region" aria-label="Open buffers, 3 screens" tabindex="0">
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/open-1.svg"><img src="img/next/copper/open-1.svg" data-screen="open-1" width="864" height="549" alt="Open buffers, step 1. The bar starts on the last one, so Enter switches back." loading="lazy"></picture><figcaption>The bar starts on the last one, so <kbd>Enter</kbd> switches back.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/open-3.svg"><img src="img/next/copper/open-3.svg" data-screen="open-3" width="864" height="549" alt="Open buffers, step 2. A terminal is found by name, like a file." loading="lazy"></picture><figcaption>A terminal is found by name, like a file.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/open-4.svg"><img src="img/next/copper/open-4.svg" data-screen="open-4" width="864" height="549" alt="Open buffers, step 3. Ctrl-X closes one and keeps the list open. Unsaved work is never dropped." loading="lazy"></picture><figcaption><kbd>Ctrl-X</kbd> closes one and keeps the list open. Unsaved work is never dropped.</figcaption></figure>
-  </div>
-</section>
-
-<section class="flow shell" aria-labelledby="jumps-title">
-  <div class="flow-head">
-    <h2 id="jumps-title">Walk back the way you came.</h2>
-    <p><kbd>Ctrl-O</kbd> goes back one place. <kbd>Space</kbd> <kbd>j</kbd> shows the whole trail, counted from where you are now.</p>
-  </div>
-  <div class="strip" data-strip role="region" aria-label="Jump list, 2 screens" tabindex="0">
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/jumps-1.svg"><img src="img/next/copper/jumps-1.svg" data-screen="jumps-1" width="864" height="549" alt="Jump list, step 1. 3 back is also 3 and Ctrl-O." loading="lazy"></picture><figcaption><code>3 back</code> is also <code>3</code> and <kbd>Ctrl-O</kbd>.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/jumps-2.svg"><img src="img/next/copper/jumps-2.svg" data-screen="jumps-2" width="864" height="549" alt="Jump list, step 2. Move down the trail and the preview follows." loading="lazy"></picture><figcaption>Move down the trail and the preview follows.</figcaption></figure>
+  <div class="strip" data-strip role="region" aria-label="Buffers and jumps, 2 screens" tabindex="0">
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/buffers.svg"><img src="img/frames/copper/buffers.svg" data-screen="buffers" width="864" height="549" alt="Three open Rust files. The previous buffer, src/main.rs, is selected and previewed." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>b</kbd> lists open buffers. <kbd>Enter</kbd> takes you back to the previous one.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/jumps.svg"><img src="img/frames/copper/jumps.svg" data-screen="jumps" width="864" height="549" alt="Jump list with the previous position in src/main.rs selected and line 10 marked in the preview." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>j</kbd> lists the places you jumped from, down to the line.</figcaption></figure>
   </div>
 </section>
 
 <section class="flow shell" aria-labelledby="complete-title">
   <div class="flow-head">
-    <h2 id="complete-title">Suggestions that hold still.</h2>
-    <p>The menu opens on the dot and stays while you type, with the documentation under it. <kbd>Enter</kbd> is still a new line until you choose something.</p>
+    <h2 id="complete-title">Complete a word.</h2>
+    <p>Even without a language server, strop can suggest words from your file. Step through them and see each one in your code.</p>
   </div>
-  <div class="strip" data-strip role="region" aria-label="Completion, 3 screens" tabindex="0">
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/completion-1.svg"><img src="img/next/copper/completion-1.svg" data-screen="completion-1" width="864" height="549" alt="Completion, step 1. Type a dot." loading="lazy"></picture><figcaption>Type a dot.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/completion-2.svg"><img src="img/next/copper/completion-2.svg" data-screen="completion-2" width="864" height="549" alt="Completion, step 2. Keep typing. The list narrows in place." loading="lazy"></picture><figcaption>Keep typing. The list narrows in place.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/completion-3.svg"><img src="img/next/copper/completion-3.svg" data-screen="completion-3" width="864" height="549" alt="Completion, step 3. Tab chooses, and Enter accepts what you chose." loading="lazy"></picture><figcaption><kbd>Tab</kbd> chooses, and <kbd>Enter</kbd> accepts what you chose.</figcaption></figure>
+  <div class="strip" data-strip role="region" aria-label="Word completion, 2 screens" tabindex="0">
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/complete.svg"><img src="img/frames/copper/complete.svg" data-screen="complete" width="864" height="549" alt="The completion menu offers entry and entries under the partial word en." loading="lazy"></picture><figcaption>In Insert mode, press <kbd>Ctrl-N</kbd> after <code>en</code> to see words from the buffer.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/complete-next.svg"><img src="img/frames/copper/complete-next.svg" data-screen="complete-next" width="864" height="549" alt="The menu now highlights entries and the line previews self.entries." loading="lazy"></picture><figcaption><kbd>Tab</kbd> previews the next word in the line. <kbd>Ctrl-Y</kbd> accepts it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="flow shell" aria-labelledby="git-title">
+  <div class="flow-head">
+    <h2 id="git-title">Review the patch.</h2>
+    <p>Open a diff right under its file in Git status. Press <kbd>s</kbd> to stage a file or a single hunk, <kbd>u</kbd> to unstage it.</p>
+  </div>
+  <div class="strip" data-strip role="region" aria-label="Git status, 2 screens" tabindex="0">
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/git.svg"><img src="img/frames/copper/git.svg" data-screen="git" width="864" height="549" alt="Git status with one staged file, two unstaged files and an untracked notes.md." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd> opens Git status. <kbd>]c</kbd> moves to the next file.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/git-diff.svg"><img src="img/frames/copper/git-diff.svg" data-screen="git-diff" width="864" height="549" alt="The expanded diff of src/ledger.rs adds an is_empty method and changes a comment." loading="lazy"></picture><figcaption>Press <kbd>=</kbd> on a file to open its diff. Old and new line numbers sit beside the patch.</figcaption></figure>
   </div>
 </section>
 
 <section class="flow shell" aria-labelledby="conflict-title">
   <div class="flow-head">
-    <h2 id="conflict-title">Get through a merge.</h2>
-    <p>Git status says what is being merged and how much is left. A file that still has conflict markers is not staged by accident.</p>
+    <h2 id="conflict-title">Catch a merge conflict.</h2>
+    <p>If an unmerged file still has conflict markers, strop warns you before staging it. Resolve the conflict and save, or press <kbd>s</kbd> again immediately to stage the markers as they are.</p>
   </div>
   <div class="strip" data-strip role="region" aria-label="Merge conflicts, 2 screens" tabindex="0">
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/conflict-1.svg"><img src="img/next/copper/conflict-1.svg" data-screen="conflict-1" width="864" height="549" alt="Merge conflicts, step 1. s refuses and names the line. Press it again if you mean it." loading="lazy"></picture><figcaption><kbd>s</kbd> refuses and names the line. Press it again if you mean it.</figcaption></figure>
-    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/conflict-2.svg"><img src="img/next/copper/conflict-2.svg" data-screen="conflict-2" width="864" height="549" alt="Merge conflicts, step 2. Space a keeps ours, theirs or both. u takes it back." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>a</kbd> keeps ours, theirs or both. <kbd>u</kbd> takes it back.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/conflict.svg"><img src="img/frames/copper/conflict.svg" data-screen="conflict" width="864" height="549" alt="Git status warns of a conflict at line 25 in src/ledger.rs. Pressing s again would stage the markers." loading="lazy"></picture><figcaption>Press <kbd>s</kbd> on an unresolved file. Git status names the first conflict instead of staging it.</figcaption></figure>
+    <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/markers.svg"><img src="img/frames/copper/markers.svg" data-screen="markers" width="864" height="549" alt="Git conflict markers around two versions of a comment and the new is_empty method." loading="lazy"></picture><figcaption><kbd>Enter</kbd> opens the file. Here, <code>25G</code> goes to the line in the warning.</figcaption></figure>
   </div>
 </section>
 </div>
 
 <section class="details shell" aria-labelledby="details-title">
-  <h2 id="details-title">The bottom row says what the keys do now.</h2>
-  <figure class="wide"><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/modeline.svg"><img src="img/next/copper/modeline.svg" data-screen="modeline" width="864" height="322" alt="Nine status lines: Normal, search count, a pending key, Insert, line selection, a failed language server, a remote file, a terminal and the file list with its keys." loading="lazy"></picture><figcaption>The file comes first. When a list is open, its keys take the row.</figcaption></figure>
-  <figure class="wide"><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/keys.svg"><img src="img/next/copper/keys.svg" data-screen="keys" width="854" height="193" alt="A card listing the keys that follow Space, grouped as Find, Code and Open." loading="lazy"></picture><figcaption>Press <kbd>Space</kbd> and wait. The card shows what can follow.</figcaption></figure>
-  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/hover.svg"><img src="img/next/copper/hover.svg" data-screen="hover" width="554" height="175" alt="Rendered documentation for push under the line it explains." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>k</kbd> opens documentation under the line it explains.</figcaption></figure>
-  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/hunk.svg"><img src="img/next/copper/hunk.svg" data-screen="hunk" width="636" height="230" alt="One changed line shown as a small diff under its line, with keys to stage, discard or close." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> shows a change in place. Stage it or throw it away.</figcaption></figure>
-  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/undo.svg"><img src="img/next/copper/undo.svg" data-screen="undo" width="636" height="230" alt="The undo history with one row per change, each with its distance and what it added or removed." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>u</kbd> shows every change you made, side branches too.</figcaption></figure>
-  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/folder.svg"><img src="img/next/copper/folder.svg" data-screen="folder" width="636" height="230" alt="A folder shown as editable lines, with one new file and one renamed file marked." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>e</kbd> opens the folder as text. Edit a name to rename the file.</figcaption></figure>
-  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/search.svg"><img src="img/next/copper/search.svg" data-screen="search" width="636" height="230" alt="Search matches marked quietly in the code, with the current one filled." loading="lazy"></picture><figcaption>Every match is marked. The one you are on is filled.</figcaption></figure>
-  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/next/copper-light/remote.svg"><img src="img/next/copper/remote.svg" data-screen="remote" width="669" height="230" alt="The remote host card offering to connect to the host name that was typed." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>o</kbd> opens a project on another machine over SSH.</figcaption></figure>
+  <h2 id="details-title">Keys, matches and changes.</h2>
+  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/keys.svg"><img src="img/frames/copper/keys.svg" data-screen="keys" width="864" height="549" alt="A list of Space commands over the Rust file, including the file finder, project search and Git." loading="lazy"></picture><figcaption>Press <kbd>Space</kbd> and wait. The card shows what can follow.</figcaption></figure>
+  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/help.svg"><img src="img/frames/copper/help.svg" data-screen="help" width="864" height="549" alt="Help lists sections at the top and movement keys with their descriptions below." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>?</kbd> opens help. Search it with <kbd>/</kbd>.</figcaption></figure>
+  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/search.svg"><img src="img/frames/copper/search.svg" data-screen="search" width="864" height="549" alt="The second of seven matches for entries is highlighted in the push method." loading="lazy"></picture><figcaption>Search for <code>/entries</code>. The stronger highlight follows the match as you press <kbd>n</kbd>.</figcaption></figure>
+  <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/hunk.svg"><img src="img/frames/copper/hunk.svg" data-screen="hunk" width="864" height="549" alt="A Git hunk for src/ledger.rs with the old and new line numbers beside the code." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> opens the current change in a read-only buffer.</figcaption></figure>
 </section>
 
 <section class="tools shell" aria-label="More built-in commands">
@@ -166,11 +158,11 @@
   <div class="shell">
     <div>
       <h2 id="install-title">Linux on x86_64.</h2>
-      <p>On Windows, use WSL. There are no current builds for macOS, ARM or native Windows.</p>
+      <p>This release ships the terminal editor only. On Windows, use WSL. There are no builds for macOS, ARM or native Windows.</p>
       <pre><code>curl -fsSL https://strop.dev/install.sh | sh</code></pre>
       <p>The <a href="install.sh">installer</a> checks the SHA-256 and puts <code>strop</code> in <code>~/.local/bin</code> by default. For a manual install, get the tarball and checksum from the <a href="https://github.com/stropdev/strop/releases/latest">release page</a>.</p>
       <p>After a script install, run <code>strop update</code> to upgrade in place or <code>strop update --check</code> to see what’s available.</p>
-      <p class="release">Latest release: <a href="changelog.html">v0.82.0</a> · 2026-12-14 · Alpha · MIT</p>
+      <p class="release">Latest release: <a href="changelog.html">v0.83.0</a> · 2026-12-26 · Alpha · MIT</p>
       <p><a class="start-link" href="start.html#open">Open your first project <span aria-hidden="true">→</span></a></p>
     </div>
     <svg class="engraving" aria-hidden="true" viewBox="0 0 540 464" fill="none" stroke="currentColor" stroke-linejoin="round">
@@ -214,7 +206,7 @@
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
     </nav>
   </div>
 </footer>

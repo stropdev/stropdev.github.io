@@ -6,7 +6,7 @@
 <title>Git — strop docs</title>
 <meta name="description" content="Everything git is under Space g. Each git view is an ordinary read-only buffer: motions, /, yank and counts work, q closes it.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.82.0">
+<meta name="strop-version" content="0.83.0">
 <meta name="strop-describes" content="0.83">
 <meta name="strop-source" content="docs/git.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -32,7 +32,7 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html" aria-current="page">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">The Windows window</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html" aria-current="page">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#status-space-g-g">Status — <code>Space g g</code></a></li><li><a href="#commit-space-g-c-or-cc-in-the-status-buffer">Commit — <code>Space g c</code>, or <code>cc</code> in the status buffer</a></li><li><a href="#branches-space-g-b">Branches — <code>Space g b</code></a></li><li><a href="#hunks-in-a-file">Hunks in a file</a></li><li><a href="#log-history-blame">Log, history, blame</a></li><li><a href="#ssh-projects">SSH projects</a></li></ol>
   </aside>
   <article class="doc">
@@ -78,7 +78,8 @@
 <thead><tr><th>key</th><th>does</th></tr></thead>
 <tbody>
 <tr><td><code>enter</code></td><td>open the file — at the line, from a diff row</td></tr>
-<tr><td><code>s</code></td><td>stage</td></tr>
+<tr><td><code>s</code></td><td>stage (in Visual mode, stage the selected file rows)</td></tr>
+<tr><td><code>S</code></td><td>stage all files</td></tr>
 <tr><td><code>u</code></td><td>unstage</td></tr>
 <tr><td><code>-</code></td><td>toggle: stage what is unstaged, unstage what is staged</td></tr>
 <tr><td><code>=</code></td><td>show or hide the file's diff under its row</td></tr>
@@ -91,7 +92,8 @@
 </table>
 <ul>
 <li><strong>Discard</strong> restores an unstaged file from the index, deletes an untracked file or directory, or reverts one unstaged hunk in the working file. It refuses on a staged or conflicted row — unstage first — so one key never throws away two layers of work. A buffer open on a discarded file reloads.</li>
-<li><strong>Conflicts</strong> get their own section at the top. Resolve the file, then <code>s</code> on its row marks it resolved.</li>
+<li><strong>Conflicts</strong> get their own section at the top. Save your resolution, then press <code>s</code> on the file row to stage it. If the file still has a complete conflict block, status shows the count and <code>s</code> tells you the first line instead of staging. To stage the markers deliberately, press <code>s</code> again immediately on that same file row. Any other key cancels the override.</li>
+<li>When you stage a section, a Visual selection (<code>V</code>, motions, <code>s</code>) or all files (<code>S</code>), status skips marked files and names the first one. Neither a batch nor <code>-</code> can override the warning. Only files Git lists as unmerged are checked; binary files and deletions have no markers to check. <code>cc</code> and <code>Space g c</code> refuse until you stage every resolution and <strong>Conflicts</strong> is empty.</li>
 <li>The list keeps itself up to date: it refreshes after every stage, unstage, discard and commit, when files change on disk, when the terminal window regains focus, and when you press <code>Space g g</code> again. The cursor stays on the same file or hunk.</li>
 <li>Renames show as a deleted file and an added file.</li>
 <li>The <a href="filesystem.html#saves-in-progress-and-unconfirmed-changes">lock files</a> strop keeps beside a file while it writes it are never listed.</li>
@@ -142,7 +144,7 @@
 <p>On an SSH host (<a href="remote.html">remote.md</a>) the gutter marks, log, blame, history and diffs work. Status, commit and the branch picker do not work there yet; they say so and do nothing. Staging and discarding hunks do not work there either.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="filesystem.html">← Create, rename, move and delete files</a><a class="pager-next" href="editor.html">Indentation, themes, completion and language servers →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/git.md"><code>docs/git.md</code></a> from the strop repository at <code>v0.82.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/git.md"><code>docs/git.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
   </article>
 </div>
 </main>
@@ -153,7 +155,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.82.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
     </nav>
   </div>
 </footer>

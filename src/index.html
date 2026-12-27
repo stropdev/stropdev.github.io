@@ -18,13 +18,14 @@ class: home
   </div>
   <div class="card">
     <div class="shell">
-      {{screen:code|Rust source for a small ledger. Function names are bold where they are defined, strings are green, and only the current line number and the position are copper.}}
+      {{screen:code}}
     </div>
   </div>
   <div class="shell plates" id="palette">
     <div>
-      <h2>Four themes, one rule.</h2>
-      <p>The accent marks where you are and nothing else. Three themes start from four-colour plates in Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.<span class="js-only"> Pick one to see the whole page in it.</span></p>
+      <h2>Four terminal themes.</h2>
+      <p>These screens were captured in strop {{version}}.<span class="js-only"> Pick a theme to change the page and every screen.</span> In the editor, type <code>:theme</code> to switch from Copper to Copper Light, Alder or Carbide.</p>
+      <p>The first three themes draw on plates in Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.</p>
     </div>
     <div class="plate-row js-only" role="group" aria-label="Theme for this page">
       {{palettes}}
@@ -36,79 +37,58 @@ class: home
 <section class="flow shell" aria-labelledby="find-title">
   <div class="flow-head">
     <h2 id="find-title">Find a file.</h2>
-    <p>The file you just left is on top, so <kbd>Space</kbd> <kbd>f</kbd> and <kbd>Enter</kbd> takes you back. Paths are never cut, so nine files named <code>status.rs</code> stay nine different files.</p>
+    <p>A match in a file name beats a match in a directory. Type several words and the path has to match them all.</p>
   </div>
-  {{strip:Find a file
-  find-1|<kbd>Space</kbd> <kbd>f</kbd> opens the list. Open files come first.
-  find-2|Type a few letters. Matches are bold and the preview follows.
-  find-4|<kbd>Alt-V</kbd> opens the file beside the one you are in.}}
+  {{strip:Find a file|find find-path}}
 </section>
 
 <section class="flow shell" aria-labelledby="replace-title">
   <div class="flow-head">
     <h2 id="replace-title">Change a name everywhere.</h2>
-    <p>Every match is one row, with the old and new text side by side. Leave some out, read the diff, then write. Nothing touches the disk before that.</p>
+    <p>Each match shows the line before and after the change. Leave some out, read the diff, then write. Nothing touches the disk before that.</p>
   </div>
-  {{strip:Find and replace
-  replace-1|<kbd>Space</kbd> <kbd>R</kbd>, then the text to find.
-  replace-2|Type the new name. <kbd>Ctrl-X</kbd> leaves a match out.
-  replace-3|<kbd>Enter</kbd> shows the whole change as a diff.
-  replace-4|<kbd>Enter</kbd> again writes it and puts you back in your file.}}
+  {{strip:Find and replace|replace replace-with review}}
 </section>
 
 <section class="flow shell" aria-labelledby="open-title">
   <div class="flow-head">
-    <h2 id="open-title">Everything you have open.</h2>
-    <p><kbd>Space</kbd> <kbd>b</kbd> lists open files, unnamed text and running terminals, each with the line you will land on. A dot means unsaved.</p>
+    <h2 id="open-title">Go back to where you were.</h2>
+    <p>Look through your open files or retrace your jumps. If you only need to go back one place, press <kbd>Ctrl-O</kbd>.</p>
   </div>
-  {{strip:Open buffers
-  open-1|The bar starts on the last one, so <kbd>Enter</kbd> switches back.
-  open-3|A terminal is found by name, like a file.
-  open-4|<kbd>Ctrl-X</kbd> closes one and keeps the list open. Unsaved work is never dropped.}}
-</section>
-
-<section class="flow shell" aria-labelledby="jumps-title">
-  <div class="flow-head">
-    <h2 id="jumps-title">Walk back the way you came.</h2>
-    <p><kbd>Ctrl-O</kbd> goes back one place. <kbd>Space</kbd> <kbd>j</kbd> shows the whole trail, counted from where you are now.</p>
-  </div>
-  {{strip:Jump list
-  jumps-1|<code>3 back</code> is also <code>3</code> and <kbd>Ctrl-O</kbd>.
-  jumps-2|Move down the trail and the preview follows.}}
+  {{strip:Buffers and jumps|buffers jumps}}
 </section>
 
 <section class="flow shell" aria-labelledby="complete-title">
   <div class="flow-head">
-    <h2 id="complete-title">Suggestions that hold still.</h2>
-    <p>The menu opens on the dot and stays while you type, with the documentation under it. <kbd>Enter</kbd> is still a new line until you choose something.</p>
+    <h2 id="complete-title">Complete a word.</h2>
+    <p>Even without a language server, strop can suggest words from your file. Step through them and see each one in your code.</p>
   </div>
-  {{strip:Completion
-  completion-1|Type a dot.
-  completion-2|Keep typing. The list narrows in place.
-  completion-3|<kbd>Tab</kbd> chooses, and <kbd>Enter</kbd> accepts what you chose.}}
+  {{strip:Word completion|complete complete-next}}
+</section>
+
+<section class="flow shell" aria-labelledby="git-title">
+  <div class="flow-head">
+    <h2 id="git-title">Review the patch.</h2>
+    <p>Open a diff right under its file in Git status. Press <kbd>s</kbd> to stage a file or a single hunk, <kbd>u</kbd> to unstage it.</p>
+  </div>
+  {{strip:Git status|git git-diff}}
 </section>
 
 <section class="flow shell" aria-labelledby="conflict-title">
   <div class="flow-head">
-    <h2 id="conflict-title">Get through a merge.</h2>
-    <p>Git status says what is being merged and how much is left. A file that still has conflict markers is not staged by accident.</p>
+    <h2 id="conflict-title">Catch a merge conflict.</h2>
+    <p>If an unmerged file still has conflict markers, strop warns you before staging it. Resolve the conflict and save, or press <kbd>s</kbd> again immediately to stage the markers as they are.</p>
   </div>
-  {{strip:Merge conflicts
-  conflict-1|<kbd>s</kbd> refuses and names the line. Press it again if you mean it.
-  conflict-2|<kbd>Space</kbd> <kbd>a</kbd> keeps ours, theirs or both. <kbd>u</kbd> takes it back.}}
+  {{strip:Merge conflicts|conflict markers}}
 </section>
 </div>
 
 <section class="details shell" aria-labelledby="details-title">
-  <h2 id="details-title">The bottom row says what the keys do now.</h2>
-  <figure class="wide">{{screen:modeline|Nine status lines: Normal, search count, a pending key, Insert, line selection, a failed language server, a remote file, a terminal and the file list with its keys.}}<figcaption>The file comes first. When a list is open, its keys take the row.</figcaption></figure>
-  <figure class="wide">{{screen:keys|A card listing the keys that follow Space, grouped as Find, Code and Open.}}<figcaption>Press <kbd>Space</kbd> and wait. The card shows what can follow.</figcaption></figure>
-  <figure>{{screen:hover|Rendered documentation for push under the line it explains.}}<figcaption><kbd>Space</kbd> <kbd>k</kbd> opens documentation under the line it explains.</figcaption></figure>
-  <figure>{{screen:hunk|One changed line shown as a small diff under its line, with keys to stage, discard or close.}}<figcaption><kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> shows a change in place. Stage it or throw it away.</figcaption></figure>
-  <figure>{{screen:undo|The undo history with one row per change, each with its distance and what it added or removed.}}<figcaption><kbd>Space</kbd> <kbd>u</kbd> shows every change you made, side branches too.</figcaption></figure>
-  <figure>{{screen:folder|A folder shown as editable lines, with one new file and one renamed file marked.}}<figcaption><kbd>Space</kbd> <kbd>e</kbd> opens the folder as text. Edit a name to rename the file.</figcaption></figure>
-  <figure>{{screen:search|Search matches marked quietly in the code, with the current one filled.}}<figcaption>Every match is marked. The one you are on is filled.</figcaption></figure>
-  <figure>{{screen:remote|The remote host card offering to connect to the host name that was typed.}}<figcaption><kbd>Space</kbd> <kbd>o</kbd> opens a project on another machine over SSH.</figcaption></figure>
+  <h2 id="details-title">Keys, matches and changes.</h2>
+  {{figure:keys}}
+  {{figure:help}}
+  {{figure:search}}
+  {{figure:hunk}}
 </section>
 
 <section class="tools shell" aria-label="More built-in commands">
@@ -131,7 +111,7 @@ class: home
   <div class="shell">
     <div>
       <h2 id="install-title">Linux on x86_64.</h2>
-      <p>On Windows, use WSL. There are no current builds for macOS, ARM or native Windows.</p>
+      <p>This release ships the terminal editor only. On Windows, use WSL. There are no builds for macOS, ARM or native Windows.</p>
       <pre><code>curl -fsSL https://strop.dev/install.sh | sh</code></pre>
       <p>The <a href="install.sh">installer</a> checks the SHA-256 and puts <code>strop</code> in <code>~/.local/bin</code> by default. For a manual install, get the tarball and checksum from the <a href="https://github.com/stropdev/strop/releases/latest">release page</a>.</p>
       <p>After a script install, run <code>strop update</code> to upgrade in place or <code>strop update --check</code> to see what’s available.</p>

@@ -8,26 +8,25 @@ script below runs over the same fixture:
 
 1. through `strop headless SCRIPT FILE`, the editor's scripted driver, which
    settles its own work and prints the cell grid as plain text;
-2. in a detached tmux pane in a dark and a light palette, with the same
+2. in a detached tmux pane in each of the four themes, with the same
    keys, until the pane's text equals the headless frame cell for cell.
 
 The headless frame has no colour, so the colours come from the pane
 (`tmux capture-pane -e`) and `ansi2svg` turns that into an SVG. A scenario
-fails if either pane disagrees; nothing is drawn or retouched.
+fails if any pane disagrees; nothing is drawn or retouched.
 
-Fixtures, both built fresh in a temporary directory:
+Fixtures, built fresh in a temporary directory:
 
 - `tree/`  one stub file per line of the picker's Linux fixture (the Linux kernel's file
   list, the fixture the editor's own ranking tests use:
   `crates/strop-picker/fixtures/linux-*-paths.txt.gz` in the strop repo);
 - `tally/` `tools/fixture/project` committed to a git repository at a fixed
   date, then `tools/fixture/changes` copied over it: one file staged, two
-  modified, one untracked.
+  modified, one untracked;
+- `merge/` the same project with a real Git merge conflict in the ledger.
 
-A scenario lists candidates, newest surface first. The first whose frame
-contains its `expect` strings is used, so the same command works on a
-binary that predates a surface; `img/frames.json` records which candidate
-each frame is, and `build.py` writes the captions from it.
+The matching strop-dev supplies compiled theme roles. The capture manifest
+records the screen files, dimensions, captions and alt text used by build.py.
 
 Needs tmux and git. Python 3.8+, standard library only.
 """
@@ -44,140 +43,98 @@ import subprocess
 import sys
 import tempfile
 import time
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ansi2svg  # noqa: E402
 
 SITE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SITE))
-from build import read_palette  # noqa: E402
+from build import PALETTES, read_palette, read_facts  # noqa: E402
 FIXTURE = SITE / "tools" / "fixture"
 COLS, ROWS = 100, 30
 
-# A candidate: `script` is a headless driver script (docs/terminal-and-scripting.md),
-# `project`/`file` say where the editor starts, `expect` are strings the frame must
-# contain, and `caption` is what the page says under it.
+
+@dataclass(frozen=True)
+class Scenario:
+    name: str
+    keys: Tuple[str, ...]
+    expect: Tuple[str, ...]
+    caption: str
+    alt: str
+    project: str = "tally"
+    file: Optional[str] = "src/ledger.rs"
+
+    @property
+    def script(self) -> str:
+        return "settle\n" + "".join(f"keys {keys}\nsettle\n" for keys in self.keys)
+
+
+FIND = ("<space>f", "sched.h")
+REPLACE = ("<space>R", "total_cents", "<tab>sum_cents")
+JUMPS = ("18G^", ":e src/main.rs<cr>", "10G", ":e src/report.rs<cr>")
+COMPLETE = ("18G^olet count = self.en<c-n>",)
 SCENARIOS = [
-    {
-        "name": "code",
-        "tab": "Code",
-        "candidates": [
-            {
-                "id": "source",
-                "project": "tally",
-                "file": "src/ledger.rs",
-                "script": "settle\nkeys 18G^\nsettle\n",
-                "expect": ["impl Ledger", "self.entries.push(entry);", "18:9"],
-                "caption": "Type <code>18</code> then <kbd>G</kbd> to jump to line 18. <kbd>^</kbd> lands on the first nonblank "
-                           "character. The status line shows line 18, column 9.",
-                "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, "
-                       "column 9, inside the push method.",
-            },
-        ],
-    },
-    {
-        "name": "find",
-        "tab": "Find",
-        "candidates": [
-            {
-                "id": "files",
-                "project": "tree",
-                "file": None,
-                "script": "keys <space>f\nsettle\nkeys sched.h\nsettle\n",
-                "expect": ["files", "sched.h", "{paths:,}"],
-                "caption": "<kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>, in a tree with the "
-                           "Linux kernel's {paths:,} file paths. The fixture has the kernel's paths, "
-                           "not its sources: each file is a two-line stub, which is what the preview shows.",
-                "alt": "The strop file finder over {paths:,} files with sched.h typed: a list of matching "
-                       "file names with their directories on the left, a preview of the selected file on the right.",
-            },
-        ],
-    },
-    {
-        "name": "replace",
-        "tab": "Replace",
-        "candidates": [
-            {
-                "id": "replace",
-                "project": "tally",
-                "file": "README.md",
-                "script": "keys <space>R\nsettle\nkeys total_cents<tab>sum_cents\nsettle\n",
-                "expect": ["Find total_cents", "With sum_cents", "sum_cents(&self)"],
-                "caption": "<kbd>Space</kbd> <kbd>R</kbd> in a small Rust project: <code>total_cents</code> "
-                           "to <code>sum_cents</code>. Every hit is listed under its file as a "
-                           "<code>-</code> row and a <code>+</code> row while you type; nothing has "
-                           "changed on disk yet.",
-                "alt": "strop's search with a Find field reading total_cents and a With field reading "
-                       "sum_cents; below, each hit grouped by file as a removed line and an added line, "
-                       "and a preview of the first file on the right.",
-            },
-        ],
-    },
-    {
-        "name": "git",
-        "tab": "Git",
-        "candidates": [
-            {
-                "id": "status-diff",
-                "project": "tally",
-                "file": "README.md",
-                # ]c twice lands on the second unstaged file, whose diff fills the frame.
-                "script": "settle\nkeys <space>gg\nsettle\nkeys ]c]c=\nsettle\n",
-                "expect": ["git status", "Staged", "Unstaged", "Untracked", "@@", "is_empty"],
-                "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd>: the status buffer of the same "
-                           "project, with one file's diff opened by <kbd>=</kbd>. <kbd>s</kbd> stages "
-                           "and <kbd>u</kbd> unstages the file or hunk under the cursor.",
-                "alt": "strop's git status buffer: sections for staged, unstaged and untracked files, "
-                       "with the diff of one file shown under its row.",
-            },
-            {
-                "id": "status",
-                "project": "tally",
-                "file": "README.md",
-                "script": "settle\nkeys <space>gg\nsettle\n",
-                "expect": ["git status", "Staged", "Unstaged", "Untracked"],
-                "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd>: the status buffer of the same "
-                           "project. <kbd>s</kbd> stages and <kbd>u</kbd> unstages the file under the "
-                           "cursor; <kbd>=</kbd> shows its diff.",
-                "alt": "strop's git status buffer: sections for staged, unstaged and untracked files.",
-            },
-            {
-                # Before 0.62 there is no status buffer; the hunk preview is the git surface to show.
-                "id": "hunk",
-                "project": "tally",
-                "file": "README.md",
-                "script": "settle\nkeys ]c<space>gp\nsettle\n",
-                "expect": ["hunk", "@@"],
-                "caption": "<kbd>]c</kbd> to the next changed hunk, then <kbd>Space</kbd> <kbd>g</kbd> "
-                           "<kbd>p</kbd>: the hunk under the cursor as a diff, in an ordinary read-only buffer.",
-                "alt": "strop showing one git hunk as a diff: old and new line numbers in two columns, "
-                       "the removed and added lines marked in the gutter.",
-            },
-        ],
-    },
-    {
-        "name": "help",
-        "tab": "Help",
-        "candidates": [
-            {
-                "id": "help-sections",
-                "project": "tally",
-                "file": "README.md",
-                "script": "settle\nkeys <space>?\nsettle\n",
-                "expect": ["Move  Edit  Visual  Leader", "━ Move", "h j k l"],
-                "caption": "<kbd>Space</kbd> <kbd>?</kbd>: every key strop has, in one read-only buffer. "
-                           "The top line lists its sections; <kbd>]]</kbd> and <kbd>[[</kbd> move between "
-                           "them, <kbd>Enter</kbd> on a name opens it, and <kbd>/</kbd> searches all of it. "
-                           "Keys are coloured by kind: plain keys, named keys like <code>space</code>, "
-                           "<code>ctrl-</code> chords, placeholders.",
-                "alt": "strop's help page: a row of section names at the top, then the Move section: "
-                       "keys on the left in several colours and what they do on the right.",
-            },
-        ],
-    },
+    Scenario("code", ("18G^",), ("impl Ledger", "self.entries.push(entry);", "18:9"),
+             "", "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9."),
+    Scenario("find", FIND, ("files", "sched.h", "kernel/sched/sched.h", "{paths:,}", "A stub"),
+             "<kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>. This tree has the Linux kernel’s "
+             "{paths:,} file paths, with a two-line stub in place of each file.",
+             "File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed on the right.",
+             "tree", None),
+    Scenario("find-path", FIND + ("<space>include/linux",), ("sched.h include/linux", "include/linux/sched.h", "{paths:,}"),
+             "Add <code>include/linux</code> to narrow the list. <kbd>Enter</kbd> opens the selected file.",
+             "The finder now has include/linux/sched.h selected and shows a preview of that stub.", "tree", None),
+    Scenario("replace", REPLACE[:2], ("Find total_cents", "With", "7 hits", "5 files"),
+             "<kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Seven matches in five files.",
+             "Project search for total_cents, with hits grouped by file and a preview of the first match."),
+    Scenario("replace-with", REPLACE, ("Find total_cents", "With sum_cents", "sum_cents(&self)"),
+             "Press <kbd>Tab</kbd> and type <code>sum_cents</code>. <kbd>Ctrl-X</kbd> leaves one match out.",
+             "Each match has a minus line for total_cents and a plus line for sum_cents."),
+    Scenario("review", REPLACE + ("<cr>",), ("7 matches included", "Enter applies", "+++ b/README.md", "sum_cents"),
+             "<kbd>Enter</kbd> in With opens the diff. Press <kbd>Enter</kbd> again to write the files or <kbd>q</kbd> to cancel.",
+             "The replacement review shows the proposed edits, starting with README.md. No files have been written."),
+    Scenario("buffers", JUMPS + ("<space>b",), ("BUFFERS", "src/ledger.rs", "src/main.rs", "src/report.rs"),
+             "<kbd>Space</kbd> <kbd>b</kbd> lists open buffers. <kbd>Enter</kbd> takes you back to the previous one.",
+             "Three open Rust files. The previous buffer, src/main.rs, is selected and previewed."),
+    Scenario("jumps", JUMPS + ("<space>j",), ("JUMPS", "src/main.rs:10", "src/ledger.rs:18"),
+             "<kbd>Space</kbd> <kbd>j</kbd> lists the places you jumped from, down to the line.",
+             "Jump list with the previous position in src/main.rs selected and line 10 marked in the preview."),
+    Scenario("complete", COMPLETE, ("let count = self.en", "word   entry", "word   entries", "ctrl-y"),
+             "In Insert mode, press <kbd>Ctrl-N</kbd> after <code>en</code> to see words from the buffer.",
+             "The completion menu offers entry and entries under the partial word en."),
+    Scenario("complete-next", COMPLETE + ("<tab>",), ("let count = self.entries", "word   entries", "ctrl-y"),
+             "<kbd>Tab</kbd> previews the next word in the line. <kbd>Ctrl-Y</kbd> accepts it.",
+             "The menu now highlights entries and the line previews self.entries."),
+    Scenario("git", ("<space>gg",), ("git status", "Staged", "Unstaged", "Untracked"),
+             "<kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd> opens Git status. <kbd>]c</kbd> moves to the next file.",
+             "Git status with one staged file, two unstaged files and an untracked notes.md.", file="README.md"),
+    Scenario("git-diff", ("<space>gg", "]c]c="), ("git status", "@@", "is_empty", "src/ledger.rs"),
+             "Press <kbd>=</kbd> on a file to open its diff. Old and new line numbers sit beside the patch.",
+             "The expanded diff of src/ledger.rs adds an is_empty method and changes a comment.", file="README.md"),
+    Scenario("conflict", ("<space>gg", "s"), ("Conflicts", "src/ledger.rs", "conflict at line 25", "not staged"),
+             "Press <kbd>s</kbd> on an unresolved file. Git status names the first conflict instead of staging it.",
+             "Git status warns of a conflict at line 25 in src/ledger.rs. Pressing s again would stage the markers.",
+             "merge", "README.md"),
+    Scenario("markers", ("<space>gg", "<cr>", "25Gzz"), ("<<<<<<< HEAD", "=======", ">>>>>>> amounts"),
+             "<kbd>Enter</kbd> opens the file. Here, <code>25G</code> goes to the line in the warning.",
+             "Git conflict markers around two versions of a comment and the new is_empty method.", "merge", "README.md"),
+    Scenario("keys", ("<space>",), ("PENDING", "file finder", "help buffer"),
+             "Press <kbd>Space</kbd> and wait. The card shows what can follow.",
+             "A list of Space commands over the Rust file, including the file finder, project search and Git."),
+    Scenario("help", ("<space>?",), ("Move  Edit  Visual  Leader", "━ Move", "h j k l"),
+             "<kbd>Space</kbd> <kbd>?</kbd> opens help. Search it with <kbd>/</kbd>.",
+             "Help lists sections at the top and movement keys with their descriptions below.", file="README.md"),
+    Scenario("search", ("/entries<cr>n",), ("2/7", "18:14", "self.entries.push"),
+             "Search for <code>/entries</code>. The stronger highlight follows the match as you press <kbd>n</kbd>.",
+             "The second of seven matches for entries is highlighted in the push method."),
+    Scenario("hunk", ("]c", "<space>gp"), ("git hunk", "@@", "is_empty"),
+             "<kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> opens the current change in a read-only buffer.",
+             "A Git hunk for src/ledger.rs with the old and new line numbers beside the code."),
 ]
+
 
 STUB_C = ("/* SPDX-License-Identifier: GPL-2.0 */\n"
           "/* A stub. This fixture has the kernel's file paths, not its sources. */\n")
@@ -214,7 +171,7 @@ def build_tree(root: Path, paths_file: Path) -> int:
     return count
 
 
-def build_tally(root: Path) -> None:
+def build_tally(root: Path, *, merge: bool = False) -> None:
     shutil.copytree(FIXTURE / "project", root)
     env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull,
                GIT_AUTHOR_DATE="2026-03-02T09:00:00Z", GIT_COMMITTER_DATE="2026-03-02T09:00:00Z")
@@ -224,6 +181,18 @@ def build_tally(root: Path) -> None:
     run(git + ["commit", "-q", "-m", "Sum a ledger and print a report"], env=env)
     shutil.copytree(FIXTURE / "changes", root, dirs_exist_ok=True)
     run(git + ["add", "src/report.rs"], env=env)
+
+    if merge:
+        run(git + ["commit", "-qam", "Report empty ledgers"], env=env)
+        run(git + ["checkout", "-qb", "amounts", "HEAD~1"], env=env)
+        ledger = root / "src/ledger.rs"
+        text = ledger.read_text(encoding="utf-8").replace("The sum of every entry.", "Sum the amounts in the ledger.")
+        ledger.write_text(text, encoding="utf-8")
+        run(git + ["commit", "-qam", "Describe the total"], env=env)
+        run(git + ["checkout", "-q", "main"], env=env)
+        result = subprocess.run(git + ["merge", "amounts"], env=env, capture_output=True)
+        if result.returncode != 1 or not run(git + ["ls-files", "-u", "src/ledger.rs"], env=env).stdout:
+            raise SystemExit("the merge fixture did not produce a conflict in src/ledger.rs")
 
 
 def editor_env(home: Path) -> Dict[str, str]:
@@ -333,11 +302,11 @@ class Pane:
         subprocess.run(self.tmux + ["kill-server"], capture_output=True)
 
 
-def capture(binary, cwd, cand, work, tag, want, theme, colours, title, alt):
-    env = editor_env(work / f"home-pane-{tag}-{theme}")
-    pane = Pane(binary, cwd, cand["file"], env, f"strop-frames-{os.getpid()}", theme)
+def capture(binary, cwd, scene, work, want, theme, colours, title, alt):
+    env = editor_env(work / f"home-pane-{scene.name}-{theme}")
+    pane = Pane(binary, cwd, scene.file, env, f"strop-frames-{os.getpid()}", theme)
     try:
-        pane.drive(cand["script"])
+        pane.drive(scene.script)
         pane.until(want)
         ansi = pane.ansi()
     finally:
@@ -354,8 +323,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("binary", type=Path, help="the strop binary to capture")
     ap.add_argument("--repo", type=Path, required=True,
                     help="strop checkout matching the binary, for the file list and palettes")
+    ap.add_argument("--strop-dev", type=Path, help="matching strop-dev (default: beside strop)")
     ap.add_argument("--out", type=Path, default=SITE / "img", help="where the SVGs and frames.json go")
-    ap.add_argument("--only", action="append", help="render only this scenario (repeatable)")
+    ap.add_argument("--only", choices=[s.name for s in SCENARIOS], action="append", help="render only this scenario (repeatable)")
     ap.add_argument("--keep", action="store_true", help="keep the temporary fixtures and print their path")
     args = ap.parse_args(argv)
     binary = args.binary.resolve()
@@ -363,55 +333,60 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not shutil.which(tool):
             raise SystemExit(f"{tool} is required")
     version = run([str(binary), "--version"]).stdout.split()[-1]
-    crates = args.repo.resolve() / "crates"
-    paths, = (crates / "strop-picker/fixtures").glob("linux-*-paths.txt.gz")
-    palette = crates / "strop-core/src/theme"
-    dark, light = ("copper", "copper-light") if (palette / "copper.rs").is_file() else ("hone", "paper")
-    themes = {theme: read_palette(palette / f"{theme.split('-')[0]}.rs", theme.upper().replace("-", "_"))
-              for theme in (dark, light)}
+    repo = args.repo.resolve()
+    if version != read_facts(repo).version:
+        raise SystemExit(f"strop {version} does not match {repo}")
+    dev = args.strop_dev.resolve() if args.strop_dev else binary.with_name("strop-dev")
+    palette = repo / "crates/strop-core/src/theme"
+    themes, roles = {}, {}
+    for theme in PALETTES:
+        colours = read_palette(palette / f"{theme.split('-')[0]}.rs", theme.upper().replace("-", "_"))
+        compiled = json.loads(run([str(dev), "theme-roles", theme]).stdout)
+        if compiled != {key[1]: value for key, value in colours.items() if key != "ansi16"}:
+            raise SystemExit(f"{theme}: strop-dev does not match the theme in {repo}")
+        themes[theme] = colours
+        roles[theme] = compiled
 
     manifest_path = args.out / "frames.json"
     frames = {}
     if args.only and manifest_path.exists():
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if previous["version"] != version or previous.get("palettes") != list(themes):
+        if previous["version"] != version or previous.get("themes") != roles:
             raise SystemExit("version or palettes changed; capture all scenes without --only")
         frames = previous["frames"]
     work = Path(tempfile.mkdtemp(prefix="strop-frames-"))
     try:
-        facts = {"paths": build_tree(work / "tree", paths)}
+        scenes = [s for s in SCENARIOS if not args.only or s.name in args.only]
+        facts = {}
+        if any(s.project == "tree" for s in scenes):
+            paths, = (repo / "crates/strop-picker/fixtures").glob("linux-*-paths.txt.gz")
+            facts["paths"] = build_tree(work / "tree", paths)
         build_tally(work / "tally")
-        for scenario in SCENARIOS:
-            name = scenario["name"]
-            if args.only and name not in args.only:
-                continue
-            for cand in scenario["candidates"]:
-                tag = f"{name}-{cand['id']}"
-                cwd = work / cand["project"]
-                want = headless_frame(binary, cand["script"], cwd, cand["file"], work, tag)
-                screen = "\n".join(want)
-                if all(e.format(**facts) in screen for e in cand["expect"]):
-                    break
-                print(f"{tag}: not on this binary", file=sys.stderr)
-            else:
-                raise SystemExit(f"{name}: no candidate frame matched strop {version}")
-            alt = cand["alt"].format(**facts)
-            title = f"strop {version}: {scenario['tab'].lower()}"
+        if any(s.project == "merge" for s in scenes):
+            build_tally(work / "merge", merge=True)
+        for scene in scenes:
+            name = scene.name
+            cwd = work / scene.project
+            want = headless_frame(binary, scene.script, cwd, scene.file, work, name)
+            screen = "\n".join(want)
+            for expected in scene.expect:
+                if expected.format(**facts) not in screen:
+                    raise SystemExit(f"{name}: expected {expected!r} in strop {version}:\n{screen}")
+            alt = scene.alt.format(**facts)
+            title = f"strop {version}: {name}"
             files = {}
             for theme, colours in themes.items():
-                svg = capture(binary, cwd, cand, work, tag, want, theme, colours, title, alt)
-                suffix = "-light" if theme == light else ""
-                out = args.out / f"frame-{name}{suffix}.svg"
+                svg = capture(binary, cwd, scene, work, want, theme, colours, title, alt)
+                out = args.out / "frames" / theme / f"{name}.svg"
+                out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_text(svg, encoding="utf-8")
-                files[theme] = f"img/{out.name}"
-                print(f"wrote {out} ({tag}, {len(svg)} bytes)", file=sys.stderr)
+                files[theme] = f"img/{out.relative_to(args.out)}"
+                print(f"wrote {out} ({len(svg)} bytes)", file=sys.stderr)
             width, height = re.search(r'width="([\d.]+)" height="([\d.]+)"', svg).groups()
-            frames[name] = {"file": files[dark], "light": files[light],
-                            "tab": scenario["tab"], "surface": cand["id"],
-                            "width": round(float(width)), "height": round(float(height)),
-                            "caption": cand["caption"].format(**facts), "alt": alt}
-        order = [s["name"] for s in SCENARIOS if s["name"] in frames]
-        manifest = {"version": version, "cols": COLS, "rows": ROWS, "palettes": list(themes),
+            frames[name] = {"files": files, "width": round(float(width)), "height": round(float(height)),
+                            "caption": scene.caption.format(**facts), "alt": alt}
+        order = [s.name for s in SCENARIOS if s.name in frames]
+        manifest = {"version": version, "cols": COLS, "rows": ROWS, "palettes": list(themes), "themes": roles,
                     "frames": {n: frames[n] for n in order}}
         manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {manifest_path} (strop {version})", file=sys.stderr)
