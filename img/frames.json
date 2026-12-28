@@ -1,5 +1,5 @@
 {
-  "version": "0.83.0",
+  "version": "0.84.0",
   "cols": 100,
   "rows": 30,
   "palettes": [
@@ -221,7 +221,19 @@
       "width": 864,
       "height": 549,
       "caption": "",
-      "alt": "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9."
+      "alt": "Rust source for a ledger. Function names are bold where they are defined, strings are green, and the cursor is on line 18, column 9."
+    },
+    "find-open": {
+      "files": {
+        "copper": "img/frames/copper/find-open.svg",
+        "copper-light": "img/frames/copper-light/find-open.svg",
+        "alder": "img/frames/alder/find-open.svg",
+        "carbide": "img/frames/carbide/find-open.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>f</kbd> opens the list. Your previous open file is on top, so <kbd>Enter</kbd> takes you back.",
+      "alt": "File finder showing open files first, with main.rs marked open and last."
     },
     "find": {
       "files": {
@@ -232,20 +244,20 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>. This tree has the Linux kernel’s 97,362 file paths, with a two-line stub in place of each file.",
-      "alt": "File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed on the right."
+      "caption": "Type <code>sched.h</code> across the Linux kernel’s 97,362 file paths (two-line stubs). Whole paths stay visible.",
+      "alt": "File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed below."
     },
-    "find-path": {
+    "find-split": {
       "files": {
-        "copper": "img/frames/copper/find-path.svg",
-        "copper-light": "img/frames/copper-light/find-path.svg",
-        "alder": "img/frames/alder/find-path.svg",
-        "carbide": "img/frames/carbide/find-path.svg"
+        "copper": "img/frames/copper/find-split.svg",
+        "copper-light": "img/frames/copper-light/find-split.svg",
+        "alder": "img/frames/alder/find-split.svg",
+        "carbide": "img/frames/carbide/find-split.svg"
       },
       "width": 864,
       "height": 549,
-      "caption": "Add <code>include/linux</code> to narrow the list. <kbd>Enter</kbd> opens the selected file.",
-      "alt": "The finder now has include/linux/sched.h selected and shows a preview of that stub."
+      "caption": "<kbd>Alt-V</kbd> opens the selected file in a vertical split beside the one you are in.",
+      "alt": "Two side-by-side Rust splits, with a copper bar marking the active src/report.rs pane."
     },
     "replace": {
       "files": {
@@ -256,8 +268,8 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Seven matches in five files.",
-      "alt": "Project search for total_cents, with hits grouped by file and a preview of the first match."
+      "caption": "<kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Nothing is struck out until With holds text.",
+      "alt": "Project search for total_cents across five files, with a preview of the first match."
     },
     "replace-with": {
       "files": {
@@ -268,8 +280,8 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "Press <kbd>Tab</kbd> and type <code>sum_cents</code>. <kbd>Ctrl-X</kbd> leaves one match out.",
-      "alt": "Each match has a minus line for total_cents and a plus line for sum_cents."
+      "caption": "Press <kbd>Tab</kbd> and type <code>sum_cents</code>. Each match is one row; <kbd>Ctrl-X</kbd> leaves one out.",
+      "alt": "Each match shows total_cents replaced by sum_cents on one row, with one match excluded."
     },
     "review": {
       "files": {
@@ -281,7 +293,19 @@
       "width": 864,
       "height": 549,
       "caption": "<kbd>Enter</kbd> in With opens the diff. Press <kbd>Enter</kbd> again to write the files or <kbd>q</kbd> to cancel.",
-      "alt": "The replacement review shows the proposed edits, starting with README.md. No files have been written."
+      "alt": "The replacement review shows the proposed edits in Git status style. No files have been written."
+    },
+    "replace-done": {
+      "files": {
+        "copper": "img/frames/copper/replace-done.svg",
+        "copper-light": "img/frames/copper-light/replace-done.svg",
+        "alder": "img/frames/alder/replace-done.svg",
+        "carbide": "img/frames/carbide/replace-done.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Enter</kbd> writes the changes and puts you back in your file, naming where undo is.",
+      "alt": "Back in src/ledger.rs with a status message confirming 7 replacements written across 5 files."
     },
     "buffers": {
       "files": {
@@ -292,8 +316,20 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>b</kbd> lists open buffers. <kbd>Enter</kbd> takes you back to the previous one.",
-      "alt": "Three open Rust files. The previous buffer, src/main.rs, is selected and previewed."
+      "caption": "<kbd>Space</kbd> <kbd>b</kbd> lists what is open, with line numbers and a dot for unsaved buffers.",
+      "alt": "Open buffers list with main.rs marked last and unsaved, previewed at line 11."
+    },
+    "buffers-close": {
+      "files": {
+        "copper": "img/frames/copper/buffers-close.svg",
+        "copper-light": "img/frames/copper-light/buffers-close.svg",
+        "alder": "img/frames/alder/buffers-close.svg",
+        "carbide": "img/frames/carbide/buffers-close.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Ctrl-X</kbd> closes the selected buffer and keeps the list open. Unsaved work is never dropped.",
+      "alt": "Buffers list after closing src/main.rs, staying open on the remaining two files."
     },
     "jumps": {
       "files": {
@@ -304,8 +340,20 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>j</kbd> lists the places you jumped from, down to the line.",
-      "alt": "Jump list with the previous position in src/main.rs selected and line 10 marked in the preview."
+      "caption": "<kbd>Space</kbd> <kbd>j</kbd> lists the places you visited, newest first, counted from where you are now.",
+      "alt": "Jump list starting one step back at src/main.rs:10, with line 10 previewed below."
+    },
+    "jumps-next": {
+      "files": {
+        "copper": "img/frames/copper/jumps-next.svg",
+        "copper-light": "img/frames/copper-light/jumps-next.svg",
+        "alder": "img/frames/alder/jumps-next.svg",
+        "carbide": "img/frames/carbide/jumps-next.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Move down the trail and the preview follows; <code>3 back</code> is also <code>3</code> and <kbd>Ctrl-O</kbd>.",
+      "alt": "Jump list moved to 2 back at src/main.rs:1, with the preview following."
     },
     "complete": {
       "files": {
@@ -328,8 +376,8 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Tab</kbd> previews the next word in the line. <kbd>Ctrl-Y</kbd> accepts it.",
-      "alt": "The menu now highlights entries and the line previews self.entries."
+      "caption": "<kbd>Tab</kbd> previews the next word in the line. <kbd>Enter</kbd> or <kbd>Ctrl-Y</kbd> accepts it.",
+      "alt": "The menu highlights entries and the line previews self.entries."
     },
     "git": {
       "files": {
@@ -364,20 +412,20 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "Press <kbd>s</kbd> on an unresolved file. Git status names the first conflict instead of staging it.",
-      "alt": "Git status warns of a conflict at line 25 in src/ledger.rs. Pressing s again would stage the markers."
+      "caption": "Press <kbd>s</kbd> on an unresolved file. Git status refuses and names the first conflict line.",
+      "alt": "Git status shows the active merge and warns of a conflict at line 25 in src/ledger.rs."
     },
-    "markers": {
+    "conflict-actions": {
       "files": {
-        "copper": "img/frames/copper/markers.svg",
-        "copper-light": "img/frames/copper-light/markers.svg",
-        "alder": "img/frames/alder/markers.svg",
-        "carbide": "img/frames/carbide/markers.svg"
+        "copper": "img/frames/copper/conflict-actions.svg",
+        "copper-light": "img/frames/copper-light/conflict-actions.svg",
+        "alder": "img/frames/alder/conflict-actions.svg",
+        "carbide": "img/frames/carbide/conflict-actions.svg"
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Enter</kbd> opens the file. Here, <code>25G</code> goes to the line in the warning.",
-      "alt": "Git conflict markers around two versions of a comment and the new is_empty method."
+      "caption": "<kbd>Space</kbd> <kbd>a</kbd> on a conflict offers keep ours, theirs or both. <kbd>u</kbd> takes it back.",
+      "alt": "Actions card over the conflict in src/ledger.rs offering Keep ours, Keep theirs and Keep both."
     },
     "keys": {
       "files": {
@@ -388,32 +436,8 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "Press <kbd>Space</kbd> and wait. The card shows what can follow.",
-      "alt": "A list of Space commands over the Rust file, including the file finder, project search and Git."
-    },
-    "help": {
-      "files": {
-        "copper": "img/frames/copper/help.svg",
-        "copper-light": "img/frames/copper-light/help.svg",
-        "alder": "img/frames/alder/help.svg",
-        "carbide": "img/frames/carbide/help.svg"
-      },
-      "width": 864,
-      "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>?</kbd> opens help. Search it with <kbd>/</kbd>.",
-      "alt": "Help lists sections at the top and movement keys with their descriptions below."
-    },
-    "search": {
-      "files": {
-        "copper": "img/frames/copper/search.svg",
-        "copper-light": "img/frames/copper-light/search.svg",
-        "alder": "img/frames/alder/search.svg",
-        "carbide": "img/frames/carbide/search.svg"
-      },
-      "width": 864,
-      "height": 549,
-      "caption": "Search for <code>/entries</code>. The stronger highlight follows the match as you press <kbd>n</kbd>.",
-      "alt": "The second of seven matches for entries is highlighted in the push method."
+      "caption": "Press <kbd>Space</kbd> and wait. The card groups the commands that can follow.",
+      "alt": "A grouped list of Space commands docked to the bottom row over src/ledger.rs."
     },
     "hunk": {
       "files": {
@@ -424,8 +448,56 @@
       },
       "width": 864,
       "height": 549,
-      "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> opens the current change in a read-only buffer.",
-      "alt": "A Git hunk for src/ledger.rs with the old and new line numbers beside the code."
+      "caption": "<kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> shows the current change under its line, with keys to stage or discard.",
+      "alt": "An inline Git hunk card under line 25 in src/ledger.rs with stage, discard and close keys."
+    },
+    "undo": {
+      "files": {
+        "copper": "img/frames/copper/undo.svg",
+        "copper-light": "img/frames/copper-light/undo.svg",
+        "alder": "img/frames/alder/undo.svg",
+        "carbide": "img/frames/carbide/undo.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>u</kbd> shows every change with its distance, summary and restore diff.",
+      "alt": "Undo history for src/ledger.rs showing two changes and the diff for restoring change #1."
+    },
+    "folder": {
+      "files": {
+        "copper": "img/frames/copper/folder.svg",
+        "copper-light": "img/frames/copper-light/folder.svg",
+        "alder": "img/frames/alder/folder.svg",
+        "carbide": "img/frames/carbide/folder.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>e</kbd> opens the folder as text. Add, rename or delete lines, then <code>:w</code>.",
+      "alt": "Directory buffer for src/ with a new summary.rs line and folder key hints on the bottom row."
+    },
+    "search": {
+      "files": {
+        "copper": "img/frames/copper/search.svg",
+        "copper-light": "img/frames/copper-light/search.svg",
+        "alder": "img/frames/alder/search.svg",
+        "carbide": "img/frames/carbide/search.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "Search for <code>/entries</code>. Every match is marked; the one you are on is filled.",
+      "alt": "The second of seven matches for entries is highlighted in the push method."
+    },
+    "remote": {
+      "files": {
+        "copper": "img/frames/copper/remote.svg",
+        "copper-light": "img/frames/copper-light/remote.svg",
+        "alder": "img/frames/alder/remote.svg",
+        "carbide": "img/frames/carbide/remote.svg"
+      },
+      "width": 864,
+      "height": 549,
+      "caption": "<kbd>Space</kbd> <kbd>o</kbd> opens a project on another machine over plain OpenSSH.",
+      "alt": "Remote host picker offering Connect to ssh://devbox as the first row."
     }
   }
 }

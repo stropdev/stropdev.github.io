@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.83.0: git</title>
+<title id="t">strop 0.84.0: git</title>
 <desc id="d">Git status with one staged file, two unstaged files and an untracked notes.md.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#0b0c0f"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#f4f2ec" xml:space="preserve">
@@ -57,9 +57,8 @@
 <text x="12.00" y="515.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#6a7280">~</text>
 <rect x="12.00" y="519.50" width="840.00" height="17.5" fill="#14161b"/>
 <text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#cfd3da" font-weight="bold">NORMAL</text>
-<text x="112.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">main</text>
-<text x="163.20" y="532.80" textLength="84.00" lengthAdjust="spacingAndGlyphs">git status</text>
-<text x="255.60" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#f0c060">[RO]</text>
-<text x="759.60" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">36%</text>
+<text x="104.40" y="532.80" textLength="84.00" lengthAdjust="spacingAndGlyphs" font-weight="bold">git status</text>
+<text x="196.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#f0c060">[RO]</text>
+<text x="751.20" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#a3a9b4">main</text>
 <text x="810.00" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#ffb74a" font-weight="bold">4:1</text>
 </g></svg>

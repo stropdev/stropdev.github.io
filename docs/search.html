@@ -6,8 +6,8 @@
 <title>Find files, search and replace — strop docs</title>
 <meta name="description" content="One filter language works in every list that takes filters: Files (Space f), Search (Space /), Replace (Space R), document symbols (Space s), workspace symbols (Space S), buffers (Space b), the jump l">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.83.0">
-<meta name="strop-describes" content="0.83">
+<meta name="strop-version" content="0.84.0">
+<meta name="strop-describes" content="0.84">
 <meta name="strop-source" content="docs/search.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
     <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html" aria-current="page">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#finding-files-space-f">Finding files (<code>Space f</code>)</a></li><li><a href="#keys-in-the-search-field">Keys in the search field</a></li><li><a href="#the-filters">The filters</a></li><li><a href="#what-each-list-takes">What each list takes</a></li><li><a href="#where-the-filters-apply">Where the filters apply</a></li><li><a href="#buffer-search">Buffer search</a></li><li><a href="#substitute-s">Substitute: <code>:s</code></a></li><li><a href="#search-across-the-project">Search across the project</a></li><li><a href="#collections-edit-every-hit-in-one-buffer">Collections: edit every hit in one buffer</a></li><li><a href="#replace-across-files">Replace across files</a></li><li><a href="#rename">Rename</a></li><li><a href="#searching-on-an-ssh-host">Searching on an SSH host</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#finding-files-space-f">Finding files (<code>Space f</code>)</a></li><li><a href="#opening-and-closing-lists">Opening and closing lists</a></li><li><a href="#after-opening-a-hit">After opening a hit</a></li><li><a href="#keys-in-the-search-field">Keys in the search field</a></li><li><a href="#the-filters">The filters</a></li><li><a href="#what-each-list-takes">What each list takes</a></li><li><a href="#where-the-filters-apply">Where the filters apply</a></li><li><a href="#buffer-search">Buffer search</a></li><li><a href="#substitute-s">Substitute: <code>:s</code></a></li><li><a href="#search-across-the-project">Search across the project</a></li><li><a href="#collections-edit-every-hit-in-one-buffer">Collections: edit every hit in one buffer</a></li><li><a href="#replace-across-files">Replace across files</a></li><li><a href="#rename">Rename</a></li><li><a href="#searching-on-an-ssh-host">Searching on an SSH host</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -45,9 +45,18 @@
 <li><strong>The top row is the best match, and Enter opens it.</strong> The bar stays on the top row while files are still streaming in; once you move it, it follows the file you moved to.</li>
 <li><strong>A file name beats a directory name.</strong> <code>sched</code> lists files named <code>sched…</code> before files that merely live under <code>sched/</code>; typing a whole name (<code>sched.h</code>) lists the files with exactly that name, shortest path first.</li>
 <li><strong>Spaces separate terms; every term must match.</strong> <code>core.c sched</code> finds <code>kernel/sched/core.c</code>. A term containing <code>/</code> is matched against the path.</li>
-<li><strong>It remembers what you use.</strong> With nothing typed, the list starts with your other open files (most recent first), then the current file, then the files you open most in this project. So <code>Space f</code> <code>Enter</code> goes back to the file you were just in. When you type, a file you use often wins among equally good matches.</li>
-<li><strong><code>Space b</code></strong> lists buffers most recent first with the bar on the previous buffer, so <code>Space b</code> <code>Enter</code> switches back. Choosing the current buffer just closes the list: the caret, viewport and jump history stay put.</li>
+<li><strong>It remembers what you use.</strong> With nothing typed, the list starts with your other open files (most recent first), including ignored files and files outside the project. Scratch buffers and terminals follow, then frequent and recent files and the rest of the project. Type a terminal's program name to find it, not its folder or status. The previous open file is marked <code>open · last</code>, the others <code>open</code>. The current file comes after the alternatives but is still searchable. When you type, a file you use often wins among equally good matches.</li>
+<li><strong><code>Space b</code></strong> shows just the open buffers. <code>Enter</code> switches back to the previous buffer, even a terminal. The current buffer comes last, marked <code>here</code>; opening it leaves the caret, viewport and jump history alone. If nothing open matches, press <code>Enter</code> to try the same query in Files.</li>
+<li>In both lists, <code>:95</code> is the line you'll return to and <code>●</code> means unsaved changes. <strong><code>Ctrl-X</code></strong> closes the selected open buffer and stays in the list. Like <code>:bd</code>, it refuses unsaved changes and running programs.</li>
 </ul>
+<h2 id="opening-and-closing-lists">Opening and closing lists</h2>
+<p>In Files, Buffers, Jumps, Search (Find), document and workspace symbols, diagnostics and locations, <strong>Enter</strong> opens the selected place here. <strong>Alt-V</strong> opens it in a new pane to the right, <strong>Alt-S</strong> in one below. The new pane takes focus. The original stays where it was. The split keys also work while results are arriving. They don't choose a suggestion, run an action or open a replacement review.</p>
+<p><strong>Ctrl-C</strong> closes any picker at once, even with suggestions open. <strong>Esc</strong> dismisses suggestions first. In the field, Esc switches from typing to field keys (<code>esc keys</code>); another Esc closes the picker (<code>esc close</code>).</p>
+<h2 id="after-opening-a-hit">After opening a hit</h2>
+<p><code>Enter</code>, <code>Alt-V</code> and <code>Alt-S</code> keep the hits in the order shown when you opened the file. <code>]q</code> visits the next one, <code>[q</code> the previous one, even across files. You need not collect them first. If a line has changed, the walk uses the nearest match on that line, or the start of the line. Opening a new set of hits or making a collection replaces the walk.</p>
+<p><code>n</code> and <code>N</code> repeat the search in the file. The <code>/</code> register holds the one positive term, without the filters. Its literal or regex meaning, whole-word option and case rules carry over. If there isn't exactly one positive term, your previous search stays in effect; use <code>]q</code> to walk the project results. Typing a new <code>/</code> search changes what <code>n</code> repeats, not what <code>]q</code> visits.</p>
+<p>Opening a reference (<code>grr</code>) or a diagnostic (<code>Space d</code>) also sets the list for <code>]q</code> and <code>[q</code>, without changing your search. The list keeps the order you saw when you opened the hit, even if the server sends new diagnostics. Missing places are skipped. The walk does not wrap or retarget paths to a different project.</p>
+<p>An empty pattern in <code>:s//</code> reuses the project term with its case setting. To override case with <code>i</code> or <code>I</code>, type a Vim pattern instead. A substitution that would split a Windows CRLF line ending is refused before editing.</p>
 <h2 id="keys-in-the-search-field">Keys in the search field</h2>
 <table>
 <thead><tr><th>Key</th><th>Where</th><th>Does</th></tr></thead>
@@ -211,15 +220,10 @@ kind:function parse AND NOT wrap</code></pre>
 <h2 id="replace-across-files">Replace across files</h2>
 <p>Replace is two steps.</p>
 <ol>
-<li><code>Space R</code>, type the term, <code>Tab</code>, type the replacement. (If Search already holds a term, <code>Space R</code> keeps it and starts in <strong>With</strong>.) Every hit shows a <code>-</code>/<code>+</code> pair that follows your typing. A bracket joins the selected pair. The matched text and its replacement use the colours of <strong>Find</strong> and <strong>With</strong>; the surrounding text stays plain. <code>Ctrl-X</code> and <code>Ctrl-D</code> exclude a hit or a file. <code>Enter</code> in <strong>With</strong> opens the review: the exact diff, nothing changed yet.</li>
-<li><code>Enter</code> in the review changes every file and writes it. The heading says how many files were changed and written.</li>
+<li><code>Space R</code>, type the term, <code>Tab</code>, type the replacement. (If Search already holds a term, <code>Space R</code> keeps it and starts in <strong>With</strong>.) Each included hit shows <code>old→new</code> as you type. <code>Ctrl-X</code> leaves out a hit and <code>Ctrl-D</code> a file. <code>Enter</code> in <strong>With</strong> opens the diff; an empty field reviews a deletion. Nothing has changed yet. A query like <code>retry AND request</code> shows the matches but has no single term to replace. <code>retry NOT failed</code> has just one: <code>retry</code>.</li>
+<li>In the review, <code>]c</code> and <code>[c</code> move between hunks. <code>q</code> goes back to Search with both fields intact. <code>Esc</code> cancels a review still being prepared. <code>Enter</code> applies the changes and writes the files. After a successful write you are back at your starting position, with the number of replacements and files written.</li>
 </ol>
-<p>In the review:</p>
-<ul>
-<li><code>u</code> puts the buffers and the files back. A file you edited since the apply is left alone and named. After a full revert <code>Enter</code> applies again.</li>
-<li><code>q</code> closes the review. One that was never applied is cancelled, and Search comes back with both fields as you left them. <code>Esc</code> cancels a review that is still being prepared.</li>
-<li><code>Space a</code> lists the same three: apply, revert, cancel.</li>
-</ul>
+<p>At your starting point or in a changed file, <code>Space a</code> offers <strong>Show replacement diff</strong> and <strong>Undo last replacement</strong>, even after closing the diff. <code>u</code> in the diff does the same group undo. If one of those files changed, Strop names it and refuses the whole undo before changing any buffer. In a source file <code>u</code> is still ordinary, single-buffer undo.</p>
 <p>Unsaved text in an open buffer wins over the file on disk. A file that changed between the search and the review, or between the review and <code>Enter</code>, is refused by name and left untouched; so is a read-only one. A file that could not be written stays changed in its buffer, unsaved, and is named in the heading. A search with every hit excluded, or one that failed or has not finished, cannot be replaced.</p>
 <p><strong>With</strong> is literal unless the term is a regular expression with groups (<code>regex:</code>, or a bare term with <code>Alt-R</code> on). Then <code>$1</code>, <code>${name}</code> and <code>\1</code> are that hit's own groups, <code>$0</code> the whole hit, <code>$$</code> a dollar sign:</p>
 <pre><code class="language-text">Find  regex:&quot;get_(\w+)\(\)&quot;
@@ -231,7 +235,7 @@ With  fetch_$1()</code></pre>
 <p>Search works the same in a directory on an SSH host: the same fields, the same include and exclude keys, the same previews, the same limits. It runs <code>rg</code> on the host. If the host has no <code>rg</code>, Search says so and does not run. A search on a host that takes longer than two minutes is stopped. Collections work there. Replace does not, yet: <code>Space R</code>, <code>Ctrl-T</code> and the With field say so.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-next" href="filesystem.html">Create, rename, move and delete files →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/search.md"><code>docs/search.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/search.md"><code>docs/search.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
   </article>
 </div>
 </main>
@@ -242,7 +246,7 @@ With  fetch_$1()</code></pre>
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
     </nav>
   </div>
 </footer>

@@ -45,7 +45,7 @@ sys.path.insert(0, str(SITE / "tools"))
 from md import Document, Markdown, convert, slugify  # noqa: E402
 
 REPO_URL = "https://github.com/stropdev/strop"
-SITE_DESCRIBES = (0, 83)
+SITE_DESCRIBES = (0, 84)
 RECENT_RELEASES = 3
 
 # The docs index, by what the reader wants to do. Each entry is

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.83.0: code</title>
-<desc id="d">Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9.</desc>
+<title id="t">strop 0.84.0: code</title>
+<desc id="d">Rust source for a ledger. Function names are bold where they are defined, strings are green, and the cursor is on line 18, column 9.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#f7f4ed"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#1d2320" xml:space="preserve">
 <text x="37.20" y="25.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">1</text>
@@ -99,6 +99,7 @@
 <text x="104.40" y="287.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#0d5c74">Ledger</text>
 <text x="163.20" y="287.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#424943">{</text>
 <text x="843.60" y="287.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#817d74">▐</text>
+<rect x="843.60" y="292.00" width="8.40" height="17.5" fill="#064f6e"/>
 <text x="28.80" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">17</text>
 <text x="62.40" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">│</text>
 <text x="79.20" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">╭</text>
@@ -114,10 +115,11 @@
 <text x="348.00" y="305.30" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#0d5c74">Entry</text>
 <text x="390.00" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#424943">)</text>
 <text x="406.80" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#424943">{</text>
-<text x="843.60" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#064f6e">▎</text>
+<text x="843.60" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#817d74">▐</text>
 <rect x="12.00" y="309.50" width="8.40" height="17.5" fill="#f1ede4"/>
 <rect x="20.40" y="309.50" width="33.60" height="17.5" fill="#9a4a1e"/>
 <rect x="54.00" y="309.50" width="789.60" height="17.5" fill="#f1ede4"/>
+<rect x="843.60" y="309.50" width="8.40" height="17.5" fill="#064f6e"/>
 <text x="28.80" y="322.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold">18</text>
 <text x="62.40" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">│</text>
 <text x="79.20" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">│</text>
@@ -129,12 +131,13 @@
 <text x="272.40" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#424943">(</text>
 <text x="280.80" y="322.80" textLength="42.00" lengthAdjust="spacingAndGlyphs">entry</text>
 <text x="322.80" y="322.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#424943">);</text>
-<text x="843.60" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#064f6e">▎</text>
+<text x="843.60" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#817d74">▐</text>
+<rect x="843.60" y="327.00" width="8.40" height="17.5" fill="#064f6e"/>
 <text x="28.80" y="340.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">19</text>
 <text x="62.40" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">│</text>
 <text x="79.20" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">╰</text>
 <text x="96.00" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#424943">}</text>
-<text x="843.60" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#064f6e">▎</text>
+<text x="843.60" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#817d74">▐</text>
 <text x="28.80" y="357.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">20</text>
 <text x="62.40" y="357.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">│</text>
 <text x="28.80" y="375.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">21</text>
@@ -197,13 +200,11 @@
 <text x="96.00" y="515.30" textLength="310.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448" font-style="italic">/// The sum of every entry, in cents.</text>
 <rect x="12.00" y="519.50" width="840.00" height="17.5" fill="#efebe1"/>
 <text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#424943" font-weight="bold">NORMAL</text>
-<text x="112.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">main</text>
-<text x="146.40" y="532.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#60470c">*</text>
-<text x="171.60" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#424943">src/</text>
-<text x="205.20" y="532.80" textLength="75.60" lengthAdjust="spacingAndGlyphs">ledger.rs</text>
-<text x="297.60" y="532.80" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#4e5448">impl Ledger ›</text>
-<text x="415.20" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#424943">push</text>
-<text x="700.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#60470c" font-weight="bold">LSP?</text>
-<text x="759.60" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#4e5448">42%</text>
+<text x="104.40" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">src/</text>
+<text x="138.00" y="532.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">ledger.rs</text>
+<text x="230.40" y="532.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">impl Ledger</text>
+<text x="331.20" y="532.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#a39f96">›</text>
+<text x="348.00" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#424943">push</text>
+<text x="742.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">main*</text>
 <text x="801.60" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e" font-weight="bold">18:9</text>
 </g></svg>

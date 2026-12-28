@@ -1,85 +1,152 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.83.0: review</title>
-<desc id="d">The replacement review shows the proposed edits, starting with README.md. No files have been written.</desc>
+<title id="t">strop 0.84.0: review</title>
+<desc id="d">The replacement review shows the proposed edits in Git status style. No files have been written.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#1a2019"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#ece9dc" xml:space="preserve">
-<rect x="12.00" y="12.00" width="831.60" height="17.5" fill="#20271e"/>
-<text x="37.20" y="25.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#e29a52">1</text>
-<text x="62.40" y="25.30" textLength="235.20" lengthAdjust="spacingAndGlyphs">replace: 5 file(s) to change</text>
+<text x="28.80" y="25.30" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">Replace</text>
+<text x="96.00" y="25.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#f0a596">total_cents</text>
+<text x="196.80" y="25.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">with</text>
+<text x="238.80" y="25.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#b4cf86" font-weight="bold">sum_cents</text>
+<text x="734.40" y="25.30" textLength="100.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">7 in 5 files</text>
 <text x="843.60" y="25.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="42.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">2</text>
-<text x="62.40" y="42.80" textLength="386.40" lengthAdjust="spacingAndGlyphs">Enter applies and writes the files · q cancels</text>
 <text x="843.60" y="42.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">3</text>
-<text x="62.40" y="60.30" textLength="252.00" lengthAdjust="spacingAndGlyphs">7 matches included, 0 excluded</text>
+<rect x="12.00" y="47.00" width="831.60" height="17.5" fill="#20271e"/>
+<text x="12.00" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#e29a52">▌</text>
+<text x="28.80" y="60.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">README.md</text>
+<text x="793.20" y="60.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">+1</text>
+<text x="818.40" y="60.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#f0a596">-1</text>
 <text x="843.60" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="77.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">4</text>
+<rect x="20.40" y="64.50" width="84.00" height="17.5" fill="#232b21"/>
+<text x="45.60" y="77.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">7   7</text>
 <text x="843.60" y="77.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">5</text>
-<text x="62.40" y="95.30" textLength="126.00" lengthAdjust="spacingAndGlyphs">--- a/README.md</text>
+<rect x="20.40" y="82.00" width="84.00" height="17.5" fill="#3d2a24"/>
+<rect x="390.00" y="82.00" width="92.40" height="17.5" fill="#66382a"/>
+<text x="45.60" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#efb6a7">8</text>
+<text x="96.00" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#efb6a7" font-weight="bold">-</text>
+<text x="104.40" y="95.30" textLength="285.60" lengthAdjust="spacingAndGlyphs">Amounts are kept as whole cents; `</text>
+<text x="390.00" y="95.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#f0a596">total_cents</text>
+<text x="482.40" y="95.30" textLength="243.60" lengthAdjust="spacingAndGlyphs">` never goes through a float.</text>
 <text x="843.60" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">6</text>
-<text x="62.40" y="112.80" textLength="126.00" lengthAdjust="spacingAndGlyphs">+++ b/README.md</text>
+<rect x="20.40" y="99.50" width="84.00" height="17.5" fill="#213527"/>
+<rect x="390.00" y="99.50" width="75.60" height="17.5" fill="#2f5238"/>
+<text x="79.20" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c2d59b">8</text>
+<text x="96.00" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c2d59b" font-weight="bold">+</text>
+<text x="104.40" y="112.80" textLength="285.60" lengthAdjust="spacingAndGlyphs">Amounts are kept as whole cents; `</text>
+<text x="390.00" y="112.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#b4cf86" font-weight="bold">sum_cents</text>
+<text x="465.60" y="112.80" textLength="243.60" lengthAdjust="spacingAndGlyphs">` never goes through a float.</text>
 <text x="843.60" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<rect x="62.40" y="117.00" width="781.20" height="17.5" fill="#232b21"/>
-<text x="37.20" y="130.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">7</text>
-<text x="62.40" y="130.30" textLength="126.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">@@ -5,6 +5,6 @@</text>
+<rect x="20.40" y="117.00" width="84.00" height="17.5" fill="#232b21"/>
+<text x="45.60" y="130.30" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">9   9</text>
 <text x="843.60" y="130.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="147.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">8</text>
-<text x="104.40" y="147.80" textLength="252.00" lengthAdjust="spacingAndGlyphs">2026-03-02  groceries   -42.10</text>
 <text x="843.60" y="147.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="37.20" y="165.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">9</text>
-<text x="104.40" y="165.30" textLength="252.00" lengthAdjust="spacingAndGlyphs">2026-03-03  salary     3100.00</text>
+<text x="28.80" y="165.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">src/</text>
+<text x="62.40" y="165.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">ledger.rs</text>
+<text x="793.20" y="165.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">+1</text>
+<text x="818.40" y="165.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#f0a596">-1</text>
 <text x="843.60" y="165.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="28.80" y="182.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">10</text>
+<rect x="20.40" y="169.50" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="182.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">29  29</text>
+<text x="138.00" y="182.80" textLength="310.80" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">/// The sum of every entry, in cents.</text>
 <text x="843.60" y="182.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<rect x="62.40" y="187.00" width="781.20" height="17.5" fill="#3d2a24"/>
-<text x="28.80" y="200.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">11</text>
-<text x="62.40" y="200.30" textLength="630.00" lengthAdjust="spacingAndGlyphs" fill="#f0a596">-Amounts are kept as whole cents; `total_cents` never goes through a float.</text>
+<rect x="20.40" y="187.00" width="84.00" height="17.5" fill="#3d2a24"/>
+<rect x="196.80" y="187.00" width="92.40" height="17.5" fill="#66382a"/>
+<text x="37.20" y="200.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#efb6a7">30</text>
+<text x="96.00" y="200.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#efb6a7" font-weight="bold">-</text>
+<text x="138.00" y="200.30" textLength="50.40" lengthAdjust="spacingAndGlyphs">pub fn</text>
+<text x="196.80" y="200.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#f0a596">total_cents</text>
+<text x="289.20" y="200.30" textLength="134.40" lengthAdjust="spacingAndGlyphs">(&amp;self) -&gt; i64 {</text>
 <text x="843.60" y="200.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<rect x="62.40" y="204.50" width="781.20" height="17.5" fill="#213527"/>
-<text x="28.80" y="217.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">12</text>
-<text x="62.40" y="217.80" textLength="613.20" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">+Amounts are kept as whole cents; `sum_cents` never goes through a float.</text>
+<rect x="20.40" y="204.50" width="84.00" height="17.5" fill="#213527"/>
+<rect x="196.80" y="204.50" width="75.60" height="17.5" fill="#2f5238"/>
+<text x="70.80" y="217.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#c2d59b">30</text>
+<text x="96.00" y="217.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c2d59b" font-weight="bold">+</text>
+<text x="138.00" y="217.80" textLength="50.40" lengthAdjust="spacingAndGlyphs">pub fn</text>
+<text x="196.80" y="217.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#b4cf86" font-weight="bold">sum_cents</text>
+<text x="272.40" y="217.80" textLength="134.40" lengthAdjust="spacingAndGlyphs">(&amp;self) -&gt; i64 {</text>
 <text x="843.60" y="217.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
-<text x="28.80" y="235.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">13</text>
-<text x="28.80" y="252.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">14</text>
-<text x="70.80" y="252.80" textLength="302.40" lengthAdjust="spacingAndGlyphs">An empty ledger prints `no entries`.</text>
-<text x="28.80" y="270.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">15</text>
-<text x="28.80" y="287.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">16</text>
-<text x="62.40" y="287.80" textLength="159.60" lengthAdjust="spacingAndGlyphs">--- a/src/ledger.rs</text>
-<text x="28.80" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">17</text>
-<text x="62.40" y="305.30" textLength="159.60" lengthAdjust="spacingAndGlyphs">+++ b/src/ledger.rs</text>
-<rect x="62.40" y="309.50" width="781.20" height="17.5" fill="#232b21"/>
-<text x="28.80" y="322.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">18</text>
-<text x="62.40" y="322.80" textLength="142.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">@@ -27,7 +27,7 @@</text>
-<text x="28.80" y="340.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">19</text>
-<text x="104.40" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs">}</text>
-<text x="28.80" y="357.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">20</text>
-<text x="28.80" y="375.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">21</text>
-<text x="104.40" y="375.30" textLength="310.80" lengthAdjust="spacingAndGlyphs">/// The sum of every entry, in cents.</text>
-<rect x="62.40" y="379.50" width="781.20" height="17.5" fill="#3d2a24"/>
-<text x="28.80" y="392.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">22</text>
-<text x="62.40" y="392.80" textLength="327.60" lengthAdjust="spacingAndGlyphs" fill="#f0a596">-    pub fn total_cents(&amp;self) -&gt; i64 {</text>
-<rect x="62.40" y="397.00" width="781.20" height="17.5" fill="#213527"/>
-<text x="28.80" y="410.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">23</text>
-<text x="62.40" y="410.30" textLength="310.80" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">+    pub fn sum_cents(&amp;self) -&gt; i64 {</text>
-<text x="28.80" y="427.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">24</text>
-<text x="138.00" y="427.80" textLength="420.00" lengthAdjust="spacingAndGlyphs">self.entries.iter().map(|entry| entry.cents).sum()</text>
-<text x="28.80" y="445.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">25</text>
-<text x="104.40" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs">}</text>
-<text x="28.80" y="462.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">26</text>
-<text x="28.80" y="480.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">27</text>
-<text x="28.80" y="497.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">28</text>
-<text x="62.40" y="497.80" textLength="142.80" lengthAdjust="spacingAndGlyphs">--- a/src/main.rs</text>
-<rect x="12.00" y="502.00" width="840.00" height="17.5" fill="#232b21"/>
-<text x="20.40" y="515.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">›</text>
-<text x="37.20" y="515.30" textLength="462.00" lengthAdjust="spacingAndGlyphs">replace: review of 5 file(s) — Enter applies and writes</text>
-<rect x="96.00" y="519.50" width="756.00" height="17.5" fill="#232b21"/>
-<text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#c9cbba" font-weight="bold">NORMAL</text>
-<text x="112.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">main</text>
-<text x="163.20" y="532.80" textLength="126.00" lengthAdjust="spacingAndGlyphs">review: replace</text>
-<text x="297.60" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#e0b25e">[RO]</text>
-<text x="700.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#e0b25e" font-weight="bold">LSP?</text>
-<text x="768.00" y="532.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">1%</text>
-<text x="810.00" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#e29a52" font-weight="bold">1:1</text>
+<rect x="20.40" y="222.00" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="235.30" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">31  31</text>
+<text x="171.60" y="235.30" textLength="420.00" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">self.entries.iter().map(|entry| entry.cents).sum()</text>
+<text x="843.60" y="235.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<text x="843.60" y="252.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<text x="28.80" y="270.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">src/</text>
+<text x="62.40" y="270.30" textLength="58.80" lengthAdjust="spacingAndGlyphs" font-weight="bold">main.rs</text>
+<text x="793.20" y="270.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">+1</text>
+<text x="818.40" y="270.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#f0a596">-1</text>
+<text x="843.60" y="270.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<rect x="20.40" y="274.50" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="287.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">21  21</text>
+<text x="138.00" y="287.80" textLength="319.20" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">print!("{}", report::render(&amp;ledger));</text>
+<text x="843.60" y="287.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<rect x="20.40" y="292.00" width="84.00" height="17.5" fill="#3d2a24"/>
+<rect x="490.80" y="292.00" width="92.40" height="17.5" fill="#66382a"/>
+<text x="37.20" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#efb6a7">22</text>
+<text x="96.00" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#efb6a7" font-weight="bold">-</text>
+<text x="138.00" y="305.30" textLength="352.80" lengthAdjust="spacingAndGlyphs">println!("total {}", report::money(ledger.</text>
+<text x="490.80" y="305.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#f0a596">total_cents</text>
+<text x="583.20" y="305.30" textLength="42.00" lengthAdjust="spacingAndGlyphs">()));</text>
+<text x="843.60" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<rect x="20.40" y="309.50" width="84.00" height="17.5" fill="#213527"/>
+<rect x="490.80" y="309.50" width="75.60" height="17.5" fill="#2f5238"/>
+<text x="70.80" y="322.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#c2d59b">22</text>
+<text x="96.00" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c2d59b" font-weight="bold">+</text>
+<text x="138.00" y="322.80" textLength="352.80" lengthAdjust="spacingAndGlyphs">println!("total {}", report::money(ledger.</text>
+<text x="490.80" y="322.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#b4cf86" font-weight="bold">sum_cents</text>
+<text x="566.40" y="322.80" textLength="42.00" lengthAdjust="spacingAndGlyphs">()));</text>
+<text x="843.60" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<rect x="20.40" y="327.00" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="340.30" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">23  23</text>
+<text x="104.40" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">}</text>
+<text x="843.60" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<text x="843.60" y="357.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<text x="28.80" y="375.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">src/</text>
+<text x="62.40" y="375.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">report.rs</text>
+<text x="793.20" y="375.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">+2</text>
+<text x="818.40" y="375.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#f0a596">-2</text>
+<text x="843.60" y="375.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<rect x="20.40" y="379.50" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="392.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">23  23</text>
+<text x="843.60" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#798270">▐</text>
+<rect x="20.40" y="397.00" width="84.00" height="17.5" fill="#3d2a24"/>
+<rect x="339.60" y="397.00" width="92.40" height="17.5" fill="#66382a"/>
+<text x="37.20" y="410.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#efb6a7">24</text>
+<text x="96.00" y="410.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#efb6a7" font-weight="bold">-</text>
+<text x="104.40" y="410.30" textLength="226.80" lengthAdjust="spacingAndGlyphs">/// A share of the ledger's</text>
+<text x="339.60" y="410.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#f0a596">total_cents</text>
+<text x="432.00" y="410.30" textLength="159.60" lengthAdjust="spacingAndGlyphs">, in whole percent.</text>
+<rect x="20.40" y="414.50" width="84.00" height="17.5" fill="#213527"/>
+<rect x="339.60" y="414.50" width="75.60" height="17.5" fill="#2f5238"/>
+<text x="70.80" y="427.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#c2d59b">24</text>
+<text x="96.00" y="427.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c2d59b" font-weight="bold">+</text>
+<text x="104.40" y="427.80" textLength="226.80" lengthAdjust="spacingAndGlyphs">/// A share of the ledger's</text>
+<text x="339.60" y="427.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#b4cf86" font-weight="bold">sum_cents</text>
+<text x="415.20" y="427.80" textLength="159.60" lengthAdjust="spacingAndGlyphs">, in whole percent.</text>
+<rect x="20.40" y="432.00" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="445.30" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">25  25</text>
+<text x="104.40" y="445.30" textLength="420.00" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">pub fn share(ledger: &amp;Ledger, cents: i64) -&gt; i64 {</text>
+<rect x="20.40" y="449.50" width="84.00" height="17.5" fill="#3d2a24"/>
+<rect x="247.20" y="449.50" width="92.40" height="17.5" fill="#66382a"/>
+<text x="37.20" y="462.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#efb6a7">26</text>
+<text x="96.00" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#efb6a7" font-weight="bold">-</text>
+<text x="138.00" y="462.80" textLength="109.20" lengthAdjust="spacingAndGlyphs">match ledger.</text>
+<text x="247.20" y="462.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#f0a596">total_cents</text>
+<text x="339.60" y="462.80" textLength="33.60" lengthAdjust="spacingAndGlyphs">() {</text>
+<rect x="20.40" y="467.00" width="84.00" height="17.5" fill="#213527"/>
+<rect x="247.20" y="467.00" width="75.60" height="17.5" fill="#2f5238"/>
+<text x="70.80" y="480.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#c2d59b">26</text>
+<text x="96.00" y="480.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#c2d59b" font-weight="bold">+</text>
+<text x="138.00" y="480.30" textLength="109.20" lengthAdjust="spacingAndGlyphs">match ledger.</text>
+<text x="247.20" y="480.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#b4cf86" font-weight="bold">sum_cents</text>
+<text x="322.80" y="480.30" textLength="33.60" lengthAdjust="spacingAndGlyphs">() {</text>
+<rect x="20.40" y="484.50" width="84.00" height="17.5" fill="#232b21"/>
+<text x="37.20" y="497.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">27  27</text>
+<text x="171.60" y="497.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">0 =&gt; 0,</text>
+<rect x="12.00" y="519.50" width="840.00" height="17.5" fill="#232b21"/>
+<text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#c9cbba" font-weight="bold">REVIEW</text>
+<text x="112.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" font-weight="bold">enter</text>
+<text x="163.20" y="532.80" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">write 5 files</text>
+<text x="297.60" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" font-weight="bold">]c [c</text>
+<text x="348.00" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">hunks</text>
+<text x="415.20" y="532.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">q</text>
+<text x="432.00" y="532.80" textLength="117.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">back to search</text>
 </g></svg>

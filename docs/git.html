@@ -6,8 +6,8 @@
 <title>Git — strop docs</title>
 <meta name="description" content="Everything git is under Space g. Each git view is an ordinary read-only buffer: motions, /, yank and counts work, q closes it.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.83.0">
-<meta name="strop-describes" content="0.83">
+<meta name="strop-version" content="0.84.0">
+<meta name="strop-describes" content="0.84">
 <meta name="strop-source" content="docs/git.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -92,7 +92,7 @@
 </table>
 <ul>
 <li><strong>Discard</strong> restores an unstaged file from the index, deletes an untracked file or directory, or reverts one unstaged hunk in the working file. It refuses on a staged or conflicted row — unstage first — so one key never throws away two layers of work. A buffer open on a discarded file reloads.</li>
-<li><strong>Conflicts</strong> get their own section at the top. Save your resolution, then press <code>s</code> on the file row to stage it. If the file still has a complete conflict block, status shows the count and <code>s</code> tells you the first line instead of staging. To stage the markers deliberately, press <code>s</code> again immediately on that same file row. Any other key cancels the override.</li>
+<li><strong>Conflicts</strong> get their own section at the top. During a merge, rebase, cherry-pick or revert, the status head names the in-progress operation and how many conflicted files remain. Opening an unmerged file tints the two sides, labels the opening and closing markers (<code>ours</code>, <code>theirs</code> and any diff3 <code>base</code>), and includes each conflict's opening marker in the <code>]c</code> / <code>[c</code> walk alongside hunks. On any line of a complete block, <code>Space a</code> offers <strong>Keep ours</strong>, <strong>Keep theirs</strong> and <strong>Keep both</strong> (under <code>conflict N of M</code>): applying one removes the markers in a single edit that <code>u</code> reverses without writing or staging the file. Save your resolution, then press <code>s</code> on the file row to stage it. If the file still has a complete conflict block, status shows the count and <code>s</code> tells you the first line instead of staging. To stage the markers deliberately, press <code>s</code> again immediately on that same file row. Any other key cancels the override.</li>
 <li>When you stage a section, a Visual selection (<code>V</code>, motions, <code>s</code>) or all files (<code>S</code>), status skips marked files and names the first one. Neither a batch nor <code>-</code> can override the warning. Only files Git lists as unmerged are checked; binary files and deletions have no markers to check. <code>cc</code> and <code>Space g c</code> refuse until you stage every resolution and <strong>Conflicts</strong> is empty.</li>
 <li>The list keeps itself up to date: it refreshes after every stage, unstage, discard and commit, when files change on disk, when the terminal window regains focus, and when you press <code>Space g g</code> again. The cursor stays on the same file or hunk.</li>
 <li>Renames show as a deleted file and an added file.</li>
@@ -116,7 +116,7 @@
 </ul>
 <p>Git decides whether the switch is allowed. If your changes would be overwritten it refuses and its message is shown; nothing is changed. After a switch, unmodified buffers show the new branch's files; buffers with unsaved changes are kept and marked as changed on disk.</p>
 <h2 id="hunks-in-a-file">Hunks in a file</h2>
-<p>The gutter marks the lines that differ from what is staged. <code>]c</code> / <code>[c</code> move between hunks, <code>Space g p</code> previews one, <code>Space g s</code> stages it, <code>Space g u</code> unstages the staged hunk under the cursor, and <code>Space g X</code> discards it in the buffer (an ordinary edit: <code>u</code> undoes it). Staging reads the file on disk, so save first. Opening a local file through a directory symlink uses the same index entry as opening it through its physical directory. Git still treats a symlink in the final filename as its own entry.</p>
+<p>The gutter marks the lines that differ from what is staged. <code>]c</code> / <code>[c</code> move between hunks, <code>Space g p</code> opens a preview card under the cursor line (for the unstaged hunk there, or the staged hunk when the line has only staged changes), <code>Space g s</code> stages a hunk, <code>Space g u</code> unstages the staged hunk under the cursor, and <code>Space g X</code> discards an unstaged hunk in the buffer (an ordinary edit: the notice <code>hunk discarded</code> reminds you that <code>u</code> brings it back). In the preview card, <code>Esc</code> (or <code>q</code>, or moving the cursor) closes it, <code>Enter</code> opens the full read-only <code>git hunk</code> buffer, and <code>Space g s</code>, <code>Space g X</code> or <code>Space g u</code> acts on the exact hunk the card shows. Staging reads the file on disk, so save first. Opening a local file through a directory symlink uses the same index entry as opening it through its physical directory. Git still treats a symlink in the final filename as its own entry.</p>
 <h2 id="log-history-blame">Log, history, blame</h2>
 <ul>
 <li><code>Space g l</code> is the commit graph: one row per commit, in columns — the graph, the sha in grey, the branch and tag names in parentheses (the branch you are on in the accent), the subject, and at the right edge the author and the age (<code>2d</code>, <code>5m</code>, <code>6mo</code>). The shas and subjects line up; under 60 columns the author leaves, and a subject that does not fit ends in <code>…</code>. The buffer holds <code>graph sha  (refs) subject</code>, so a yanked row is the commit's sha and subject; the author and age are drawn.
@@ -144,7 +144,7 @@
 <p>On an SSH host (<a href="remote.html">remote.md</a>) the gutter marks, log, blame, history and diffs work. Status, commit and the branch picker do not work there yet; they say so and do nothing. Staging and discarding hunks do not work there either.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="filesystem.html">← Create, rename, move and delete files</a><a class="pager-next" href="editor.html">Indentation, themes, completion and language servers →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/git.md"><code>docs/git.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/git.md"><code>docs/git.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
   </article>
 </div>
 </main>
@@ -155,7 +155,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
     </nav>
   </div>
 </footer>

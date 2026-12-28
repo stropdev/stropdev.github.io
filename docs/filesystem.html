@@ -6,8 +6,8 @@
 <title>Create, rename, move and delete files — strop docs</title>
 <meta name="description" content="A folder is a buffer whose lines are its entries&#x27; names. Move in it with the usual keys; change files by editing the names and writing.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.83.0">
-<meta name="strop-describes" content="0.83">
+<meta name="strop-version" content="0.84.0">
+<meta name="strop-describes" content="0.84">
 <meta name="strop-source" content="docs/filesystem.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
     <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html" aria-current="page">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#changing-files">Changing files</a></li><li><a href="#saves-in-progress-and-unconfirmed-changes">Saves in progress, and unconfirmed changes</a></li><li><a href="#ssh-hosts">SSH hosts</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#changing-files">Changing files</a></li><li><a href="#files-changed-on-disk">Files changed on disk</a></li><li><a href="#saves-in-progress-and-unconfirmed-changes">Saves in progress, and unconfirmed changes</a></li><li><a href="#ssh-hosts">SSH hosts</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -41,12 +41,14 @@
     <div class="prose">
 <p>A folder is a buffer whose lines are its entries' names. Move in it with the usual keys; change files by editing the names and writing.</p>
 <p>Open one with <code>strop .</code>, <code>strop FOLDER</code> or <code>:e FOLDER</code>. <code>Space e</code> opens the folder of the current file with the cursor on it. Opening a folder does not change the project root.</p>
-<pre><code>▌  1 crates/                            1d
-   2 docs/                              2w
-  18 AGENTS.md                   8.5K   1d
-  19 CHANGELOG.md                190K   1d
-  NORMAL    main  strop/                                   27 items    3%   1:1</code></pre>
-<p>Folders come first, then files; a folder ends in <code>/</code>. Beside each name are its size (none for a folder) and how long ago it changed. They are not part of the text: <code>yy</code> yanks just the name. The modeline shows the folder, relative to the project like a file, and how many entries it lists.</p>
+<pre><code>  strop/  27 items
+▌  1  crates/                            1d
+   2  docs/                              2w
+  18  AGENTS.md                   8.5K   1d
+  19  CHANGELOG.md                190K   1d
+  FOLDER    enter open   - up   o new   cw rename   dd trash   g. dotfiles</code></pre>
+<p>A non-editable head line above the rows names the folder (relative to the project like a file) and how many items it lists. It is pane chrome, not buffer text: line numbers count names only, and the head line cannot be edited, counted or yanked.</p>
+<p>Folders come first, then files; a folder ends in <code>/</code>. Beside each name are its size (none for a folder) and how long ago it changed. They are not part of the text: <code>yy</code> yanks just the name. While the folder view has focus in Normal mode, the bottom row shows its key hints (<code>FOLDER</code>) instead of the modeline, with any pending key or count at the right.</p>
 <table>
 <thead><tr><th>Key</th><th>Does</th></tr></thead>
 <tbody>
@@ -67,7 +69,7 @@
 <li>delete a line (<code>dd</code>) to delete the entry;</li>
 <li>yank a line and paste it (<code>yyp</code>), then give the copy a new name, to copy a file.</li>
 </ul>
-<p>Each changed row says what writing it will do: <code>was main.rs</code>, <code>new</code>, <code>copy of lib.rs</code>. <code>u</code> undoes an edit; <code>:e!</code> drops all of them and lists the folder again.</p>
+<p>Each changed row says what writing it will do at the right: <code>was main.rs</code> (a row renamed twice still shows its original name), <code>new</code>, or <code>copy of lib.rs</code>. While changes are waiting, the message row counts them (<code>2 changes waiting: 1 new, 1 rename</code>) with <code>:w review them</code> and <code>:e! drop them</code>. <code>u</code> undoes an edit; <code>:e!</code> drops all of them and lists the folder again.</p>
 <p><code>:w</code> shows the changes before anything happens:</p>
 <pre><code>▌  1 demo/src/ — 4 changes
 
@@ -89,6 +91,15 @@
 <li>A name yanked in one folder and pasted in another is a copy there; the line you deleted is a delete in its own folder when you write that.</li>
 </ul>
 <p>When you rename or move a file that is open, the buffer follows it and keeps its text, unsaved edits and undo history. While another folder has unwritten edits that touch the same paths, writing is refused until you write or drop those.</p>
+<h2 id="files-changed-on-disk">Files changed on disk</h2>
+<p>When a file changes on disk while open without unsaved edits, strop reloads it automatically (<code>reloaded — changed on disk</code>) and keeps your place.</p>
+<p>When a file changes on disk while the buffer has unsaved edits, strop keeps your edits and shows a warning naming both ways out:</p>
+<ul>
+<li><code>:e!</code> takes the disk version and discards your edits.</li>
+<li><code>:w!</code> writes your buffer over the disk version.</li>
+</ul>
+<p>Plain <code>:w</code> refuses while the file on disk differs from what you opened and repeats the same warning with both hints if an earlier message cleared the echo row. <code>:explain</code> lists the state and both commands until a save or reload settles it.</p>
+<p>When a file is deleted on disk while open, strop keeps the buffer untouched and names <code>:w!</code> to write it back and <code>:bd!</code> to drop the buffer.</p>
 <h2 id="saves-in-progress-and-unconfirmed-changes">Saves in progress, and unconfirmed changes</h2>
 <p>On your own machine strop makes one disk change at a time: while a save is running, writing a folder is refused (and the other way round). Wait, then write again. Nothing is queued behind your back.</p>
 <p>If strop cannot tell whether a change went through (an SSH connection dropped before the host answered), the change is shown as unconfirmed and strop checks the disk for it on its own; it never makes the change twice. <code>:qa</code> refuses to quit while a change is unconfirmed; <code>:qa!</code> quits, lists those changes on the terminal, and exits with an error status.</p>
@@ -105,7 +116,7 @@
 <p>Indent width and tabs or spaces (<code>:tab-size</code>, <code>:indent-style</code>) are in <a href="editor.html#indent-width-and-tabs-or-spaces">editor.md</a>.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="search.html">← Find files, search and replace</a><a class="pager-next" href="git.html">Git →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/filesystem.md"><code>docs/filesystem.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/filesystem.md"><code>docs/filesystem.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
   </article>
 </div>
 </main>
@@ -116,7 +127,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
     </nav>
   </div>
 </footer>

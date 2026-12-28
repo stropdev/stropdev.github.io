@@ -6,8 +6,8 @@
 <title>Terminals — strop docs</title>
 <meta name="description" content="strop has a built-in terminal that works like Neovim&#x27;s :terminal. Run a shell in a pane, leave it with Ctrl-\ Ctrl-N, and move, search and yank in its output with the usual keys.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.83.0">
-<meta name="strop-describes" content="0.83">
+<meta name="strop-version" content="0.84.0">
+<meta name="strop-describes" content="0.84">
 <meta name="strop-source" content="docs/terminal.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -53,16 +53,16 @@
 <tr><td><code>:r !CMD</code></td><td>insert a command's output below the cursor (as in Vim)</td></tr>
 </tbody>
 </table>
-<p><strong>TERMINAL mode</strong> sends every key to the program: Esc, Ctrl-C, Ctrl-W, Alt and function keys included. The mode chip reads <code>TERMINAL</code>, and the status line shows the one way out. Some terminals send <code>Ctrl-\</code> as the byte <code>0x1c</code> (what Vim calls <code>Ctrl-4</code>); it is the same key. A paste arrives the way any terminal would send it: bracketed when the program asked for bracketed paste, as plain typing otherwise.</p>
+<p><strong>TERMINAL mode</strong> sends every key to the program: Esc, Ctrl-C, Ctrl-W, Alt and function keys included. The mode chip reads <code>TERMINAL</code>, and the bottom row always shows <code>ctrl-\ ctrl-n</code> back to the editor keys — dropping the terminal name before the keys when space is short. Some terminals send <code>Ctrl-\</code> as the byte <code>0x1c</code> (what Vim calls <code>Ctrl-4</code>); it is the same key. A paste arrives the way any terminal would send it: bracketed when the program asked for bracketed paste, as plain typing otherwise.</p>
 <p><strong>NORMAL mode</strong> is a live, read-only buffer of the screen and its scrollback: the usual motions, search, selection and yank work on it, and output keeps arriving while you read. The view follows the output while the cursor is on the last line. <code>k</code>, <code>Ctrl-U</code> or a search stop it following and <code>G</code> starts it again, exactly as in Neovim.</p>
 <p>Scrollback holds 10,000 lines; older lines are dropped. When they are, your cursor and marks stay on the same text. Up to 16 terminals can be open at once.</p>
-<p>A terminal buffer is named <code>term://{directory}//{N}:{program}</code> (<code>N</code> counts terminals from 1) in <code>Space b</code>, pane titles and the status line. Switching away and back (<code>Ctrl-^</code>, <code>Space b</code>, pane focus) restores the cursor and the scroll position and lands in NORMAL mode. A terminal whose program has exited stays readable, with its exit status; <code>:terminal</code> starts a new one.</p>
+<p>A terminal buffer is named <code>term://{directory}//{N}:{program}</code> (<code>N</code> counts terminals from 1) in <code>Space b</code> and pane titles. The bottom row uses the program and its launch folder instead, for example <code>sh in tally</code> (never a title reported by the child program). In TERMINAL mode the escape chord takes priority over the name when space is short. In NORMAL mode the usual status line returns. Switching away and back (<code>Ctrl-^</code>, <code>Space b</code>, pane focus) restores the cursor and the scroll position and lands in NORMAL mode. A terminal whose program has exited stays readable, with its exit status; <code>:terminal</code> starts a new one.</p>
 <p>The shell is <code>$SHELL</code> (or <code>/bin/sh</code>), started in the project directory (<code>:pwd</code>). In a directory listing, <code>Space a</code> → <strong>Terminal here</strong> starts it in that directory. In a file or directory on a connected SSH host, the terminal is your login shell on that host, and its name shows the host. Ctrl-C and the window size reach it. If the host is not connected, strop says so and does not open a shell on your own machine by mistake. <code>:terminal-local</code> opens a shell on your machine on purpose. The directory in the terminal's name is where it started; it does not change when you <code>cd</code>.</p>
 <p>A program running in the terminal cannot change your real terminal's title or window size, and cannot read or write your clipboard. Your own <code>y</code> still copies. <code>:w!</code> and <code>:set noro</code> do not turn a terminal into a file: yank the text into an ordinary buffer to keep it. Closing a split does not stop the program in it. A program that put itself in the background (<code>nohup</code>, <code>setsid</code>) can keep running after its terminal is closed.</p>
 <p>When one terminal is shown in two panes, the pane you type in sets its size. The prebuilt strop needs nothing else installed. To build strop from source you need Zig 0.16.0, or build with <code>-p strop-editor --no-default-features</code> to leave the terminal out (<code>Space t</code> and <code>:terminal</code> then say it is not built in).</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="your-terminal.html">← Choosing a terminal</a><a class="pager-next" href="gui.html">Windows preview (source only) →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/terminal.md"><code>docs/terminal.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/terminal.md"><code>docs/terminal.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
   </article>
 </div>
 </main>
@@ -73,7 +73,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
     </nav>
   </div>
 </footer>

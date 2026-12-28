@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.83.0: git-diff</title>
+<title id="t">strop 0.84.0: git-diff</title>
 <desc id="d">The expanded diff of src/ledger.rs adds an is_empty method and changes a comment.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#1a2019"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#ece9dc" xml:space="preserve">
@@ -102,9 +102,8 @@
 <text x="12.00" y="515.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#5f6856">~</text>
 <rect x="12.00" y="519.50" width="840.00" height="17.5" fill="#232b21"/>
 <text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#c9cbba" font-weight="bold">NORMAL</text>
-<text x="112.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">main</text>
-<text x="163.20" y="532.80" textLength="84.00" lengthAdjust="spacingAndGlyphs">git status</text>
-<text x="255.60" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#e0b25e">[RO]</text>
-<text x="759.60" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">33%</text>
+<text x="104.40" y="532.80" textLength="84.00" lengthAdjust="spacingAndGlyphs" font-weight="bold">git status</text>
+<text x="196.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#e0b25e">[RO]</text>
+<text x="751.20" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">main</text>
 <text x="810.00" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#e29a52" font-weight="bold">8:1</text>
 </g></svg>

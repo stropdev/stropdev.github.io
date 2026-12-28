@@ -2,6 +2,41 @@
 
 Earlier releases cite designs by number; find the original decision and its delivery issue in the [RFC registry](https://github.com/stropdev/strop/blob/main/docs/rfcs/README.md).
 
+## Unreleased
+
+## 0.84.0 — 2026-12-27
+
+### Changed
+
+- **Undo tree and revision timestamps** ([#1049](https://github.com/stropdev/strop/issues/1049), [#1067](https://github.com/stropdev/strop/issues/1067)). Each edit stores when it was committed from the action's tick (keeping old sessions compatible). `Space u` renders readable distance (`here`, `1 undo`, `side branch`), relative age, edit summary, line number, a live diff preview of restoring the selected revision, and the `UNDO` bottom row.
+- **Hunk preview card** ([#1057](https://github.com/stropdev/strop/issues/1057)). `Space g p` previews the hunk under the cursor line with `unstaged`/`staged · hunk N of M`, inline diff rows, `Space g s` stage / `Space g X` discard / `Space g u` unstage / `Enter` full view, and `Esc` or cursor movement to close. Discarding shows `hunk discarded` with `u brings it back`.
+- **Remote hosts** ([#1060](https://github.com/stropdev/strop/issues/1060)). Typing a host or `ssh://` address in `Space o` offers `Connect to ssh://…` as the first row without duplicating configured hosts, and rejected SSH config entries are counted in `:explain` instead of replacing the picker title.
+- **Welcome screen and newcomer exits** ([#451](https://github.com/stropdev/strop/issues/451)). The welcome screen is borderless with no filler tildes, lists `:w` and `:q`, and supports returning to the last place with `Enter`. Idle Normal `Ctrl-C`, `Ctrl-Q`, and `Ctrl-S` explain `:q` and `:w` without binding those keys.
+- **Flow-review polish** ([#1046](https://github.com/stropdev/strop/issues/1046)). `:s` reports how many changes landed on how many lines, unknown Ex commands suggest the closest typo fix (such as `:thme` → `:theme`), commit buffers no longer paint green added bars, Git log marks the current branch cleanly without `HEAD ->`, and `gd` flashes the destination.
+- **Folder view** ([#1064](https://github.com/stropdev/strop/issues/1064)). Directory buffers show a non-editable folder head line above the numbered names, a `FOLDER` bottom row in Normal mode, `new` and `was <original>` labels on edited rows, and a pending-changes notice naming `:w review them` and `:e! drop them`.
+- **Substitute confirmation** ([#1065](https://github.com/stropdev/strop/issues/1065)). `:s///c` names all five keys on the `CONFIRM` bottom row and shows the replacement question alongside bounded match progress (`3 of 7`, `3 of 1000+`) without scanning an entire large file before the first prompt.
+- **Changed on disk** ([#1063](https://github.com/stropdev/strop/issues/1063)). When a file with unsaved edits changes or is deleted on disk, the warning names both ways out (`:e! take the disk` and `:w! keep yours`, or `:w! write it back` and `:bd! drop buffer`) and repeats them if `:w` is refused or `:explain` is opened.
+- **Terminal** ([#1062](https://github.com/stropdev/strop/issues/1062)). While typing in an embedded terminal, the bottom row always shows `ctrl-\ ctrl-n back to the editor keys` (dropping the launch context before the keys at narrow widths, and never letting an untrusted program title replace the launch label).
+- **Splits** ([#1061](https://github.com/stropdev/strop/issues/1061)). With more than one pane open, the active pane's title rule leads with a copper bar (`▌`) and inactive panes no longer show a filled block cursor.
+- **Merge conflicts** ([#1056](https://github.com/stropdev/strop/issues/1056)). `Space g g` names the active merge, rebase, cherry-pick or revert and how many files still need resolution. Unmerged files tint both sides, label the conflict markers, include conflict openers in `]c` and `[c`, and offer `Keep ours`, `Keep theirs` and `Keep both` under `Space a` as one undoable edit.
+- **Jump history** ([#1055](https://github.com/stropdev/strop/issues/1055)). `Space j` or `:jumps` lists the current place once, with the filename, line and number of steps to each destination. `Ctrl-O` and `Ctrl-I` show where you landed and how many places remain.
+- **Files and Buffers** ([#1054](https://github.com/stropdev/strop/issues/1054)). `Space f` finds open files outside the project, ignored files, scratch buffers and terminals. `Space b` shows only open buffers. Both show where you'll land. `Ctrl-X` closes a buffer without leaving the list, refusing unsaved work and running programs.
+- **References and diagnostics** ([#1066](https://github.com/stropdev/strop/issues/1066)). Open a hit from `grr` or `Space d`, then use `]q` and `[q` to visit the rest without collecting them or changing your search.
+- **Unsaved work** ([#1045](https://github.com/stropdev/strop/issues/1045)). `:e file` keeps the previous buffer and its undo history. Quit warnings name the files and offer to save before discarding. Recovery shows the draft's age and how many lines it would add or remove.
+- **Key cards** ([#1044](https://github.com/stropdev/strop/issues/1044)). Press `Space` or `g` to see short labels grouped by task. The card uses the width of the window and counts any choices that do not fit. `Space ?` gives the full descriptions.
+- **Hover and diagnostics** ([#1043](https://github.com/stropdev/strop/issues/1043)). `Space k` shows formatted documentation next to the current line. `Enter` opens the full page. Diagnostics use their severity color and move to the message area when the line is full. `Space d` shows the message first and previews the location below.
+- **Insert completion** ([#1042](https://github.com/stropdev/strop/issues/1042)). After a trigger such as `.`, suggestions stay open as you type. The first suggestion shows documentation without changing the text. `Ctrl-Y` accepts it, `Tab` chooses, and `Enter` still starts a line until you choose. Buffer words no longer repeat names from the language server.
+- **Replace across files** ([#1041](https://github.com/stropdev/strop/issues/1041), [#967](https://github.com/stropdev/strop/issues/967)). `Space R` previews each edit inline. Queries with several positive terms show matches without suggesting a replacement. Review the diff with `]c` and `[c`, then press `Enter` to write and return. `Space a` shows the diff or undoes the whole replacement if the files are unchanged.
+- **Project search** ([#1040](https://github.com/stropdev/strop/issues/1040)). Open a hit to repeat its term in the file with `n` and `N`. Use `]q` and `[q` to visit the other results without collecting them first. When the query has several positive terms, your previous search stays intact.
+- **File picker and lists** ([#1039](https://github.com/stropdev/strop/issues/1039)). `Space f` puts the previous open file first and shows the preview below the list under 130 columns. Lists without previews fit above the bottom row. `Alt-V` opens a location in a split to the right, `Alt-S` below. `Ctrl-C` closes a list in one step.
+- **The bottom row** ([#1038](https://github.com/stropdev/strop/issues/1038)) shows the file before the branch and scope, and the line and column instead of a percentage. Visual mode counts selected lines. Lists, completion menus and other active surfaces put their available keys on that row. Only a failed language server shows `LSP!`; use `:explain` to check why a server did not start.
+
+### Fixed
+
+- **Message rows** ([#1046](https://github.com/stropdev/strop/issues/1046)) no longer inherit highlighting from the text underneath. Action hints use only the room left after the message.
+- **Scrollbar** ([#1117](https://github.com/stropdev/strop/issues/1117)). Git marks now sit beside the scrollbar instead of cutting gaps in it or hiding it entirely in long files.
+- **Git hunks** ([#1058](https://github.com/stropdev/strop/issues/1058)). Preview, stage, discard and unstage work on the first press after a save. If the gutter is still computing the diff, the command waits for its result without blocking input. Pressing another key cancels the waiting command.
+
 ## 0.83.0 — 2026-12-26
 
 ### Added

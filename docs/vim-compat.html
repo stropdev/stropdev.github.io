@@ -6,8 +6,8 @@
 <title>Every key — strop docs</title>
 <meta name="description" content="Generated from the command table (strop compat). ✓ works today; (soon) is planned. What Neovim binds and strop does not is listed at the end, under Missing and Reassigned. Where strop differs from Neo">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.83.0">
-<meta name="strop-describes" content="0.83">
+<meta name="strop-version" content="0.84.0">
+<meta name="strop-describes" content="0.84">
 <meta name="strop-source" content="docs/vim-compat.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
     <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html" aria-current="page">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#command-line">Command line</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li><li><a href="#deliberate-differences">Deliberate differences</a></li><li><a href="#search-patterns">Search patterns</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#command-line">Command line</a></li><li><a href="#pending-key-cards">Pending key cards</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li><li><a href="#deliberate-differences">Deliberate differences</a></li><li><a href="#search-patterns">Search patterns</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -73,8 +73,8 @@
 <li><code>✓ gd</code> — goto definition (LSP)</li>
 <li><code>✓ gs</code> — switch source/header (clangd)</li>
 <li><code>✓ f&lt;c&gt; F&lt;c&gt; t&lt;c&gt; T&lt;c&gt;</code> — find/till char (candidates light up)</li>
-<li><code>✓ ]q</code> — next hit of the collection (in it: from the cursor)</li>
-<li><code>✓ [q</code> — previous hit of the collection (in it: from the cursor)</li>
+<li><code>✓ ]q</code> — next project search or collection hit</li>
+<li><code>✓ [q</code> — previous project search or collection hit</li>
 <li><code>✓ ]f</code> — next file card (collections)</li>
 <li><code>✓ [f</code> — previous file card (collections)</li>
 <li><code>✓ ]c</code> — next git hunk</li>
@@ -136,9 +136,9 @@
 <li><code>✓ ctrl-x ctrl-o</code> — language-service completion</li>
 <li><code>✓ ctrl-n ctrl-p</code> — source words; choose next/previous completion</li>
 <li><code>✓ up down</code> — choose completion when open; otherwise move the caret</li>
-<li><code>✓ ctrl-y</code> — accept choice</li>
+<li><code>✓ ctrl-y</code> — accept the choice or first suggestion</li>
 <li><code>✓ ctrl-e</code> — dismiss</li>
-<li><code>✓ tab s-tab</code> — indent/dedent; with the menu open, cycle candidates with a live preview</li>
+<li><code>✓ tab s-tab</code> — indent/dedent; with the menu open, choose and cycle (preview buffer words)</li>
 <li><code>✓ esc</code> — dismiss completion and enter Normal mode in one event (one undo unit)</li>
 <li><code>✓ backspace</code> — delete back</li>
 <li><code>✓ enter</code> — new line (auto-indent); accept completion only after deliberate selection</li>
@@ -267,7 +267,10 @@
 <ul>
 <li><code>✓ ctrl-d ctrl-u ctrl-f ctrl-b</code> — half/full page scroll (count = lines)</li>
 <li><code>✓ up down left right tab s-tab</code> — picker navigation / arrows = hjkl everywhere</li>
-<li><code>✓ ctrl-x</code> — Search: exclude/include match</li>
+<li><code>✓ alt-v alt-s</code> — open a place in a split to the right / below</li>
+<li><code>✓ ctrl-c</code> — close the whole picker at once</li>
+<li><code>✓ esc</code> — dismiss suggestions; otherwise field keys, then close</li>
+<li><code>✓ ctrl-x</code> — Files/Buffers: close buffer; Search: exclude/include match</li>
 <li><code>✓ ctrl-space</code> — query field: qualifier, language and value suggestions</li>
 <li><code>✓ ctrl-u</code> — query field: clear back to the start</li>
 <li><code>✓ alt-c alt-w alt-r</code> — Search: match case / whole word / regex</li>
@@ -275,7 +278,7 @@
 <li><code>✓ ctrl-d</code> — Search: exclude/include file</li>
 <li><code>✓ ctrl-r</code> — input field: insert register {reg} (" is the last yank/delete)</li>
 <li><code>✓ ctrl-t</code> — Search: toggle replacement</li>
-<li><code>✓ enter</code> — Search: open the result; in With: open the review</li>
+<li><code>✓ enter</code> — Search: open the hit and set / to its sole positive term; in With: open the review</li>
 <li><code>✓ ctrl-o</code> — Search: collect included matches</li>
 </ul>
 <h2 id="terminal">Terminal</h2>
@@ -316,6 +319,92 @@
 <li><code>✓ enter</code> — in the command-line window: run the cursor's line (Insert too)</li>
 <li><code>✓ ctrl-c :q</code> — in the command-line window: close it</li>
 </ul>
+<h2 id="pending-key-cards">Pending key cards</h2>
+<p>In Normal mode, press the prefix, then a key in its group. <code>Space ?</code> gives the full descriptions.</p>
+<h3 id="space-find"><code>Space</code> — Find</h3>
+<ul>
+<li><code>f</code> — file</li>
+<li><code>b</code> — open buffer</li>
+<li><code>/</code> — text in project</li>
+<li><code>R</code> — find and replace</li>
+<li><code>e</code> — this folder</li>
+<li><code>s</code> — symbol in file</li>
+<li><code>S</code> — symbol in project</li>
+<li><code>j</code> — jump list</li>
+</ul>
+<h3 id="space-code"><code>Space</code> — Code</h3>
+<ul>
+<li><code>a</code> — actions here</li>
+<li><code>k</code> — hover docs</li>
+<li><code>d</code> — diagnostics</li>
+<li><code>m</code> — selections …</li>
+<li><code>u</code> — undo tree</li>
+<li><code>|</code> — pipe to shell</li>
+</ul>
+<h3 id="space-open"><code>Space</code> — Open</h3>
+<ul>
+<li><code>g</code> — git …</li>
+<li><code>t</code> — terminal below</li>
+<li><code>o</code> — remote host</li>
+<li><code>w</code> — window …</li>
+<li><code>?</code> — every key</li>
+</ul>
+<h3 id="g-go-to"><code>g</code> — Go to</h3>
+<ul>
+<li><code>d</code> — definition</li>
+<li><code>D</code> — declaration</li>
+<li><code>y</code> — type</li>
+<li><code>I</code> — implementers</li>
+<li><code>ri</code> — implementations</li>
+<li><code>rr</code> — references</li>
+<li><code>s</code> — source/header</li>
+<li><code>g</code> — top of file</li>
+<li><code>;</code> — older change</li>
+<li><code>,</code> — newer change</li>
+</ul>
+<h3 id="g-move"><code>g</code> — Move</h3>
+<ul>
+<li><code>e</code> — word end back</li>
+<li><code>E</code> — WORD end back</li>
+<li><code>_</code> — last non-blank</li>
+<li><code>0</code> — line start</li>
+<li><code>^</code> — first non-blank</li>
+<li><code>$</code> — line end</li>
+<li><code>j</code> — screen line down</li>
+<li><code>k</code> — screen line up</li>
+</ul>
+<h3 id="g-change"><code>g</code> — Change</h3>
+<ul>
+<li><code>c</code> — comment</li>
+<li><code>J</code> — join as is</li>
+<li><code>u</code> — lowercase</li>
+<li><code>U</code> — uppercase</li>
+<li><code>~</code> — toggle case</li>
+<li><code>?</code> — rot13</li>
+<li><code>p</code> — put, go after</li>
+<li><code>P</code> — before, same</li>
+<li><code>&amp;</code> — repeat last :s</li>
+</ul>
+<h3 id="g-select"><code>g</code> — Select</h3>
+<ul>
+<li><code>v</code> — last visual</li>
+<li><code>n</code> — next match</li>
+<li><code>N</code> — previous match</li>
+<li><code>b</code> — add next match</li>
+<li><code>B</code> — add all matches</li>
+<li><code>i</code> — insert again</li>
+</ul>
+<h3 id="g-more"><code>g</code> — More</h3>
+<ul>
+<li><code>ra</code> — actions</li>
+<li><code>rn</code> — rename</li>
+<li><code>m&lt;a&gt;</code> — set mark</li>
+<li><code>*</code> — word, loose</li>
+<li><code>#</code> — back, loose</li>
+<li><code>t</code> — next tab</li>
+<li><code>T</code> — prior tab</li>
+<li><code>tab</code> — last tab</li>
+</ul>
 <h2 id="command-line-text">Command line: text</h2>
 <ul>
 <li><code>✓ :s/pat/new/[flags]</code> — replace matches, with a live preview (flags g i I c n &amp;)</li>
@@ -339,6 +428,7 @@
 <li><code>✓ :u[ndo]</code> — undo one change</li>
 <li><code>✓ :red[o]</code> — redo one undone change</li>
 <li><code>✓ :k {a}</code> — set mark a on the line (also :mark)</li>
+<li><code>✓ :ju[mps]</code> — open the jump list instead of printing it</li>
 <li><code>✓ :marks</code> — list the marks</li>
 <li><code>✓ :delm[arks][!] {a b c-e}</code> — delete marks (! every lowercase mark)</li>
 <li><code>✓ :reg [names]</code> — list the registers (also :display)</li>
@@ -452,6 +542,7 @@
 <h2 id="deliberate-differences">Deliberate differences</h2>
 <p>Strop behaves differently here on purpose, with the same keys.</p>
 <ul>
+<li><code>:e file</code> — Neovim: with nohidden, refuses to abandon a modified buffer. strop: keeps the modified buffer open, as Space f does; :e without a path still means reload.</li>
 <li><code>y</code> — Neovim: yanks into the unnamed register only. strop: also copies to the system clipboard (not <code>d</code>, <code>c</code>, <code>x</code> or a named register; a yank over 1 MB stays in strop).</li>
 <li><code>gb gB</code> — Neovim: unbound. strop: select the next occurrence of the word or selection, or all of them.</li>
 </ul>
@@ -467,7 +558,7 @@
 </ul>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="cli.html">← The command line</a><a class="pager-next" href="scripting.html">Scripts and bug reports →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.83.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
   </article>
 </div>
 </main>
@@ -478,7 +569,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.83.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
     </nav>
   </div>
 </footer>

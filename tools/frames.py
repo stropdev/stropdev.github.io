@@ -75,64 +75,87 @@ class Scenario:
 FIND = ("<space>f", "sched.h")
 REPLACE = ("<space>R", "total_cents", "<tab>sum_cents")
 JUMPS = ("18G^", ":e src/main.rs<cr>", "10G", ":e src/report.rs<cr>")
+OPEN_MOD = ("18G^", ":e src/main.rs<cr>", "10G", "o", "// note", "<esc>", ":e src/report.rs<cr>")
 COMPLETE = ("18G^olet count = self.en<c-n>",)
 SCENARIOS = [
     Scenario("code", ("18G^",), ("impl Ledger", "self.entries.push(entry);", "18:9"),
-             "", "Rust source for a ledger. The cursor is on self.entries.push(entry) at line 18, column 9."),
-    Scenario("find", FIND, ("files", "sched.h", "kernel/sched/sched.h", "{paths:,}", "A stub"),
-             "<kbd>Space</kbd> <kbd>f</kbd>, then <code>sched.h</code>. This tree has the Linux kernel’s "
-             "{paths:,} file paths, with a two-line stub in place of each file.",
-             "File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed on the right.",
+             "", "Rust source for a ledger. Function names are bold where they are defined, strings are green, and the cursor is on line 18, column 9."),
+    Scenario("find-open", (":e src/main.rs<cr>", ":e src/ledger.rs<cr>", "<space>f"),
+             ("files", "main.rs", "open · last", "alt-v right"),
+             "<kbd>Space</kbd> <kbd>f</kbd> opens the list. Your previous open file is on top, so <kbd>Enter</kbd> takes you back.",
+             "File finder showing open files first, with main.rs marked open and last."),
+    Scenario("find", FIND, ("files", "sched.h", "kernel/sched/sched.h", "897 of", "A stub"),
+             "Type <code>sched.h</code> across the Linux kernel’s {paths:,} file paths (two-line stubs). Whole paths stay visible.",
+             "File finder with sched.h typed. The selected file, kernel/sched/sched.h, is previewed below.",
              "tree", None),
-    Scenario("find-path", FIND + ("<space>include/linux",), ("sched.h include/linux", "include/linux/sched.h", "{paths:,}"),
-             "Add <code>include/linux</code> to narrow the list. <kbd>Enter</kbd> opens the selected file.",
-             "The finder now has include/linux/sched.h selected and shows a preview of that stub.", "tree", None),
-    Scenario("replace", REPLACE[:2], ("Find total_cents", "With", "7 hits", "5 files"),
-             "<kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Seven matches in five files.",
-             "Project search for total_cents, with hits grouped by file and a preview of the first match."),
-    Scenario("replace-with", REPLACE, ("Find total_cents", "With sum_cents", "sum_cents(&self)"),
-             "Press <kbd>Tab</kbd> and type <code>sum_cents</code>. <kbd>Ctrl-X</kbd> leaves one match out.",
-             "Each match has a minus line for total_cents and a plus line for sum_cents."),
-    Scenario("review", REPLACE + ("<cr>",), ("7 matches included", "Enter applies", "+++ b/README.md", "sum_cents"),
+    Scenario("find-split", ("<space>f", "report.rs", "<a-v>", "<esc>"),
+             ("1 src/ledger.rs", "2 src/report.rs", "pub fn render"),
+             "<kbd>Alt-V</kbd> opens the selected file in a vertical split beside the one you are in.",
+             "Two side-by-side Rust splits, with a copper bar marking the active src/report.rs pane."),
+    Scenario("replace", REPLACE[:2], ("Find  total_cents", "With", "7 hits", "5 files"),
+             "<kbd>Space</kbd> <kbd>R</kbd>, then <code>total_cents</code>. Nothing is struck out until With holds text.",
+             "Project search for total_cents across five files, with a preview of the first match."),
+    Scenario("replace-with", REPLACE + ("<c-x>",), ("Find  total_cents", "With  sum_cents", "sum_cents"),
+             "Press <kbd>Tab</kbd> and type <code>sum_cents</code>. Each match is one row; <kbd>Ctrl-X</kbd> leaves one out.",
+             "Each match shows total_cents replaced by sum_cents on one row, with one match excluded."),
+    Scenario("review", REPLACE + ("<cr>",), ("REVIEW", "enter write 5 files", "README.md", "sum_cents"),
              "<kbd>Enter</kbd> in With opens the diff. Press <kbd>Enter</kbd> again to write the files or <kbd>q</kbd> to cancel.",
-             "The replacement review shows the proposed edits, starting with README.md. No files have been written."),
-    Scenario("buffers", JUMPS + ("<space>b",), ("BUFFERS", "src/ledger.rs", "src/main.rs", "src/report.rs"),
-             "<kbd>Space</kbd> <kbd>b</kbd> lists open buffers. <kbd>Enter</kbd> takes you back to the previous one.",
-             "Three open Rust files. The previous buffer, src/main.rs, is selected and previewed."),
-    Scenario("jumps", JUMPS + ("<space>j",), ("JUMPS", "src/main.rs:10", "src/ledger.rs:18"),
-             "<kbd>Space</kbd> <kbd>j</kbd> lists the places you jumped from, down to the line.",
-             "Jump list with the previous position in src/main.rs selected and line 10 marked in the preview."),
-    Scenario("complete", COMPLETE, ("let count = self.en", "word   entry", "word   entries", "ctrl-y"),
+             "The replacement review shows the proposed edits in Git status style. No files have been written."),
+    Scenario("replace-done", REPLACE + ("<cr>", "<cr>"), ("Replaced 7 in 5 files", "space a undo"),
+             "<kbd>Enter</kbd> writes the changes and puts you back in your file, naming where undo is.",
+             "Back in src/ledger.rs with a status message confirming 7 replacements written across 5 files.",
+             "tally-write"),
+    Scenario("buffers", OPEN_MOD + ("<space>b",), ("buffers", "main.rs", "last ●", "ledger.rs", "report.rs"),
+             "<kbd>Space</kbd> <kbd>b</kbd> lists what is open, with line numbers and a dot for unsaved buffers.",
+             "Open buffers list with main.rs marked last and unsaved, previewed at line 11."),
+    Scenario("buffers-close", JUMPS + ("<space>b", "<c-x>"), ("buffers", "closed src/main.rs", "2 open"),
+             "<kbd>Ctrl-X</kbd> closes the selected buffer and keeps the list open. Unsaved work is never dropped.",
+             "Buffers list after closing src/main.rs, staying open on the remaining two files."),
+    Scenario("jumps", JUMPS + ("<space>j",), ("jumps", "1 back", "main.rs:10", "ledger.rs:18"),
+             "<kbd>Space</kbd> <kbd>j</kbd> lists the places you visited, newest first, counted from where you are now.",
+             "Jump list starting one step back at src/main.rs:10, with line 10 previewed below."),
+    Scenario("jumps-next", JUMPS + ("<space>j", "<c-n>"), ("jumps", "2 back", "main.rs:1", "ledger.rs:18"),
+             "Move down the trail and the preview follows; <code>3 back</code> is also <code>3</code> and <kbd>Ctrl-O</kbd>.",
+             "Jump list moved to 2 back at src/main.rs:1, with the preview following."),
+    Scenario("complete", COMPLETE, ("let count = self.en", "entry", "entries", "ctrl-y"),
              "In Insert mode, press <kbd>Ctrl-N</kbd> after <code>en</code> to see words from the buffer.",
              "The completion menu offers entry and entries under the partial word en."),
-    Scenario("complete-next", COMPLETE + ("<tab>",), ("let count = self.entries", "word   entries", "ctrl-y"),
-             "<kbd>Tab</kbd> previews the next word in the line. <kbd>Ctrl-Y</kbd> accepts it.",
-             "The menu now highlights entries and the line previews self.entries."),
+    Scenario("complete-next", COMPLETE + ("<tab>",), ("let count = self.entries", "entries", "ctrl-e back to en"),
+             "<kbd>Tab</kbd> previews the next word in the line. <kbd>Enter</kbd> or <kbd>Ctrl-Y</kbd> accepts it.",
+             "The menu highlights entries and the line previews self.entries."),
     Scenario("git", ("<space>gg",), ("git status", "Staged", "Unstaged", "Untracked"),
              "<kbd>Space</kbd> <kbd>g</kbd> <kbd>g</kbd> opens Git status. <kbd>]c</kbd> moves to the next file.",
              "Git status with one staged file, two unstaged files and an untracked notes.md.", file="README.md"),
     Scenario("git-diff", ("<space>gg", "]c]c="), ("git status", "@@", "is_empty", "src/ledger.rs"),
              "Press <kbd>=</kbd> on a file to open its diff. Old and new line numbers sit beside the patch.",
              "The expanded diff of src/ledger.rs adds an is_empty method and changes a comment.", file="README.md"),
-    Scenario("conflict", ("<space>gg", "s"), ("Conflicts", "src/ledger.rs", "conflict at line 25", "not staged"),
-             "Press <kbd>s</kbd> on an unresolved file. Git status names the first conflict instead of staging it.",
-             "Git status warns of a conflict at line 25 in src/ledger.rs. Pressing s again would stage the markers.",
+    Scenario("conflict", ("<space>gg", "s"), ("Merging amounts into main", "Conflicts", "conflict at line 25", "not staged"),
+             "Press <kbd>s</kbd> on an unresolved file. Git status refuses and names the first conflict line.",
+             "Git status shows the active merge and warns of a conflict at line 25 in src/ledger.rs.",
              "merge", "README.md"),
-    Scenario("markers", ("<space>gg", "<cr>", "25Gzz"), ("<<<<<<< HEAD", "=======", ">>>>>>> amounts"),
-             "<kbd>Enter</kbd> opens the file. Here, <code>25G</code> goes to the line in the warning.",
-             "Git conflict markers around two versions of a comment and the new is_empty method.", "merge", "README.md"),
-    Scenario("keys", ("<space>",), ("PENDING", "file finder", "help buffer"),
-             "Press <kbd>Space</kbd> and wait. The card shows what can follow.",
-             "A list of Space commands over the Rust file, including the file finder, project search and Git."),
-    Scenario("help", ("<space>?",), ("Move  Edit  Visual  Leader", "━ Move", "h j k l"),
-             "<kbd>Space</kbd> <kbd>?</kbd> opens help. Search it with <kbd>/</kbd>.",
-             "Help lists sections at the top and movement keys with their descriptions below.", file="README.md"),
+    Scenario("conflict-actions", ("<space>gg", "<cr>", "25G", "<space>a"), ("Keep ours", "Keep theirs", "Keep both", "ACTIONS"),
+             "<kbd>Space</kbd> <kbd>a</kbd> on a conflict offers keep ours, theirs or both. <kbd>u</kbd> takes it back.",
+             "Actions card over the conflict in src/ledger.rs offering Keep ours, Keep theirs and Keep both.",
+             "merge", "README.md"),
+    Scenario("keys", ("<space>",), ("PENDING", "Find", "Code", "Open", "jump list"),
+             "Press <kbd>Space</kbd> and wait. The card groups the commands that can follow.",
+             "A grouped list of Space commands docked to the bottom row over src/ledger.rs."),
+    Scenario("hunk", ("]c", "<space>gp"), ("space g s stage", "space g X discard", "esc close"),
+             "<kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> shows the current change under its line, with keys to stage or discard.",
+             "An inline Git hunk card under line 25 in src/ledger.rs with stage, discard and close keys."),
+    Scenario("undo", ("18G^", "o", "// note", "<esc>", "o", "// second", "<esc>", "<space>u", "j"),
+             ("undo history", "2 changes", "what restoring #1 changes", "// second"),
+             "<kbd>Space</kbd> <kbd>u</kbd> shows every change with its distance, summary and restore diff.",
+             "Undo history for src/ledger.rs showing two changes and the diff for restoring change #1."),
+    Scenario("folder", ("<space>e", "o", "summary.rs", "<esc>"), ("src/", "ledger.rs", "summary.rs", "FOLDER"),
+             "<kbd>Space</kbd> <kbd>e</kbd> opens the folder as text. Add, rename or delete lines, then <code>:w</code>.",
+             "Directory buffer for src/ with a new summary.rs line and folder key hints on the bottom row."),
     Scenario("search", ("/entries<cr>n",), ("2/7", "18:14", "self.entries.push"),
-             "Search for <code>/entries</code>. The stronger highlight follows the match as you press <kbd>n</kbd>.",
+             "Search for <code>/entries</code>. Every match is marked; the one you are on is filled.",
              "The second of seven matches for entries is highlighted in the push method."),
-    Scenario("hunk", ("]c", "<space>gp"), ("git hunk", "@@", "is_empty"),
-             "<kbd>Space</kbd> <kbd>g</kbd> <kbd>p</kbd> opens the current change in a read-only buffer.",
-             "A Git hunk for src/ledger.rs with the old and new line numbers beside the code."),
+    Scenario("remote", ("<space>o", "devbox"), ("remote host", "Connect to ssh://devbox", "REMOTE"),
+             "<kbd>Space</kbd> <kbd>o</kbd> opens a project on another machine over plain OpenSSH.",
+             "Remote host picker offering Connect to ssh://devbox as the first row."),
 ]
 
 
@@ -271,6 +294,8 @@ class Pane:
                 run(self.tmux + ["send-keys", "-t", "frame"] + (["-l", key] if literal else [key]))
             elif re.fullmatch(r"c-.", name):
                 run(self.tmux + ["send-keys", "-t", "frame", "C-" + name[2]])
+            elif re.fullmatch(r"a-.", name):
+                run(self.tmux + ["send-keys", "-t", "frame", "M-" + name[2]])
             else:
                 raise SystemExit(f"key {token} has no tmux spelling here")
 
@@ -366,7 +391,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             build_tally(work / "merge", merge=True)
         for scene in scenes:
             name = scene.name
-            cwd = work / scene.project
+            if scene.project == "tally-write":
+                # Mutating scenarios get a fresh copy per run (headless + each theme).
+                cwd = work / f"tally-write-{name}-headless"
+                build_tally(cwd)
+            else:
+                cwd = work / scene.project
             want = headless_frame(binary, scene.script, cwd, scene.file, work, name)
             screen = "\n".join(want)
             for expected in scene.expect:
@@ -376,7 +406,12 @@ def main(argv: Optional[List[str]] = None) -> int:
             title = f"strop {version}: {name}"
             files = {}
             for theme, colours in themes.items():
-                svg = capture(binary, cwd, scene, work, want, theme, colours, title, alt)
+                if scene.project == "tally-write":
+                    theme_cwd = work / f"tally-write-{name}-{theme}"
+                    build_tally(theme_cwd)
+                else:
+                    theme_cwd = cwd
+                svg = capture(binary, theme_cwd, scene, work, want, theme, colours, title, alt)
                 out = args.out / "frames" / theme / f"{name}.svg"
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_text(svg, encoding="utf-8")
