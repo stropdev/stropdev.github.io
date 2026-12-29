@@ -6,8 +6,8 @@
 <title>Edit over SSH — strop docs</title>
 <meta name="description" content="Edit files on another machine over SSH. strop uses the ssh already on your machine. Nothing is installed on the host.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.84.0">
-<meta name="strop-describes" content="0.84">
+<meta name="strop-version" content="0.85.0">
+<meta name="strop-describes" content="0.85">
 <meta name="strop-source" content="docs/remote.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,8 +32,8 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html" aria-current="page">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#connecting">Connecting</a></li><li><a href="#saving">Saving</a></li><li><a href="#file-management">File management</a></li><li><a href="#search-git-language-servers-terminal">Search, Git, language servers, terminal</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="remote.html" aria-current="page">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#connecting">Connecting</a></li><li><a href="#saving">Saving</a></li><li><a href="#file-management">File management</a></li><li><a href="#search-git-language-servers-terminal">Search, Git, language servers, terminal</a></li><li><a href="#host-side-mode-on-host">Host-side mode (<code>--on-host</code>)</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -81,9 +81,19 @@ strop &quot;ssh://user@devbox:2222/~/project/src/lib.rs&quot;</code></pre>
 <li><strong><code>:terminal</code></strong> and <strong>Space t</strong> in a remote file or directory open your login shell on the host. Ctrl-C and the window size work, and keys typed before the shell answers are kept. <code>:terminal-local</code> opens a shell on your own machine instead. To work inside a container, open a terminal and run <code>docker exec -it &lt;container&gt; sh</code>.</li>
 </ul>
 <p><code>rg</code>, <code>git</code> and the language server must be installed on the host. Each command runs through your login shell there, so a slow shell startup file slows every search and Git query. csh-family login shells are not supported for commands with special characters.</p>
+<h2 id="host-side-mode-on-host">Host-side mode (<code>--on-host</code>)</h2>
+<p>Pass <strong><code>--on-host</code></strong> to run <code>strop</code> itself on the remote host over your system <code>ssh</code> and paint its binary styled-span frames locally:</p>
+<pre><code class="language-sh">strop --on-host ssh://devbox/~/project/src/lib.rs
+strop --on-host +42 ssh://user@devbox:2222/srv/app/</code></pre>
+<p>The editor, file picker, project search, Git status and language servers all run directly where the code lives; only keystrokes and compact binary frames cross the SSH channel.</p>
+<ul>
+<li><strong>Missing <code>strop</code> on the host.</strong> Before touching your terminal state, strop checks the host platform (<code>uname -sm</code>). Hosts other than <code>Linux x86_64</code> are refused immediately (use <code>strop ssh://…</code> without <code>--on-host</code> for agentless SFTP mode). On <code>Linux x86_64</code>, strop prints the exact version-pinned <code>install.sh</code> command for <code>~/.local/bin</code> and asks <code>Install strop VERSION on HOST? [y/N]</code>, installing only on <code>y</code>.</li>
+<li><strong>Version mismatch or SSH error.</strong> A bridge protocol mismatch prints both version ranges, which side is older, and <code>strop update</code>. Authentication and host-key failures print <code>ssh</code>'s own message without entering raw mode.</li>
+<li><strong>Connection drop.</strong> Dropping the SSH connection ends the remote editor just like closing <code>--ui-stdio</code>: accepted saves finish and unsaved buffers are recovered by draft recovery on the next start.</li>
+</ul>
     </div>
-    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="gui.html">← Windows preview (source only)</a><a class="pager-next" href="cli.html">The command line →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/remote.md"><code>docs/remote.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
+    <nav class="pager" aria-label="Documents"><a class="pager-prev" href="your-terminal.html">← Choosing a terminal</a><a class="pager-next" href="cli.html">The command line →</a></nav>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/remote.md"><code>docs/remote.md</code></a> from the strop repository at <code>v0.85.0-1-ga1e9feda3</code>.</p>
   </article>
 </div>
 </main>
@@ -94,7 +104,7 @@ strop &quot;ssh://user@devbox:2222/~/project/src/lib.rs&quot;</code></pre>
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.85.0</span></a>
     </nav>
   </div>
 </footer>

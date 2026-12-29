@@ -53,7 +53,7 @@ class: home
 <section class="flow shell" aria-labelledby="open-title">
   <div class="flow-head">
     <h2 id="open-title">Everything you have open.</h2>
-    <p><kbd>Space</kbd> <kbd>b</kbd> lists open files, unnamed text and running terminals, each with the line you will land on. A dot means unsaved.</p>
+    <p><kbd>Space</kbd> <kbd>b</kbd> lists open files, unnamed text and command output, each with the line you will land on. A dot means unsaved.</p>
   </div>
   {{strip:Open buffers|buffers buffers-close}}
 </section>
@@ -108,7 +108,7 @@ class: home
   </div>
   <div>
     <h2>Search shell output.</h2>
-    <p>Open a <a href="docs/terminal.html">terminal split</a> with <kbd>Space</kbd> <kbd>t</kbd> and run your tests. Press <kbd>Ctrl-\</kbd> <kbd>Ctrl-N</kbd> to return to Normal mode. Search for a failure with <code>/</code> and yank the line with <code>yy</code>.</p>
+    <p>Run a command with <kbd>Space</kbd> <kbd>!</kbd> (or <code>:!cmd</code>) and read its output in a real buffer. Jump to a failure with <code>gf</code>, press <kbd>R</kbd> to rerun, search with <code>/</code>, or press <kbd>Ctrl-Z</kbd> to suspend to your shell.</p>
   </div>
   <div>
     <h2>Edit the matches together.</h2>

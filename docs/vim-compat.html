@@ -6,8 +6,8 @@
 <title>Every key — strop docs</title>
 <meta name="description" content="Generated from the command table (strop compat). ✓ works today; (soon) is planned. What Neovim binds and strop does not is listed at the end, under Missing and Reassigned. Where strop differs from Neo">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.84.0">
-<meta name="strop-describes" content="0.84">
+<meta name="strop-version" content="0.85.0">
+<meta name="strop-describes" content="0.85">
 <meta name="strop-source" content="docs/vim-compat.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,8 +32,8 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html" aria-current="page">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
-    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#terminal">Terminal</a></li><li><a href="#command-line">Command line</a></li><li><a href="#pending-key-cards">Pending key cards</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li><li><a href="#deliberate-differences">Deliberate differences</a></li><li><a href="#search-patterns">Search patterns</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html" aria-current="page">Every key</a></li><li><a href="scripting.html">Scripts and bug reports</a></li></ol>
+    <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#moving">Moving</a></li><li><a href="#editing">Editing</a></li><li><a href="#insert">Insert</a></li><li><a href="#visual">Visual</a></li><li><a href="#search">Search</a></li><li><a href="#leader-space">Leader (space)</a></li><li><a href="#panes">Panes</a></li><li><a href="#git">Git</a></li><li><a href="#folder">Folder</a></li><li><a href="#pickers">Pickers</a></li><li><a href="#command-line">Command line</a></li><li><a href="#pending-key-cards">Pending key cards</a></li><li><a href="#command-line-text">Command line: text</a></li><li><a href="#command-line-buffers">Command line: buffers</a></li><li><a href="#command-line-files-and-windows">Command line: files and windows</a></li><li><a href="#command-line-tab-pages">Command line: tab pages</a></li><li><a href="#command-line-strop">Command line: strop</a></li><li><a href="#missing">Missing</a></li><li><a href="#reassigned">Reassigned</a></li><li><a href="#deliberate-differences">Deliberate differences</a></li><li><a href="#search-patterns">Search patterns</a></li></ol>
   </aside>
   <article class="doc">
     <p class="eyebrow">Docs</p>
@@ -52,6 +52,7 @@
 <li><code>✓ - +</code> — line up / down, on the first non-blank</li>
 <li><code>✓ ( )</code> — sentence back / forward</li>
 <li><code>✓ [( [{ ]) ]}</code> — the unmatched bracket before / after</li>
+<li><code>✓ ]m [m ]M [M</code> — next / previous function start or end (syntax tree)</li>
 <li><code>✓ ]] [[</code> — help: next / previous section</li>
 <li><code>✓ g_ g0 g^ g$ gj gk</code> — last non-blank; line start, first non-blank, end; line down / up</li>
 <li><code>✓ gn gN</code> — select the next / previous search match (cgn then . changes each)</li>
@@ -96,9 +97,9 @@
 <li><code>✓ ctrl-r</code> — redo</li>
 <li><code>✓ q&lt;a&gt;</code> — record macro into register</li>
 <li><code>✓ @&lt;a&gt;</code> — play macro (count repeats); @: repeats the last : command</li>
-<li><code>✓ d y c &gt; &lt; gU gu g~ g? gc</code> — operators + motion/object: delete, yank, change, indent, case, rot13, comment</li>
+<li><code>✓ d y c &gt; &lt; gU gu g~ g? gc gq</code> — operators + motion/object: delete, yank, change, indent, case, rot13, comment, reflow</li>
 <li><code>✓ !</code> — filter operator + motion/object: opens :{range}! over the lines</li>
-<li><code>✓ dd yy cc</code> — an operator doubled acts on whole lines (&gt;&gt; &lt;&lt; gUU guu g~~ g?? gcc)</li>
+<li><code>✓ dd yy cc</code> — an operator doubled acts on whole lines (&gt;&gt; &lt;&lt; gUU guu g~~ g?? gcc gqq)</li>
 <li><code>✓ D</code> — delete to line end</li>
 <li><code>✓ C</code> — change to line end</li>
 <li><code>✓ Y</code> — yank to line end</li>
@@ -161,6 +162,7 @@
 <li><code>✓ ~ g~</code> — toggle the selection's case</li>
 <li><code>✓ g?</code> — rot13 the selection</li>
 <li><code>✓ gc</code> — toggle comments on the selected lines</li>
+<li><code>✓ gq</code> — reflow the selected lines to textwidth</li>
 <li><code>✓ !</code> — filter the selected lines through a shell command</li>
 <li><code>✓ D X</code> — delete the selected lines</li>
 <li><code>✓ Y</code> — yank the selected lines</li>
@@ -180,6 +182,8 @@
 <li><code>✓ ctrl-c</code> — toggle comments on selected lines</li>
 <li><code>✓ ms&lt;c&gt;</code> — wrap the selection in a pair</li>
 <li><code>✓ gm&lt;a&gt;</code> — set a mark at the cursor, as in Normal</li>
+<li><code>✓ an alt-o</code> — grow selection to enclosing syntax node</li>
+<li><code>✓ in alt-i</code> — shrink selection to prior syntax node</li>
 <li><code>✓ i&lt;a&gt; a&lt;a&gt;</code> — objects select (vi[ works)</li>
 <li><code>✓ space |</code> — pipe the selected lines through shell</li>
 <li><code>✓ space m</code> — selections…</li>
@@ -199,18 +203,19 @@
 </ul>
 <h2 id="leader-space">Leader (space)</h2>
 <ul>
+<li><code>✓ space =</code> — format buffer via language server</li>
+<li><code>✓ space !</code> — run shell command (:!)</li>
 <li><code>✓ space |</code> — pipe line/selection through shell (:! runs)</li>
 <li><code>✓ space e</code> — this file's folder, cursor on the file</li>
 <li><code>✓ space f</code> — file finder</li>
 <li><code>✓ space o</code> — open remote destination</li>
-<li><code>✓ space t</code> — terminal in a split below (TERMINAL mode)</li>
 <li><code>✓ space b</code> — buffers (MRU)</li>
 <li><code>✓ space /</code> — Search the project (or return to it)</li>
 <li><code>✓ space R</code> — Search with replacement</li>
 <li><code>✓ space ?</code> — help buffer</li>
 <li><code>✓ space d</code> — diagnostics picker</li>
 <li><code>✓ space k</code> — hover docs</li>
-<li><code>✓ space a</code> — actions here (fixes and code; in a folder: search, terminal, copy path)</li>
+<li><code>✓ space a</code> — actions here (fixes and code; in a folder: search, copy path)</li>
 <li><code>✓ space s</code> — document symbols picker</li>
 <li><code>✓ space S</code> — workspace symbols picker</li>
 <li><code>✓ space j</code> — jumplist picker</li>
@@ -231,6 +236,7 @@
 <li><code>✓ g tab</code> — the tab page used before this one</li>
 <li><code>✓ ctrl-w T</code> — window: move this pane to a new tab page</li>
 <li><code>✓ ctrl-l</code> — redraw: full repaint when the terminal desyncs</li>
+<li><code>✓ ctrl-z</code> — suspend strop to the parent shell (fg resumes)</li>
 </ul>
 <h2 id="git">Git</h2>
 <ul>
@@ -281,15 +287,6 @@
 <li><code>✓ enter</code> — Search: open the hit and set / to its sole positive term; in With: open the review</li>
 <li><code>✓ ctrl-o</code> — Search: collect included matches</li>
 </ul>
-<h2 id="terminal">Terminal</h2>
-<ul>
-<li><code>✓ space t</code> — terminal in a split below (TERMINAL mode)</li>
-<li><code>✓ :terminal [cmd] :term</code> — new shell (or cmd) in this pane; space t opens one in a split below</li>
-<li><code>✓ ctrl-\ ctrl-n</code> — TERMINAL → NORMAL: a live buffer that follows output while the cursor is on the last line; k stops, G resumes</li>
-<li><code>✓ i I a A</code> — NORMAL → TERMINAL at the child's cursor; every key goes to the child, Esc and ctrl-w included</li>
-<li><code>✓ :q :bd!</code> — :q hides a running terminal (space b returns), :bd! stops it; :qa refuses while terminals run, :qa! stops them</li>
-<li><code>✓ :r !cmd</code> — insert a command's output below the cursor</li>
-</ul>
 <h2 id="command-line">Command line</h2>
 <ul>
 <li><code>✓ :</code> — the command line (from Visual it opens with '&lt;,'&gt;)</li>
@@ -318,6 +315,7 @@
 <li><code>✓ q: q/ q?</code> — the command-line window: the : (or / ?) history as a buffer, the line being typed last</li>
 <li><code>✓ enter</code> — in the command-line window: run the cursor's line (Insert too)</li>
 <li><code>✓ ctrl-c :q</code> — in the command-line window: close it</li>
+<li><code>✓ :r !cmd</code> — insert a command's output below the cursor</li>
 </ul>
 <h2 id="pending-key-cards">Pending key cards</h2>
 <p>In Normal mode, press the prefix, then a key in its group. <code>Space ?</code> gives the full descriptions.</p>
@@ -340,14 +338,15 @@
 <li><code>m</code> — selections …</li>
 <li><code>u</code> — undo tree</li>
 <li><code>|</code> — pipe to shell</li>
+<li><code>=</code> — format buffer</li>
 </ul>
 <h3 id="space-open"><code>Space</code> — Open</h3>
 <ul>
 <li><code>g</code> — git …</li>
-<li><code>t</code> — terminal below</li>
 <li><code>o</code> — remote host</li>
 <li><code>w</code> — window …</li>
 <li><code>?</code> — every key</li>
+<li><code>!</code> — shell command</li>
 </ul>
 <h3 id="g-go-to"><code>g</code> — Go to</h3>
 <ul>
@@ -384,6 +383,7 @@
 <li><code>p</code> — put, go after</li>
 <li><code>P</code> — before, same</li>
 <li><code>&amp;</code> — repeat last :s</li>
+<li><code>q</code> — reflow</li>
 </ul>
 <h3 id="g-select"><code>g</code> — Select</h3>
 <ul>
@@ -462,10 +462,12 @@
 <li><code>✓ :sp[lit] [file]</code> — split below</li>
 <li><code>✓ :vs[plit] [file]</code> — split to the right</li>
 <li><code>✓ :cd [dir|-]</code> — change the project root (- goes back)</li>
-<li><code>✓ :pw[d]</code> — show the project root (Files, Search, terminals)</li>
+<li><code>✓ :pw[d]</code> — show the project root (Files, Search)</li>
 <li><code>✓ :se[t] {ro|noro|mouse=a|mouse=}</code> — make this buffer readonly or writable; turn the mouse on or off</li>
 <li><code>✓ :h[elp] [topic]</code> — the help buffer (this text; / searches it)</li>
 <li><code>✓ :mes[sages]</code> — the last 50 echo-row messages</li>
+<li><code>✓ :sus[pend] / :st[op]</code> — suspend strop to the parent shell (fg resumes) (also :stop)</li>
+<li><code>✓ :det[ach]</code> — detach from a session server, leaving the editor running</li>
 </ul>
 <h2 id="command-line-tab-pages">Command line: tab pages</h2>
 <ul>
@@ -481,14 +483,12 @@
 </ul>
 <h2 id="command-line-strop">Command line: strop</h2>
 <ul>
-<li><code>✓ :ter[minal] [cmd]</code> — an interactive shell in the selected namespace</li>
-<li><code>✓ :terminal-local [cmd]</code> — a local shell, even from an SSH context</li>
 <li><code>✓ :theme [name]</code> — choose a built-in interface palette</li>
 <li><code>✓ :filter [text]</code> — narrow the folder to matching names; alone it clears</li>
 <li><code>✓ :remote [root|home|connect|disconnect|clear|list]</code> — choose a remote destination, or manage connections</li>
 <li><code>✓ :trust</code> — authorize the pending endpoint or project command</li>
 <li><code>✓ :explain</code> — why: workspaces, LSP readiness/failures, effective config</li>
-<li><code>✓ :format</code> — format the buffer through the language server</li>
+<li><code>✓ :format</code> — format the buffer through a configured formatter or language server</li>
 <li><code>✓ :rename {new}</code> — rename the symbol under the cursor</li>
 <li><code>✓ :cope[n]</code> — show the collection, on its current hit (the quickfix list) (also :cwindow)</li>
 <li><code>✓ :cn[ext]</code> — next hit of the collection</li>
@@ -506,22 +506,22 @@
 <li>Normal: <code>zfj</code> <code>zo</code> <code>zc</code> <code>za</code> <code>zR</code> <code>zM</code> <code>zj</code> <code>zk</code> <code>zd</code> — folds</li>
 <li>Normal: <code>U</code> — undo every change on the line</li>
 <li>Normal: <code>==</code> <code>=j</code> <code>=ip</code> — the reindent operator</li>
-<li>Normal: <code>gqq</code> <code>gqip</code> <code>gwip</code> — reflow text to the text width</li>
+<li>Normal: <code>gwip</code> — reflow text keeping the cursor position (<code>gq</code> reflows)</li>
 <li>Normal: <code>dis</code> <code>das</code> — the sentence text objects</li>
 <li>Normal: <code>ga</code> <code>g8</code> — show the character under the cursor as a code</li>
 <li>Normal: <code>gx</code> <code>gf</code> <code>gF</code> — open the URL or file name under the cursor</li>
 <li>Normal: <code>gR</code> — virtual replace mode</li>
 <li>Normal: <code>K</code> — look the word under the cursor up (hover is <code>space k</code>)</li>
-<li>Normal: <code>][</code> <code>[]</code> <code>]m</code> <code>[m</code> — section-end and method motions</li>
+<li>Normal: <code>][</code> <code>[]</code> — section-end motions</li>
 <li>Normal: <code>z=</code> <code>zg</code> <code>]s</code> <code>[s</code> — spelling</li>
 <li>Normal: <code>gM</code> <code>go</code> — middle of the line, byte offset</li>
 <li>Normal: <code>zh</code> <code>zl</code> <code>zH</code> <code>zL</code> <code>ze</code> <code>zs</code> — horizontal scrolling</li>
 <li>Normal: <code>do</code> <code>dp</code> — diff mode</li>
 <li>Normal: <code>ctrl-w x</code> <code>ctrl-w r</code> <code>ctrl-w H</code> <code>ctrl-w J</code> <code>ctrl-w K</code> <code>ctrl-w L</code> <code>ctrl-w +</code> <code>ctrl-w -</code> <code>ctrl-w _</code> <code>ctrl-w |</code> — move, rotate and resize windows (panes are always equal)</li>
-<li>Visual: <code>=</code> <code>gq</code> <code>gw</code> <code>zf</code> — reindent, reflow and fold the selection</li>
+<li>Visual: <code>=</code> <code>gw</code> <code>zf</code> — reindent, reflow-in-place and fold the selection</li>
 <li>Insert: <code>ctrl-v</code> <code>ctrl-k</code> <code>ctrl-a</code> — insert a literal key, a digraph, the last inserted text</li>
 <li>Ex: <code>:fold</code> <code>:mksession</code> <code>:digraphs</code> — folds, session files, digraphs</li>
-<li>Ex: <code>:set wrap</code> <code>:set nowrap</code> <code>:set number</code> <code>:set tabstop=4</code> — soft wrap and every <code>:set</code> option except <code>ro</code> and <code>mouse</code>; long lines scroll sideways</li>
+<li>Ex: <code>:set number</code> <code>:set tabstop=4</code> — <code>:set</code> options except <code>ro</code>, <code>mouse</code>, <code>wrap</code>, <code>linebreak</code>, <code>breakindent</code>, <code>textwidth</code></li>
 <li>Ex: <code>:map</code> <code>:nmap</code> <code>:noremap</code> <code>:nnoremap</code> <code>:unmap</code> — key remapping; the keys are fixed</li>
 <li>Ex: <code>:tabs</code> <code>:tabdo</code> <code>:tabfind</code> <code>:tcd</code> — list tab pages, run a command in each, find into one, a directory per tab page</li>
 </ul>
@@ -558,7 +558,7 @@
 </ul>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="cli.html">← The command line</a><a class="pager-next" href="scripting.html">Scripts and bug reports →</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/vim-compat.md"><code>docs/vim-compat.md</code></a> from the strop repository at <code>v0.85.0-1-ga1e9feda3</code>.</p>
   </article>
 </div>
 </main>
@@ -569,7 +569,7 @@
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.85.0</span></a>
     </nav>
   </div>
 </footer>

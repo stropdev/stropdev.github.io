@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: replace</title>
+<title id="t">strop 0.85.0: replace</title>
 <desc id="d">Project search for total_cents across five files, with a preview of the first match.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#1a2019"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#ece9dc" xml:space="preserve">
@@ -8,6 +8,9 @@
 <text x="700.80" y="25.30" textLength="134.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">7 hits · 5 files</text>
 <text x="20.40" y="42.80" textLength="159.60" lengthAdjust="spacingAndGlyphs">❯ Find  total_cents</text>
 <text x="180.00" y="42.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#e29a52">▏</text>
+<text x="751.20" y="42.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">Aa</text>
+<text x="784.80" y="42.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">.*</text>
+<text x="818.40" y="42.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">\b</text>
 <text x="20.40" y="60.30" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">❯ With</text>
 <text x="12.00" y="77.80" textLength="840.00" lengthAdjust="spacingAndGlyphs" fill="#37402f">────────────────────────────────────────────────────────────────────────────────────────────────────</text>
 <rect x="96.00" y="82.00" width="756.00" height="17.5" fill="#232b21"/>
@@ -78,7 +81,9 @@
 <text x="12.00" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#37402f">─</text>
 <text x="28.80" y="305.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">README.md</text>
 <text x="104.40" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">:8</text>
-<text x="129.60" y="305.30" textLength="722.40" lengthAdjust="spacingAndGlyphs" fill="#37402f">──────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="129.60" y="305.30" textLength="621.60" lengthAdjust="spacingAndGlyphs" fill="#37402f">──────────────────────────────────────────────────────────────────────────</text>
+<text x="759.60" y="305.30" textLength="67.20" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">10 lines</text>
+<text x="835.20" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#37402f">──</text>
 <text x="37.20" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">4</text>
 <text x="37.20" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">5</text>
 <text x="96.00" y="340.30" textLength="252.00" lengthAdjust="spacingAndGlyphs" fill="#b4cf86">2026-03-02  groceries   -42.10</text>
@@ -109,5 +114,5 @@
 <text x="222.00" y="532.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" font-weight="bold">^c</text>
 <text x="247.20" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">close</text>
 <text x="314.40" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">esc</text>
-<text x="348.00" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">keys</text>
+<text x="348.00" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">close</text>
 </g></svg>

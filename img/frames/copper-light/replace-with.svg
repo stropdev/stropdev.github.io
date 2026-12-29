@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: replace-with</title>
+<title id="t">strop 0.85.0: replace-with</title>
 <desc id="d">Each match shows total_cents replaced by sum_cents on one row, with one match excluded.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#f7f4ed"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#1d2320" xml:space="preserve">
@@ -8,16 +8,21 @@
 <text x="591.60" y="25.30" textLength="243.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">6 hits · 4 files · 1 left out</text>
 <text x="20.40" y="42.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">❯ Find</text>
 <text x="87.60" y="42.80" textLength="92.40" lengthAdjust="spacingAndGlyphs">total_cents</text>
+<text x="751.20" y="42.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">Aa</text>
+<text x="784.80" y="42.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">.*</text>
+<text x="818.40" y="42.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">\b</text>
 <text x="20.40" y="60.30" textLength="142.80" lengthAdjust="spacingAndGlyphs">❯ With  sum_cents</text>
-<text x="163.20" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▏</text>
+<text x="163.20" y="60.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▏</text>
 <text x="12.00" y="77.80" textLength="840.00" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">────────────────────────────────────────────────────────────────────────────────────────────────────</text>
 <rect x="96.00" y="82.00" width="756.00" height="17.5" fill="#efebe1"/>
 <text x="20.40" y="95.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">README.md</text>
 <text x="826.80" y="95.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">1</text>
 <rect x="12.00" y="99.50" width="831.60" height="17.5" fill="#e2ddd1"/>
 <rect x="843.60" y="99.50" width="8.40" height="17.5" fill="#efebe1"/>
-<text x="12.00" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▌</text>
-<text x="54.00" y="112.80" textLength="646.80" lengthAdjust="spacingAndGlyphs" fill="#4e5448">8  Amounts are kept as whole cents; `total_cents` never goes through a float.</text>
+<text x="12.00" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▌</text>
+<text x="20.40" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448" font-weight="bold">×</text>
+<text x="54.00" y="112.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#7e7a71">8</text>
+<text x="79.20" y="112.80" textLength="621.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">Amounts are kept as whole cents; `total_cents` never goes through a float.</text>
 <text x="768.00" y="112.80" textLength="67.20" lengthAdjust="spacingAndGlyphs" fill="#4e5448" font-style="italic">left out</text>
 <rect x="129.60" y="117.00" width="722.40" height="17.5" fill="#efebe1"/>
 <text x="20.40" y="130.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">src/</text>
@@ -99,7 +104,9 @@
 <text x="12.00" y="305.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">─</text>
 <text x="28.80" y="305.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">README.md</text>
 <text x="104.40" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#424943">:8</text>
-<text x="129.60" y="305.30" textLength="722.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">──────────────────────────────────────────────────────────────────────────────────────</text>
+<text x="129.60" y="305.30" textLength="621.60" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">──────────────────────────────────────────────────────────────────────────</text>
+<text x="759.60" y="305.30" textLength="67.20" lengthAdjust="spacingAndGlyphs" fill="#4e5448">10 lines</text>
+<text x="835.20" y="305.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">──</text>
 <text x="37.20" y="322.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">4</text>
 <text x="37.20" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">5</text>
 <text x="96.00" y="340.30" textLength="252.00" lengthAdjust="spacingAndGlyphs" fill="#3d5626">2026-03-02  groceries   -42.10</text>
@@ -108,7 +115,7 @@
 <text x="37.20" y="375.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">7</text>
 <rect x="12.00" y="379.50" width="672.00" height="17.5" fill="#e2ddd1"/>
 <rect x="684.00" y="379.50" width="168.00" height="17.5" fill="#efebe1"/>
-<text x="12.00" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▌</text>
+<text x="12.00" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▌</text>
 <text x="37.20" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">8</text>
 <text x="62.40" y="392.80" textLength="268.80" lengthAdjust="spacingAndGlyphs">Amounts are kept as whole cents;</text>
 <text x="339.60" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#424943">`</text>
@@ -134,5 +141,5 @@
 <text x="549.60" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">ctrl-d</text>
 <text x="608.40" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">file</text>
 <text x="667.20" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">esc</text>
-<text x="700.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">keys</text>
+<text x="700.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">close</text>
 </g></svg>

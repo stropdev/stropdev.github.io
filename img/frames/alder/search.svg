@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: search</title>
+<title id="t">strop 0.85.0: search</title>
 <desc id="d">The second of seven matches for entries is highlighted in the push method.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#1a2019"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#ece9dc" xml:space="preserve">
@@ -208,8 +208,7 @@
 <text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#c9cbba" font-weight="bold">NORMAL</text>
 <text x="104.40" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">src/</text>
 <text x="138.00" y="532.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">ledger.rs</text>
-<text x="230.40" y="532.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">impl Ledger</text>
-<text x="331.20" y="532.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#5f6856">›</text>
+<text x="230.40" y="532.80" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">impl Ledger ›</text>
 <text x="348.00" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">push</text>
 <text x="700.80" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#c9cbba">2/7</text>
 <text x="742.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">main*</text>

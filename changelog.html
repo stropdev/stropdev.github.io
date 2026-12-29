@@ -6,8 +6,8 @@
 <title>What changed — strop</title>
 <meta name="description" content="What changed in strop, release by release.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.84.0">
-<meta name="strop-describes" content="0.84">
+<meta name="strop-version" content="0.85.0">
+<meta name="strop-describes" content="0.85">
 <meta name="strop-source" content="CHANGELOG.md">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,8 +34,35 @@
   <h1>What changed</h1>
   <p class="lede">The last 3 releases, newest first. Tarballs and checksums are on <a href="https://github.com/stropdev/strop/releases">GitHub releases</a>.</p>
   <div class="prose">
-<h2 id="release-0-84-0-2026-12-27">0.84.0 — 2026-12-27</h2>
+<h2 id="release-0-85-0-2026-12-29">0.85.0 — 2026-12-29</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>AST text objects, function motions, and syntax expand/shrink</strong> (<a href="https://github.com/stropdev/strop/issues/351">#351</a>). Operate on <code>if</code>/<code>af</code> (function), <code>ic</code>/<code>ac</code> (class/type), <code>ia</code>/<code>aa</code> (comma-aware argument), and <code>i/</code>/<code>a/</code> (comment) with live preview matching execution; jump across functions with <code>]m</code>/<code>[m</code>/<code>]M</code>/<code>[M</code>; and expand or shrink Visual selections up and down the syntax tree with <code>an</code>/<code>Alt-o</code> and <code>in</code>/<code>Alt-i</code>.</li>
+<li><strong>Soft line wrap and display-line motions</strong> (<a href="https://github.com/stropdev/strop/issues/1183">#1183</a>). Enable <code>:set wrap</code>, <code>:set linebreak</code>, and <code>:set breakindent</code> (or configure them in <code>config.toml</code>) to wrap long lines cleanly without repeating gutter numbers on wrapped continuation rows, and move by screen row with <code>gj</code>, <code>gk</code>, <code>g0</code>, <code>g^</code>, and <code>g$</code>.</li>
+<li><strong>Prose and comment reflow</strong> (<a href="https://github.com/stropdev/strop/issues/1184">#1184</a>). Format paragraphs, comments, and Markdown lists with <code>gq{motion}</code>, <code>gqq</code>, and Visual <code>gq</code>, configured by <code>:set textwidth=N</code> or per-language <code>textwidth</code> in <code>languages.toml</code>, applied as a single undo step and verified against Neovim.</li>
+<li><strong>Unified multi-file review buffer (<code>ExcerptSet</code>)</strong> (<a href="https://github.com/stropdev/strop/issues/1180">#1180</a>, <a href="https://github.com/stropdev/strop/issues/1194">#1194</a>, <a href="https://github.com/stropdev/strop/issues/74">#74</a>, <a href="https://github.com/stropdev/strop/issues/85">#85</a>). Review edits across multiple files inside one real editable buffer with <code>[x]</code>/<code>[ ]</code> skip toggles, protected seam headers, <code>EXCERPT</code> bottom chrome, pre-applied previews matching <code>:w</code>, atomic revision-checked writes, single-step cross-file cohort undo, and LSP <code>workspace/applyEdit</code> routing.</li>
+<li><strong>Declarative key remapping in <code>config.toml</code></strong> (<a href="https://github.com/stropdev/strop/issues/80">#80</a>). Define recursion-free <code>noremap</code> bindings under <code>[keys.normal]</code>, <code>[keys.visual]</code>, and <code>[keys.insert]</code> (including multi-key insert chords with a 150 ms timeout), reflected automatically in key cards and <code>Space ?</code>.</li>
+<li><strong>External formatters in <code>languages.toml</code></strong> (<a href="https://github.com/stropdev/strop/issues/1106">#1106</a>, <a href="https://github.com/stropdev/strop/issues/1109">#1109</a>). Configure per-language <code>[language.LANG] formatter = { command, args }</code> with <code>{file}</code> expansion, <code>:trust</code> gating, a shared 3-second formatting deadline, minimal changed-line application, and non-blocking <code>auto_format</code> on <code>:w</code>.</li>
+<li><strong>Wasm tree-sitter grammar host</strong> (<a href="https://github.com/stropdev/strop/issues/1182">#1182</a>). Load custom <code>:trust</code>-approved <code>.wasm</code> tree-sitter grammars from <code>languages.toml</code> inside a pure-Rust static-musl <code>wasmi</code> sandbox with zero host/WASI I/O, a 16 MiB linear memory cap, and deterministic fuel limits.</li>
+<li><strong>Interactive session attach, <code>:detach</code>, <code>--on-host</code>, and <code>strop ctl</code></strong> (<a href="https://github.com/stropdev/strop/issues/1095">#1095</a>, <a href="https://github.com/stropdev/strop/issues/1100">#1100</a>, <a href="https://github.com/stropdev/strop/issues/1101">#1101</a>, <a href="https://github.com/stropdev/strop/issues/1179">#1179</a>). Detach live sessions with <code>:detach</code> and reattach interactively in any terminal via <code>strop session attach NAME</code>; edit directly on a remote Linux host with <code>strop --on-host ssh://[user@]host[:port]/path</code>; and script running sessions over a <code>0700</code>/<code>0600</code> UNIX socket with <code>strop ctl open|collect|reload|status</code> (plus <code>STROP_SOCKET</code> exported into <code>:!cmd</code>).</li>
+<li><strong>Process suspend (<code>Ctrl-Z</code>)</strong> (<a href="https://github.com/stropdev/strop/issues/1172">#1172</a>). Suspend strop cleanly to your shell with <code>Ctrl-Z</code> and resume with <code>fg</code>, restoring terminal modes and repainting on <code>SIGCONT</code>.</li>
+</ul>
 <h3 id="changed">Changed</h3>
+<ul>
+<li><strong>Visual Polish v2</strong> (<a href="https://github.com/stropdev/strop/issues/1188">#1188</a>–<a href="https://github.com/stropdev/strop/issues/1193">#1193</a>). - <strong>Palette contrast</strong>: zero-debt WCAG contrast sweep across Copper, Copper Light, Alder, and Carbide, plus softer <code>›</code> scope separators. - <strong>Find File &amp; Buffers</strong>: unified 2-row tonal header with <code>files</code> / <code>open</code> scope toggle (<code>Tab</code>), raised prompt well, adaptive folder column, bold+underline fuzzy match highlights, preview line counts, and single-<code>Esc</code> close. - <strong>Search &amp; Replace</strong>: right-aligned <code>Aa</code> <code>.*</code> <code>\b</code> mode chips, column-1 <code>×</code> skip gutter with strikethrough on excluded hits, live paired <code>-</code>/<code>+</code> diff preview, and inline <code>old→new</code> preview during <code>:%s///gc</code>. - <strong>Cards, Which-Key &amp; narrow modelines</strong>: clearer key-vs-description contrast in Which-Key (advertising <code>Space !</code> and <code>Space =</code>), direct single-key <code>s</code>/<code>u</code>/<code>X</code>/<code>]c</code>/<code>[c</code> on under-line Hunk cards, top hairlines on Hover/Completion cards, unified <code>▎</code> inline diagnostic bars, and preserved <code>… › innermost</code> scope at 48 columns. - <strong>Shell output &amp; Unix filters</strong>: structured <code>[Shell Output]</code> header rule with command, exit badge, and elapsed time; clickable/navigable <code>path:line[:col]</code> links for <code>gf</code>; <code>SHELL</code> bottom row with <code>R</code> rerun; and live <code>bg.preview</code> wash over target lines during ranged <code>:&#x27;&lt;,&#x27;&gt;!cmd</code> and <code>!&lt;motion&gt;cmd</code> filters.</li>
+<li><strong>Synchronous incremental tree-sitter under 2 MiB</strong> (<a href="https://github.com/stropdev/strop/issues/1181">#1181</a>, <a href="https://github.com/stropdev/strop/issues/1004">#1004</a>). Buffers smaller than 2 MiB re-parse synchronously during edits, undo, and redo so syntax highlighting and structural indentation never lag behind typing; multi-codepoint IME commits undo and redo cleanly as single steps.</li>
+<li><strong>Protocol 3 binary bridge framing</strong> (<a href="https://github.com/stropdev/strop/issues/1097">#1097</a>, <a href="https://github.com/stropdev/strop/issues/1098">#1098</a>, <a href="https://github.com/stropdev/strop/issues/1099">#1099</a>, <a href="https://github.com/stropdev/strop/issues/1178">#1178</a>). Replaced JSON-lines stop-and-wait bridge frames with a pure-Rust little-endian binary styled-span codec, per-frame deduplicated style tables, blank RLE runs, byte-budgeted windowed frames (<code>FRAME_CAP = 8</code>, <code>BYTE_BUDGET = 32 KiB</code>), and write-only OSC 52 capability negotiation.</li>
+<li><strong>TUI-first workspace &amp; architecture</strong> (<a href="https://github.com/stropdev/strop/issues/500">#500</a>, <a href="https://github.com/stropdev/strop/issues/501">#501</a>, <a href="https://github.com/stropdev/strop/issues/1171">#1171</a>, <a href="https://github.com/stropdev/strop/issues/1172">#1172</a>, <a href="https://github.com/stropdev/strop/issues/1176">#1176</a>, <a href="https://github.com/stropdev/strop/issues/1177">#1177</a>). Retired <code>strop-gui</code>, Zig/libghostty embedded terminals, and 11 redundant crates into a 14-crate workspace with 13 compiler-checked pure (<code>effects = []</code>) crates (<code>strop-engine</code>, <code>strop-lsp</code>, and <code>strop-picker</code> are now effect-free), <code>World</code> + 8 isolated feature reducers, and <code>#![deny(unreachable_pub)]</code> workspace-wide.</li>
+<li><strong>Verified foundation &amp; Tauten v2.1.0</strong> (<a href="https://github.com/stropdev/strop/issues/510">#510</a>–<a href="https://github.com/stropdev/strop/issues/514">#514</a>, <a href="https://github.com/stropdev/strop/issues/1029">#1029</a>, <a href="https://github.com/stropdev/strop/issues/1143">#1143</a>–<a href="https://github.com/stropdev/strop/issues/1145">#1145</a>, <a href="https://github.com/stropdev/strop/issues/1185">#1185</a>–<a href="https://github.com/stropdev/strop/issues/1187">#1187</a>, <a href="https://github.com/stropdev/strop/issues/1196">#1196</a>, <a href="https://github.com/stropdev/strop/issues/1197">#1197</a>). Moved cursor remapping, the edit spine, the undo history tree, position-mapping rules, grammar span lowering, ticket scheduling/admission, and bridge protocol machines into <code>strop-kernel</code> with 100 calibrated Lean 4 claims (<code>Tauten.Calibrate</code>), added deterministic stateful reducer fuzzing, stated-bound exhaustive checks with planted-fault negatives, 25 Loom thread-seam campaigns, and upgraded to <code>tauten v2.1.0</code> with selective <code>allowed_deps</code>, compiler-native <code>[structure]</code> budgets, and locked workspace effects.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>Ring-0 invariant bypasses</strong> (<a href="https://github.com/stropdev/strop/issues/1145">#1145</a>). Enforced <code>POS-10</code> disjointness on every <code>SelectionSet</code> mutation and deserialization, routed scrolling through saturating kernel viewport helpers, and eliminated overflow paths in <code>cohortguard</code>.</li>
+<li><strong>Lost wake-up races in picker flow control and source worker</strong> (<a href="https://github.com/stropdev/strop/issues/1029">#1029</a>). Fixed <code>Flow::release</code> (<code>Permit::drop</code>) notifying waiting producers without holding <code>Flow::waiting</code>, and fixed <code>SourceWorker::with_stall_timeout</code>'s watchdog-spawn error path storing <code>closing</code> without locking <code>state</code>.</li>
+<li><strong>Engine hygiene</strong> (<a href="https://github.com/stropdev/strop/issues/1146">#1146</a>). Eliminated double validation/sorting in <code>commit_batch</code> via <code>AdmittedBatch</code>, aligned <code>StaleRevision</code> errors across <code>commit_snapshot</code> and <code>travel</code>, and split over-ceiling source files under 750 production SLOC.</li>
+</ul>
+<h2 id="release-0-84-0-2026-12-27">0.84.0 — 2026-12-27</h2>
+<h3 id="changed-2">Changed</h3>
 <ul>
 <li><strong>Undo tree and revision timestamps</strong> (<a href="https://github.com/stropdev/strop/issues/1049">#1049</a>, <a href="https://github.com/stropdev/strop/issues/1067">#1067</a>). Each edit stores when it was committed from the action's tick (keeping old sessions compatible). <code>Space u</code> renders readable distance (<code>here</code>, <code>1 undo</code>, <code>side branch</code>), relative age, edit summary, line number, a live diff preview of restoring the selected revision, and the <code>UNDO</code> bottom row.</li>
 <li><strong>Hunk preview card</strong> (<a href="https://github.com/stropdev/strop/issues/1057">#1057</a>). <code>Space g p</code> previews the hunk under the cursor line with <code>unstaged</code>/<code>staged · hunk N of M</code>, inline diff rows, <code>Space g s</code> stage / <code>Space g X</code> discard / <code>Space g u</code> unstage / <code>Enter</code> full view, and <code>Esc</code> or cursor movement to close. Discarding shows <code>hunk discarded</code> with <code>u brings it back</code>.</li>
@@ -60,14 +87,14 @@
 <li><strong>File picker and lists</strong> (<a href="https://github.com/stropdev/strop/issues/1039">#1039</a>). <code>Space f</code> puts the previous open file first and shows the preview below the list under 130 columns. Lists without previews fit above the bottom row. <code>Alt-V</code> opens a location in a split to the right, <code>Alt-S</code> below. <code>Ctrl-C</code> closes a list in one step.</li>
 <li><strong>The bottom row</strong> (<a href="https://github.com/stropdev/strop/issues/1038">#1038</a>) shows the file before the branch and scope, and the line and column instead of a percentage. Visual mode counts selected lines. Lists, completion menus and other active surfaces put their available keys on that row. Only a failed language server shows <code>LSP!</code>; use <code>:explain</code> to check why a server did not start.</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed-2">Fixed</h3>
 <ul>
 <li><strong>Message rows</strong> (<a href="https://github.com/stropdev/strop/issues/1046">#1046</a>) no longer inherit highlighting from the text underneath. Action hints use only the room left after the message.</li>
 <li><strong>Scrollbar</strong> (<a href="https://github.com/stropdev/strop/issues/1117">#1117</a>). Git marks now sit beside the scrollbar instead of cutting gaps in it or hiding it entirely in long files.</li>
 <li><strong>Git hunks</strong> (<a href="https://github.com/stropdev/strop/issues/1058">#1058</a>). Preview, stage, discard and unstage work on the first press after a save. If the gutter is still computing the diff, the command waits for its result without blocking input. Pressing another key cancels the waiting command.</li>
 </ul>
 <h2 id="release-0-83-0-2026-12-26">0.83.0 — 2026-12-26</h2>
-<h3 id="added">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li><strong>Four themes</strong> (<a href="https://github.com/stropdev/strop/issues/1035">#1035</a>, <a href="https://github.com/stropdev/strop/issues/453">#453</a>). Copper is the default. Try <code>:theme copper-light</code> for light paper, <code>:theme alder</code> for green or <code>:theme carbide</code> for a cooler dark background. Comments and syntax text keep at least 4.5:1 contrast even in a selection. A config naming a retired palette starts in Copper or Copper Light and reports which one.</li>
 </ul>
@@ -76,11 +103,11 @@
 <li><strong>Sessions that outlive the window</strong> (<a href="https://github.com/stropdev/strop/issues/405">#405</a>). <code>strop session serve NAME [FILE]</code> starts an editor with no window, <code>strop session attach NAME</code> attaches to it over stdin and stdout, <code>strop session list</code> shows names, process ids and whether one is attached, and <code>strop session stop NAME</code> quits as <code>:qa</code> would (<code>--force</code> quits anyway). With <code>session = &quot;name&quot;</code> in <code>gui.toml</code> the window attaches instead of starting its own editor, and closing it only detaches: buffers, undo history, registers, language servers and terminals are still there when the next window attaches. A second window takes the session over and the first says so.</li>
 <li><strong>The mouse in the editor</strong> (<a href="https://github.com/stropdev/strop/issues/360">#360</a>): a click on a tab label switches tabs, a click on a pane title focuses the pane, a click on a picker row selects it and a double click answers it, and the wheel over a picker moves the selection or scrolls its preview. A double click on a row in a folder, git status, log or help buffer is Enter. Alt-click plants a cursor at the pointer or removes the one there, and Ctrl-click places the cursor and runs <code>gd</code>.</li>
 </ul>
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 <ul>
 <li><strong>The accent marks your place</strong> (<a href="https://github.com/stropdev/strop/issues/1036">#1036</a>). Normal has no fill and the position is bold accent text. A stronger fill follows the current search match as you press <code>n</code> or <code>N</code>. List matches are bold, cards have no frame, and a half-width bar shows how much of the file is visible.</li>
 </ul>
-<h3 id="fixed-2">Fixed</h3>
+<h3 id="fixed-3">Fixed</h3>
 <ul>
 <li><strong>Saving and quitting</strong> (<a href="https://github.com/stropdev/strop/issues/1085">#1085</a>): <code>:wq</code> now closes an unchanged file even if the file watcher sees the save before the editor gets its receipt.</li>
 <li><strong>Git status</strong> (<a href="https://github.com/stropdev/strop/issues/1053">#1053</a>) warns before staging an unmerged file that still contains conflict markers. Press <code>s</code> again on that file to stage them deliberately. Staging a section, Visual selection or all files (<code>S</code>) skips those files. <code>cc</code> refuses to start a commit until every conflict is resolved and staged.</li>
@@ -96,36 +123,8 @@
 <li><strong>Recordings:</strong> tape semantics move to version 51 for the new behaviour and painted cells. Buffer switches restore the last selection and scroll in each pane (<a href="https://github.com/stropdev/strop/issues/1052">#1052</a>), and a recorded letter with Caps Lock on now types its other case (<a href="https://github.com/stropdev/strop/issues/433">#433</a>). Tapes recorded with 0.82.0 are refused; record them again. <code>Request</code> gained two variants, <code>Close</code> and <code>Open</code>.</li>
 <li><strong>Service crates</strong> (<a href="https://github.com/stropdev/strop/issues/532">#532</a>). The engine now reaches the terminal and Git through their service interfaces. <code>strop-server</code> connects them to <code>strop-terminal-io</code> and <code>strop-git-io</code>. <code>strop-core</code>, <code>strop-trace</code> and their I/O crates join <code>strop-terminal</code> on the clean list (<a href="https://github.com/stropdev/strop/issues/972">#972</a>).</li>
 </ul>
-<h2 id="release-0-82-0-2026-12-14">0.82.0 — 2026-12-14</h2>
-<h3 id="changed-3">Changed</h3>
-<ul>
-<li><strong>Copper is the new default.</strong> For the same palette on warm paper, use <code>:theme copper-light</code>. Both draw on <a href="https://alderlinux.dev/">Alder Linux</a> and Sanzo Wada’s <em>A Dictionary of Color Combinations</em>. All seven earlier themes are still available. To keep the previous default, set <code>theme = &quot;hone&quot;</code> in <code>~/.config/strop/config.toml</code>.</li>
-<li><code>Ctrl-d</code> and <code>Ctrl-u</code> scroll the window as in Vim. The scrollbar now sits behind Git marks rather than hiding them.</li>
-<li><strong>Threadline</strong> links the current line number and status position and traces the block around the cursor. <strong>Hunk rail</strong> puts old and new line numbers beside an expanded Git patch. <strong>Paired ink</strong> highlights just the match and its replacement in <code>Space R</code> and joins the selected pair with a bracket.</li>
-<li><strong>Recordings:</strong> replay and export read trace schema 3 only. Tape semantics are now version 42; older semantics are refused. Record a new tape with this version before replaying it.</li>
-</ul>
-<h3 id="fixed-3">Fixed</h3>
-<ul>
-<li>Repeating a Visual edit with <code>.</code> no longer leaves a selection anchor that later edits can strand inside a UTF-8 character. <code>gv</code> and <code>gi</code> track lines added or removed above their positions.</li>
-<li>Pasting text with bare carriage returns inserts line breaks. Frontend pastes now obey the paste size limit too.</li>
-<li>Renaming a file no longer stalls subsequent language-server notifications behind <code>workspace/didRenameFiles</code>.</li>
-<li>A normal save checks the original bytes as well as file metadata, so a change on disk with an unchanged modification time is not silently overwritten. Writing a collection no longer reports its own write as an external change.</li>
-</ul>
-<h3 id="removed">Removed</h3>
-<ul>
-<li><strong>Configuration:</strong> <code>strop config</code> now lists six settings: <code>theme</code>, <code>mouse</code>, <code>auto_format</code>, <code>tab_size</code>, <code>indent_style</code> and <code>completion.auto_popup</code>. Remove <code>indent_detect</code>, <code>indent_guides</code>, <code>search_show_hidden</code>, <code>search_respect_ignore</code>, <code>cursor_fade</code>, <code>completion.enabled</code> and <code>[language.*]</code> from older configurations. The editor no longer reads <code>.strop/workspace.toml</code>.</li>
-<li><strong>Keys and commands:</strong> use <code>%</code>, <code>vi</code> and <code>va</code> instead of <code>mm</code>, <code>mi</code> and <code>ma</code>; <code>ms</code>, <code>mr</code> and <code>md</code> stay. Use <code>gb</code>, <code>gB</code> and the selections menu instead of <code>Q</code>, <code>Space c</code>, <code>Space C</code>, <code>:select-next</code> and <code>:select-all</code>. Use <code>Space s</code> and <code>Space j</code> for <code>:symbols</code> and <code>:jumps</code>.</li>
-<li><strong>Windows and clipboard:</strong> <code>Space w</code> keeps the numbered windows only. Use <code>Ctrl-w</code>, <code>:vs</code>, <code>:sp</code> and <code>:q</code> for window operations, <code>:terminal</code> for <code>Space T</code>, and <code>&quot;+y</code>, <code>&quot;+p</code>, <code>&quot;+P</code> for <code>Space y</code>, <code>Space p</code>, <code>Space P</code>. Use <code>:view</code> instead of <code>:set ro</code>.</li>
-<li><strong>Command line:</strong> replace <code>strop help</code> with <code>strop --help</code>, <code>strop remote</code> with <code>strop ssh://…</code>, and <code>--log-file</code> with <code>--log=PATH</code>.</li>
-</ul>
-<h3 id="bridge-and-build-2">Bridge and build</h3>
-<ul>
-<li><strong>Typed facts on the bridge</strong> (<a href="https://github.com/stropdev/strop/issues/533">#533</a>). A frame can carry the document title with its unsaved marker, the theme's base, text and accent colours, and whether the mouse is captured, each only when the window said it can use it, and only when it changed. The window sets its title from the first. A frame that fails the window's checks now ends the session with a <code>Bye(Failed)</code> that names the reason.</li>
-<li><strong>Bridge protocol 2</strong> (<code>strop --ui-stdio</code> and the window). <code>Hello</code> carries the range of protocols a side speaks and the capabilities it can use; both sides run one <code>negotiate</code> and use the highest common protocol, so a later update on one side of WSL no longer locks the other out when the ranges still meet. When they do not, each side names both ranges and versions, says which one is older and how to update it. A session now ends with a typed <code>Bye</code> (<code>Quit</code>, <code>Detached</code>, <code>Mismatch</code>, <code>Failed</code>) and the window decides by its kind, never by its wording. A window or editor of protocol 1 is refused (<a href="https://github.com/stropdev/strop/issues/523">#523</a>, <a href="https://github.com/stropdev/strop/issues/444">#444</a>).</li>
-<li><strong>The release build traps on integer overflow</strong> (<code>overflow-checks = true</code>), so the shipped binary and the tested one have the same arithmetic: an underflow ends the editor with a panic instead of wrapping silently. Measured cost on the budgeted benchmarks: a few percent, inside their margins (<a href="https://github.com/stropdev/strop/issues/474">#474</a>).</li>
-</ul>
   </div>
-  <p class="more"><a href="changelog-all.html">All 119 releases →</a></p>
+  <p class="more"><a href="changelog-all.html">All 120 releases →</a></p>
 </div>
 </main>
 <footer class="foot">
@@ -135,7 +134,7 @@
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.85.0</span></a>
     </nav>
   </div>
 </footer>

@@ -51,21 +51,21 @@ html[data-palette="carbide"] { --p1: #ffb74a; --p2: #f4f2ec; --p3: #2f4a6e; --p4
 /* The editor uses slightly stronger steps between planes than the website. */
 :root[data-palette="copper"] {
   color-scheme: dark;
-  --bg-base: #201e1c; --bg-surface: #2a2826; --bg-raised: #35322f; --bg-selection: #32434a;
-  --fg-text: #efebe3; --fg-secondary: #d0cabf; --fg-muted: #968f85; --fg-faint: #625d57;
+  --bg-base: #201e1c; --bg-surface: #2a2826; --bg-raised: #35322f; --bg-selection: #2f4149;
+  --fg-text: #efebe3; --fg-secondary: #d0cabf; --fg-muted: #968f85; --fg-faint: #777169;
   --accent: #e8985f; --on-accent: #1f130b;
 }
 :root[data-palette="copper-light"] {
   color-scheme: light;
   --bg-base: #f7f4ed; --bg-surface: #efebe1; --bg-raised: #e2ddd1; --bg-selection: #e3c993;
-  --fg-text: #1d2320; --fg-secondary: #424943; --fg-muted: #4e5448; --fg-faint: #a39f96;
-  --accent: #9a4a1e; --on-accent: #ffffff;
+  --fg-text: #1d2320; --fg-secondary: #424943; --fg-muted: #4e5448; --fg-faint: #7e7a71;
+  --accent: #8d3f16; --on-accent: #ffffff;
 }
 /* ALDER — dark green, from plate 268. */
 :root[data-palette="alder"] {
   color-scheme: dark;
   --bg-base: #1a2019; --bg-surface: #232b21; --bg-raised: #2f382c; --bg-selection: #34423b;
-  --fg-text: #ece9dc; --fg-secondary: #c9cbba; --fg-muted: #b2b6a3; --fg-faint: #5f6856;
+  --fg-text: #ece9dc; --fg-secondary: #c9cbba; --fg-muted: #b2b6a3; --fg-faint: #798270;
   --accent: #e29a52; --on-accent: #1c1206;
 }
 /* CARBIDE — high-contrast dark. */

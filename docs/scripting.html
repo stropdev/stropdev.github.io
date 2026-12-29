@@ -6,8 +6,8 @@
 <title>Scripts and bug reports — strop docs</title>
 <meta name="description" content="Run strop without a screen from a script of keys, and record a session to attach to a bug report.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.84.0">
-<meta name="strop-describes" content="0.84">
+<meta name="strop-version" content="0.85.0">
+<meta name="strop-describes" content="0.85">
 <meta name="strop-source" content="docs/scripting.md">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +32,7 @@
 <div class="shell doc-layout">
   <aside class="doc-side">
     <p class="side-title"><a href="./">All docs</a></p>
-    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="terminal.html">Terminals</a></li><li><a href="gui.html">Windows preview (source only)</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html" aria-current="page">Scripts and bug reports</a></li></ol>
+    <p class="side-title">Find and change</p><ol class="side-docs"><li><a href="search.html">Find files, search and replace</a></li><li><a href="filesystem.html">Create, rename, move and delete files</a></li></ol><p class="side-title">Git</p><ol class="side-docs"><li><a href="git.html">Git</a></li></ol><p class="side-title">Editing and code</p><ol class="side-docs"><li><a href="editor.html">Indentation, themes, completion and language servers</a></li></ol><p class="side-title">Terminals and other machines</p><ol class="side-docs"><li><a href="your-terminal.html">Choosing a terminal</a></li><li><a href="remote.html">Edit over SSH</a></li></ol><p class="side-title">Reference</p><ol class="side-docs"><li><a href="cli.html">The command line</a></li><li><a href="vim-compat.html">Every key</a></li><li><a href="scripting.html" aria-current="page">Scripts and bug reports</a></li></ol>
     <p class='side-title side-toc-title'>On this page</p><ol class='side-toc'><li><a href="#running-a-script">Running a script</a></li><li><a href="#the-observation">The observation</a></li><li><a href="#acceptance-scripts">Acceptance scripts</a></li><li><a href="#reporting-a-bug">Reporting a bug</a></li></ol>
   </aside>
   <article class="doc">
@@ -114,7 +114,7 @@ strop replay --script issue-full.jsonl &gt; replay.keys</code></pre>
 <p>A recording stops at 512 MiB or 100,000 events, and a single event is limited to 256 KiB. The editor keeps running; the log is marked incomplete and <code>strop replay</code> refuses it. <code>strop export</code> keeps only what kind of event happened and in what order. It has no text, paths or keys, so it is safe to share, and it cannot be replayed.</p>
     </div>
     <nav class="pager" aria-label="Documents"><a class="pager-prev" href="vim-compat.html">← Every key</a></nav>
-    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/scripting.md"><code>docs/scripting.md</code></a> from the strop repository at <code>v0.84.0</code>.</p>
+    <p class="provenance">This page is <a href="https://github.com/stropdev/strop/blob/main/docs/scripting.md"><code>docs/scripting.md</code></a> from the strop repository at <code>v0.85.0-1-ga1e9feda3</code>.</p>
   </article>
 </div>
 </main>
@@ -125,7 +125,7 @@ strop replay --script issue-full.jsonl &gt; replay.keys</code></pre>
       <a href="../start.html">First ten minutes</a>
       <a href="../engineering.html">Engineering</a>
       <a href="../#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.85.0</span></a>
     </nav>
   </div>
 </footer>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: jumps</title>
+<title id="t">strop 0.85.0: jumps</title>
 <desc id="d">Jump list starting one step back at src/main.rs:10, with line 10 previewed below.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#201e1c"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#efebe3" xml:space="preserve">
@@ -43,7 +43,9 @@
 <text x="28.80" y="182.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">src/</text>
 <text x="62.40" y="182.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" font-weight="bold">main.rs</text>
 <text x="121.20" y="182.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">:10</text>
-<text x="154.80" y="182.80" textLength="697.20" lengthAdjust="spacingAndGlyphs" fill="#403d39">───────────────────────────────────────────────────────────────────────────────────</text>
+<text x="154.80" y="182.80" textLength="596.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">───────────────────────────────────────────────────────────────────────</text>
+<text x="759.60" y="182.80" textLength="67.20" lengthAdjust="spacingAndGlyphs" fill="#968f85">23 lines</text>
+<text x="835.20" y="182.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#403d39">──</text>
 <text x="37.20" y="200.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#968f85">4</text>
 <rect x="121.20" y="204.50" width="730.80" height="17.5" fill="#2a2826"/>
 <text x="37.20" y="217.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#968f85">5</text>
@@ -195,5 +197,5 @@
 <text x="684.00" y="532.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" font-weight="bold">^c</text>
 <text x="709.20" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#968f85">close</text>
 <text x="776.40" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">esc</text>
-<text x="810.00" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#968f85">keys</text>
+<text x="810.00" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#968f85">close</text>
 </g></svg>

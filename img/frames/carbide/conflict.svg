@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: conflict</title>
+<title id="t">strop 0.85.0: conflict</title>
 <desc id="d">Git status shows the active merge and warns of a conflict at line 25 in src/ledger.rs.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#0b0c0f"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#f4f2ec" xml:space="preserve">

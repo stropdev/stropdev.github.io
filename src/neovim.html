@@ -42,7 +42,7 @@ class: guide
     <h2 id="differs">What differs</h2>
     <ul>
       <li><strong>No configuration language and no plugins.</strong> There is no <code>init.lua</code>, no Vimscript and no plugin manager. What plugins usually add is in the binary. <code>strop config</code> prints the handful of settings there are.</li>
-      <li><strong><code>Space</code> is the leader, and its keys are fixed.</strong> <code>Space f</code> finds files, <code>Space /</code> searches, <code>Space g</code> is git. <code>Space ?</code> lists them all. You cannot remap keys yet.</li>
+      <li><strong><code>Space</code> is the leader, and keys can be remapped declaratively.</strong> <code>Space f</code> finds files, <code>Space /</code> searches, <code>Space g</code> is git, and <code>Space ?</code> lists them all. Add recursion-free <code>noremap</code> bindings under <code>[keys.normal]</code>, <code>[keys.visual]</code> and <code>[keys.insert]</code> in <code>config.toml</code>.</li>
       <li><strong>Search and substitute are smart-case.</strong> <code>/edge</code> finds <code>Edge</code>; a capital letter makes case count. Use <code>\c</code> or <code>\C</code> to override it. A back-reference such as <code>\1</code> works in the replacement for <code>:s</code>, not in the <a href="docs/vim-compat.html#search-patterns">search pattern</a>.</li>
       <li><strong>A plain yank also copies.</strong> In terminals that support OSC 52, <code>y</code> with no register copies up to 1 MB to the system clipboard. Deletes, changes and yanks into named registers leave it alone.</li>
       <li><strong>Multiple selections.</strong> Use <code>gb</code> to add the next occurrence of a word or selection and <code>gB</code> to select all occurrences.</li>
@@ -57,7 +57,7 @@ class: guide
     <h2 id="missing">What is missing</h2>
     <p>These Neovim keys do nothing in strop. An operator on the list (<code>=</code>, <code>gq</code>, <code>gw</code>, <code>zf</code>) still takes its motion and then says it is not supported, so the motion's keys never run as commands by accident.</p>
     {{compat_missing}}
-    <p>There are no autocommands, folds, spell checking, digraphs or diff mode. Releases are for Linux and WSL on x86_64. The <a href="{{gui_doc}}">Windows window</a> is a preview you build yourself; the editor still runs inside WSL.</p>
+    <p>There are no autocommands, folds, spell checking, digraphs or diff mode. Releases ship the terminal editor for Linux and WSL on x86_64.</p>
     <p class="provenance">The section list and the lists of missing and reassigned keys on this page are generated from <a href="docs/vim-compat.html"><code>docs/vim-compat.md</code></a> at <code>{{describe}}</code>, which the binary prints with <code>strop compat</code>.</p>
   </div>
 </article>

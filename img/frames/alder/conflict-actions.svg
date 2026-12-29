@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: conflict-actions</title>
+<title id="t">strop 0.85.0: conflict-actions</title>
 <desc id="d">Actions card over the conflict in src/ledger.rs offering Keep ours, Keep theirs and Keep both.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#1a2019"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#ece9dc" xml:space="preserve">
@@ -188,5 +188,5 @@
 <text x="297.60" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">ctrl-c</text>
 <text x="356.40" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">close</text>
 <text x="423.60" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">esc</text>
-<text x="457.20" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">keys</text>
+<text x="457.20" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b2b6a3">close</text>
 </g></svg>

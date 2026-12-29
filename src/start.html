@@ -41,7 +41,7 @@ strop</code></pre>
 
     <h2 id="find"><span class="step">03</span> Find a file</h2>
     <p>Press <kbd>Space</kbd> <kbd>f</kbd> and type part of the name. A match in the file name beats a match in a directory name, and several words must all match, so <code>core.c sched</code> finds <code>kernel/sched/core.c</code>. <kbd>Enter</kbd> opens the selected file.</p>
-    <p>With nothing typed, the list starts with your other open files, then open terminals and unnamed buffers, then the files you open most in this project. <kbd>Space</kbd> <kbd>b</kbd> shows only what is open, and <kbd>Ctrl-^</kbd> flips to the previous file.</p>
+    <p>With nothing typed, the list starts with your other open files, then command output and unnamed buffers, then the files you open most in this project. <kbd>Space</kbd> <kbd>b</kbd> shows only what is open, and <kbd>Ctrl-^</kbd> flips to the previous file.</p>
 
     <h2 id="edit"><span class="step">04</span> Edit</h2>
     <p>Press <kbd>i</kbd> to insert text, then <kbd>Esc</kbd> to return to Normal mode. Try <kbd>.</kbd> to repeat the change, <kbd>u</kbd> to undo it and <kbd>Ctrl-R</kbd> to redo it. Type <code>:w</code> and press <kbd>Enter</kbd> to save.</p>
@@ -87,8 +87,8 @@ strop</code></pre>
     <p><kbd>Space</kbd> <kbd>g</kbd> <kbd>b</kbd> switches branch, <kbd>Space</kbd> <kbd>g</kbd> <kbd>B</kbd> shows blame in the gutter, and <kbd>Space</kbd> <kbd>g</kbd> <kbd>l</kbd> opens the log.</p>
 
     <h2 id="terminal"><span class="step">10</span> Run a command</h2>
-    <p><kbd>Space</kbd> <kbd>t</kbd> opens a shell in a split below. Try <code>git status</code> to check your work. Press <kbd>Ctrl-\</kbd> <kbd>Ctrl-N</kbd> to return to Normal mode, where you can search and yank from the output.</p>
-    <p>Press <kbd>i</kbd> to type into the shell again. In Normal mode, <code>:q</code> hides a running <a href="docs/terminal.html">terminal</a> and <kbd>Space</kbd> <kbd>b</kbd> lets you find it again.</p>
+    <p><kbd>Space</kbd> <kbd>!</kbd> (or <code>:!git status</code>) runs a shell command and opens its output in a real buffer, where you can search with <code>/</code>, yank lines, jump to <code>path:line</code> locations with <code>gf</code>, and rerun with <kbd>R</kbd>.</p>
+    <p>Press <kbd>q</kbd> to close the output buffer, or <kbd>Ctrl-Z</kbd> to suspend strop to your own shell and <code>fg</code> to come back.</p>
 
     <h2 id="next">Next steps</h2>
     <ul>

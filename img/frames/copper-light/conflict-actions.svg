@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: conflict-actions</title>
+<title id="t">strop 0.85.0: conflict-actions</title>
 <desc id="d">Actions card over the conflict in src/ledger.rs offering Keep ours, Keep theirs and Keep both.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#f7f4ed"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#1d2320" xml:space="preserve">
@@ -159,19 +159,19 @@
 <text x="28.80" y="427.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#aaaba2">24</text>
 <rect x="62.40" y="432.00" width="781.20" height="17.5" fill="#e4eae5"/>
 <text x="12.00" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#99ad9e" font-weight="bold">▎</text>
-<text x="28.80" y="445.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#cca78f">25</text>
+<text x="28.80" y="445.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#c6a28b">25</text>
 <text x="62.40" y="445.30" textLength="100.80" lengthAdjust="spacingAndGlyphs" fill="#b2a587" font-weight="bold">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</text>
 <text x="188.40" y="445.30" textLength="84.00" lengthAdjust="spacingAndGlyphs" fill="#aaaba2">ours: main</text>
 <rect x="12.00" y="449.50" width="840.00" height="17.5" fill="#efebe1"/>
 <text x="12.00" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">─</text>
 <text x="28.80" y="462.80" textLength="126.00" lengthAdjust="spacingAndGlyphs" font-weight="bold">conflict 1 of 1</text>
 <text x="171.60" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs">❯</text>
-<text x="188.40" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▏</text>
+<text x="188.40" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▏</text>
 <text x="205.20" y="462.80" textLength="613.20" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">─────────────────────────────────────────────────────────────────────────</text>
 <text x="826.80" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">3</text>
 <rect x="12.00" y="467.00" width="831.60" height="17.5" fill="#e2ddd1"/>
 <rect x="843.60" y="467.00" width="8.40" height="17.5" fill="#efebe1"/>
-<text x="12.00" y="480.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▌</text>
+<text x="12.00" y="480.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▌</text>
 <text x="28.80" y="480.30" textLength="75.60" lengthAdjust="spacingAndGlyphs">Keep ours</text>
 <text x="154.80" y="480.30" textLength="159.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">the lines from main</text>
 <text x="28.80" y="497.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#424943">Keep theirs</text>
@@ -188,5 +188,5 @@
 <text x="297.60" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">ctrl-c</text>
 <text x="356.40" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">close</text>
 <text x="423.60" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">esc</text>
-<text x="457.20" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">keys</text>
+<text x="457.20" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">close</text>
 </g></svg>

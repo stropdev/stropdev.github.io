@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: keys</title>
+<title id="t">strop 0.85.0: keys</title>
 <desc id="d">A grouped list of Space commands docked to the bottom row over src/ledger.rs.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#201e1c"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#efebe3" xml:space="preserve">
@@ -145,50 +145,52 @@
 <text x="600.00" y="375.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#968f85">Open</text>
 <rect x="37.20" y="379.50" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">f</text>
-<text x="54.00" y="392.80" textLength="33.60" lengthAdjust="spacingAndGlyphs">file</text>
+<text x="54.00" y="392.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">file</text>
 <text x="314.40" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">a</text>
-<text x="339.60" y="392.80" textLength="100.80" lengthAdjust="spacingAndGlyphs">actions here</text>
+<text x="339.60" y="392.80" textLength="100.80" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">actions here</text>
 <text x="600.00" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">g</text>
-<text x="625.20" y="392.80" textLength="42.00" lengthAdjust="spacingAndGlyphs">git …</text>
+<text x="625.20" y="392.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">git …</text>
 <rect x="37.20" y="397.00" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="410.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">b</text>
-<text x="54.00" y="410.30" textLength="92.40" lengthAdjust="spacingAndGlyphs">open buffer</text>
+<text x="54.00" y="410.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">open buffer</text>
 <text x="314.40" y="410.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">k</text>
-<text x="339.60" y="410.30" textLength="84.00" lengthAdjust="spacingAndGlyphs">hover docs</text>
-<text x="600.00" y="410.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">t</text>
-<text x="625.20" y="410.30" textLength="117.60" lengthAdjust="spacingAndGlyphs">terminal below</text>
+<text x="339.60" y="410.30" textLength="84.00" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">hover docs</text>
+<text x="600.00" y="410.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">o</text>
+<text x="625.20" y="410.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">remote host</text>
 <rect x="37.20" y="414.50" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="427.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">/</text>
-<text x="54.00" y="427.80" textLength="126.00" lengthAdjust="spacingAndGlyphs">text in project</text>
+<text x="54.00" y="427.80" textLength="126.00" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">text in project</text>
 <text x="314.40" y="427.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">d</text>
-<text x="339.60" y="427.80" textLength="92.40" lengthAdjust="spacingAndGlyphs">diagnostics</text>
-<text x="600.00" y="427.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">o</text>
-<text x="625.20" y="427.80" textLength="92.40" lengthAdjust="spacingAndGlyphs">remote host</text>
+<text x="339.60" y="427.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">diagnostics</text>
+<text x="600.00" y="427.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">w</text>
+<text x="625.20" y="427.80" textLength="67.20" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">window …</text>
 <rect x="37.20" y="432.00" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">R</text>
-<text x="54.00" y="445.30" textLength="134.40" lengthAdjust="spacingAndGlyphs">find and replace</text>
+<text x="54.00" y="445.30" textLength="134.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">find and replace</text>
 <text x="314.40" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">m</text>
-<text x="339.60" y="445.30" textLength="100.80" lengthAdjust="spacingAndGlyphs">selections …</text>
-<text x="600.00" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">w</text>
-<text x="625.20" y="445.30" textLength="67.20" lengthAdjust="spacingAndGlyphs">window …</text>
+<text x="339.60" y="445.30" textLength="100.80" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">selections …</text>
+<text x="600.00" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">?</text>
+<text x="625.20" y="445.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">every key</text>
 <rect x="37.20" y="449.50" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">e</text>
-<text x="54.00" y="462.80" textLength="92.40" lengthAdjust="spacingAndGlyphs">this folder</text>
+<text x="54.00" y="462.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">this folder</text>
 <text x="314.40" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">u</text>
-<text x="339.60" y="462.80" textLength="75.60" lengthAdjust="spacingAndGlyphs">undo tree</text>
-<text x="600.00" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">?</text>
-<text x="625.20" y="462.80" textLength="75.60" lengthAdjust="spacingAndGlyphs">every key</text>
+<text x="339.60" y="462.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">undo tree</text>
+<text x="600.00" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">!</text>
+<text x="625.20" y="462.80" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">shell command</text>
 <rect x="37.20" y="467.00" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="480.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">s</text>
-<text x="54.00" y="480.30" textLength="117.60" lengthAdjust="spacingAndGlyphs">symbol in file</text>
+<text x="54.00" y="480.30" textLength="117.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">symbol in file</text>
 <text x="314.40" y="480.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">|</text>
-<text x="339.60" y="480.30" textLength="109.20" lengthAdjust="spacingAndGlyphs">pipe to shell</text>
+<text x="339.60" y="480.30" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">pipe to shell</text>
 <rect x="37.20" y="484.50" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="497.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">S</text>
-<text x="54.00" y="497.80" textLength="142.80" lengthAdjust="spacingAndGlyphs">symbol in project</text>
+<text x="54.00" y="497.80" textLength="142.80" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">symbol in project</text>
+<text x="314.40" y="497.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">=</text>
+<text x="339.60" y="497.80" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">format buffer</text>
 <rect x="37.20" y="502.00" width="814.80" height="17.5" fill="#2a2826"/>
 <text x="28.80" y="515.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">j</text>
-<text x="54.00" y="515.30" textLength="75.60" lengthAdjust="spacingAndGlyphs">jump list</text>
+<text x="54.00" y="515.30" textLength="75.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">jump list</text>
 <rect x="12.00" y="519.50" width="84.00" height="17.5" fill="#eeb480"/>
 <rect x="96.00" y="519.50" width="756.00" height="17.5" fill="#2a2826"/>
 <text x="20.40" y="532.80" textLength="58.80" lengthAdjust="spacingAndGlyphs" fill="#1f130b" font-weight="bold">PENDING</text>

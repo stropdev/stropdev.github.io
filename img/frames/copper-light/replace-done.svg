@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: replace-done</title>
+<title id="t">strop 0.85.0: replace-done</title>
 <desc id="d">Back in src/ledger.rs with a status message confirming 7 replacements written across 5 files.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#f7f4ed"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#1d2320" xml:space="preserve">
 <rect x="12.00" y="12.00" width="8.40" height="17.5" fill="#f1ede4"/>
-<rect x="20.40" y="12.00" width="33.60" height="17.5" fill="#9a4a1e"/>
+<rect x="20.40" y="12.00" width="33.60" height="17.5" fill="#8d3f16"/>
 <rect x="54.00" y="12.00" width="789.60" height="17.5" fill="#f1ede4"/>
 <text x="37.20" y="25.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#ffffff" font-weight="bold">1</text>
 <text x="62.40" y="25.30" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#064f6e">use</text>
@@ -203,5 +203,5 @@
 <text x="104.40" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">src/</text>
 <text x="138.00" y="532.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">ledger.rs</text>
 <text x="742.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">main*</text>
-<text x="810.00" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e" font-weight="bold">1:1</text>
+<text x="810.00" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#8d3f16" font-weight="bold">1:1</text>
 </g></svg>

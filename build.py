@@ -45,7 +45,7 @@ sys.path.insert(0, str(SITE / "tools"))
 from md import Document, Markdown, convert, slugify  # noqa: E402
 
 REPO_URL = "https://github.com/stropdev/strop"
-SITE_DESCRIBES = (0, 84)
+SITE_DESCRIBES = (0, 85)
 RECENT_RELEASES = 3
 
 # The docs index, by what the reader wants to do. Each entry is
@@ -69,8 +69,6 @@ DOC_GROUPS: List[Tuple[str, List[Tuple[str, str, str]]]] = [
     ]),
     ("Terminals and other machines", [
         ("your-terminal", "Choosing a terminal", "What your terminal needs to display strop and send keys correctly."),
-        ("terminal", "Terminals", "A shell in a split whose output you can search and yank from."),
-        ("gui", "Windows preview (source only)", "The release ships the terminal editor for WSL. The native window must be built from source."),
         ("remote", "Edit over SSH", "Open files and directories on another machine with plain OpenSSH."),
     ]),
     ("Reference", [
@@ -591,7 +589,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         "palettes": palettes_html(),
         "light_theme": "copper-light",
         "terminal_doc": "docs/your-terminal.html",
-        "gui_doc": "docs/gui.html",
         **compat_slots(repo),
     }
     written = vendor(repo) + build_docs(repo, facts) + build_changelog(repo, facts)

@@ -6,8 +6,8 @@
 <title>strop — A terminal editor, finely honed.</title>
 <meta name="description" content="strop is a modal editor for the terminal with Vim’s keys, project search and replace, Git, language server support and SSH editing. One static binary for Linux and WSL on x86_64.">
 <meta name="color-scheme" content="dark light">
-<meta name="strop-version" content="0.84.0">
-<meta name="strop-describes" content="0.84">
+<meta name="strop-version" content="0.85.0">
+<meta name="strop-describes" content="0.85">
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="./assets/fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
@@ -49,7 +49,7 @@
   <div class="shell plates" id="palette">
     <div>
       <h2>Four themes, one rule.</h2>
-      <p>The accent marks where you are and nothing else. These screens were captured in strop 0.84.0.<span class="js-only"> Pick a theme to change the page and every screen.</span> In the editor, type <code>:theme</code> to switch between Copper, Copper Light, Alder and Carbide.</p>
+      <p>The accent marks where you are and nothing else. These screens were captured in strop 0.85.0.<span class="js-only"> Pick a theme to change the page and every screen.</span> In the editor, type <code>:theme</code> to switch between Copper, Copper Light, Alder and Carbide.</p>
       <p>The first three themes start from four-colour plates in Sanzo Wada’s <cite>A Dictionary of Color Combinations</cite>.</p>
     </div>
     <div class="plate-row js-only" role="group" aria-label="Theme for this page">
@@ -90,7 +90,7 @@
 <section class="flow shell" aria-labelledby="open-title">
   <div class="flow-head">
     <h2 id="open-title">Everything you have open.</h2>
-    <p><kbd>Space</kbd> <kbd>b</kbd> lists open files, unnamed text and running terminals, each with the line you will land on. A dot means unsaved.</p>
+    <p><kbd>Space</kbd> <kbd>b</kbd> lists open files, unnamed text and command output, each with the line you will land on. A dot means unsaved.</p>
   </div>
   <div class="strip" data-strip role="region" aria-label="Open buffers, 2 screens" tabindex="0">
     <figure><picture><source media="(prefers-color-scheme: light)" srcset="img/frames/copper-light/buffers.svg"><img src="img/frames/copper/buffers.svg" data-screen="buffers" width="864" height="549" alt="Open buffers list with main.rs marked last and unsaved, previewed at line 11." loading="lazy"></picture><figcaption><kbd>Space</kbd> <kbd>b</kbd> lists what is open, with line numbers and a dot for unsaved buffers.</figcaption></figure>
@@ -160,7 +160,7 @@
   </div>
   <div>
     <h2>Search shell output.</h2>
-    <p>Open a <a href="docs/terminal.html">terminal split</a> with <kbd>Space</kbd> <kbd>t</kbd> and run your tests. Press <kbd>Ctrl-\</kbd> <kbd>Ctrl-N</kbd> to return to Normal mode. Search for a failure with <code>/</code> and yank the line with <code>yy</code>.</p>
+    <p>Run a command with <kbd>Space</kbd> <kbd>!</kbd> (or <code>:!cmd</code>) and read its output in a real buffer. Jump to a failure with <code>gf</code>, press <kbd>R</kbd> to rerun, search with <code>/</code>, or press <kbd>Ctrl-Z</kbd> to suspend to your shell.</p>
   </div>
   <div>
     <h2>Edit the matches together.</h2>
@@ -177,7 +177,7 @@
       <pre><code>curl -fsSL https://strop.dev/install.sh | sh</code></pre>
       <p>The <a href="install.sh">installer</a> checks the SHA-256 and puts <code>strop</code> in <code>~/.local/bin</code> by default. For a manual install, get the tarball and checksum from the <a href="https://github.com/stropdev/strop/releases/latest">release page</a>.</p>
       <p>After a script install, run <code>strop update</code> to upgrade in place or <code>strop update --check</code> to see what’s available.</p>
-      <p class="release">Latest release: <a href="changelog.html">v0.84.0</a> · 2026-12-27 · Alpha · MIT</p>
+      <p class="release">Latest release: <a href="changelog.html">v0.85.0</a> · 2026-12-29 · Alpha · MIT</p>
       <p><a class="start-link" href="start.html#open">Open your first project <span aria-hidden="true">→</span></a></p>
     </div>
     <svg class="engraving" aria-hidden="true" viewBox="0 0 540 464" fill="none" stroke="currentColor" stroke-linejoin="round">
@@ -221,7 +221,7 @@
       <a href="./start.html">First ten minutes</a>
       <a href="./engineering.html">Engineering</a>
       <a href="./#palette">Palette</a>
-      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.84.0</span></a>
+      <a href="https://github.com/stropdev/strop/releases/latest">Release <span class="mono">v0.85.0</span></a>
     </nav>
   </div>
 </footer>

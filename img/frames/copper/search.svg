@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: search</title>
+<title id="t">strop 0.85.0: search</title>
 <desc id="d">The second of seven matches for entries is highlighted in the push method.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#201e1c"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#efebe3" xml:space="preserve">
@@ -80,7 +80,7 @@
 <text x="154.80" y="217.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">Ledger</text>
 <text x="213.60" y="217.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">{</text>
 <text x="843.60" y="217.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#807b75">▐</text>
-<rect x="96.00" y="222.00" width="58.80" height="17.5" fill="#2f4440"/>
+<rect x="96.00" y="222.00" width="58.80" height="17.5" fill="#2a3e3a"/>
 <text x="28.80" y="235.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#968f85">13</text>
 <text x="62.40" y="235.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">│</text>
 <text x="96.00" y="235.30" textLength="58.80" lengthAdjust="spacingAndGlyphs">entries</text>
@@ -143,7 +143,7 @@
 <text x="843.60" y="340.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#807b75">▐</text>
 <text x="28.80" y="357.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#968f85">20</text>
 <text x="62.40" y="357.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">│</text>
-<rect x="154.80" y="362.00" width="58.80" height="17.5" fill="#2f4440"/>
+<rect x="154.80" y="362.00" width="58.80" height="17.5" fill="#2a3e3a"/>
 <text x="28.80" y="375.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#968f85">21</text>
 <text x="62.40" y="375.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">│</text>
 <text x="96.00" y="375.30" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#a9c3cf">pub</text>
@@ -157,7 +157,7 @@
 <text x="322.80" y="375.30" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#b5decc">Entry</text>
 <text x="364.80" y="375.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">]</text>
 <text x="381.60" y="375.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">{</text>
-<rect x="180.00" y="379.50" width="58.80" height="17.5" fill="#2f4440"/>
+<rect x="180.00" y="379.50" width="58.80" height="17.5" fill="#2a3e3a"/>
 <text x="28.80" y="392.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#968f85">22</text>
 <text x="62.40" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">│</text>
 <text x="96.00" y="392.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">│</text>
@@ -182,7 +182,7 @@
 <text x="289.20" y="445.30" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">-&gt;</text>
 <text x="314.40" y="445.30" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#b5decc">bool</text>
 <text x="356.40" y="445.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">{</text>
-<rect x="171.60" y="449.50" width="58.80" height="17.5" fill="#2f4440"/>
+<rect x="171.60" y="449.50" width="58.80" height="17.5" fill="#2a3e3a"/>
 <text x="12.00" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#a9c3cf" font-weight="bold">▎</text>
 <text x="28.80" y="462.80" textLength="16.80" lengthAdjust="spacingAndGlyphs" fill="#968f85">26</text>
 <text x="62.40" y="462.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#403d39">│</text>
@@ -208,8 +208,7 @@
 <text x="28.80" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" fill="#d0cabf" font-weight="bold">NORMAL</text>
 <text x="104.40" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#968f85">src/</text>
 <text x="138.00" y="532.80" textLength="75.60" lengthAdjust="spacingAndGlyphs" font-weight="bold">ledger.rs</text>
-<text x="230.40" y="532.80" textLength="92.40" lengthAdjust="spacingAndGlyphs" fill="#968f85">impl Ledger</text>
-<text x="331.20" y="532.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#625d57">›</text>
+<text x="230.40" y="532.80" textLength="109.20" lengthAdjust="spacingAndGlyphs" fill="#968f85">impl Ledger ›</text>
 <text x="348.00" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">push</text>
 <text x="700.80" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" fill="#d0cabf">2/7</text>
 <text x="742.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#968f85">main*</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 864.0 549.0" width="864.0" height="549.0" role="img" aria-labelledby="t d">
-<title id="t">strop 0.84.0: remote</title>
+<title id="t">strop 0.85.0: remote</title>
 <desc id="d">Remote host picker offering Connect to ssh://devbox as the first row.</desc>
 <rect width="864.0" height="549.0" rx="6" fill="#f7f4ed"/>
 <g font-family="ui-monospace, &quot;DejaVu Sans Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace" font-size="14.0" fill="#1d2320" xml:space="preserve">
@@ -7,11 +7,11 @@
 <text x="20.40" y="25.30" textLength="92.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">remote host</text>
 <text x="826.80" y="25.30" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#4e5448">2</text>
 <text x="20.40" y="42.80" textLength="67.20" lengthAdjust="spacingAndGlyphs">❯ devbox</text>
-<text x="87.60" y="42.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▏</text>
+<text x="87.60" y="42.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▏</text>
 <text x="12.00" y="60.30" textLength="840.00" lengthAdjust="spacingAndGlyphs" fill="#d9d5ca">────────────────────────────────────────────────────────────────────────────────────────────────────</text>
 <rect x="12.00" y="64.50" width="831.60" height="17.5" fill="#e2ddd1"/>
 <rect x="843.60" y="64.50" width="8.40" height="17.5" fill="#efebe1"/>
-<text x="12.00" y="77.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#9a4a1e">▌</text>
+<text x="12.00" y="77.80" textLength="8.40" lengthAdjust="spacingAndGlyphs" fill="#8d3f16">▌</text>
 <text x="28.80" y="77.80" textLength="84.00" lengthAdjust="spacingAndGlyphs">Connect to</text>
 <text x="121.20" y="77.80" textLength="100.80" lengthAdjust="spacingAndGlyphs" font-weight="bold">ssh://devbox</text>
 <text x="28.80" y="95.30" textLength="92.40" lengthAdjust="spacingAndGlyphs">Add a host…</text>
@@ -27,5 +27,5 @@
 <text x="331.20" y="532.80" textLength="50.40" lengthAdjust="spacingAndGlyphs" font-weight="bold">ctrl-c</text>
 <text x="390.00" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">close</text>
 <text x="457.20" y="532.80" textLength="25.20" lengthAdjust="spacingAndGlyphs" font-weight="bold">esc</text>
-<text x="490.80" y="532.80" textLength="33.60" lengthAdjust="spacingAndGlyphs" fill="#4e5448">keys</text>
+<text x="490.80" y="532.80" textLength="42.00" lengthAdjust="spacingAndGlyphs" fill="#4e5448">close</text>
 </g></svg>
